@@ -1,262 +1,1259 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기록이 AI 비서 — 기록관리교육센터의 질문을 받는 봇</title>
-<meta name="description" content="공공기록물법 8개 법률 170여 조항을 근거로 답하는 Discord AI 비서. MCP 도구 91종 · 서비스 89개 · 테스트 583케이스.">
-<meta name="color-scheme" content="light">
-<meta property="og:title" content="기록이 AI 비서 (archives-ai-secretary v14.0)">
-<meta property="og:description" content="공공기록물법 8개 법률 170여 조항을 근거로 답하는 Discord AI 비서. MCP 도구 91종 · 서비스 89개 · 테스트 583케이스.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기록이 AI 비서 — 기록관리교육센터의 질문을 조문 근거로 받는 봇</title>
+<meta name="description" content="공공기록물 법령 조문을 근거로 답하는 Discord 기반 기록관리 AI 비서. MCP 도구 102종 · 서비스 89개 · 테스트 585케이스 — Discord·웹 대시보드·카카오·슬랙·MCP 다섯 입구.">
+<meta name="author" content="송창기">
 <meta property="og:type" content="website">
-
+<meta property="og:title" content="기록이 AI 비서 — 조문 근거로 답하는 기록관리 AI">
+<meta property="og:description" content="“보존기간 몇 년이에요?”에 조문 번호와 신뢰도 등급을 붙여 답하는 봇. education·실무 도구·자동 브리핑을 한 대화에.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%238fa6ff'/%3E%3Cpath d='M18 22h28M18 32h28M18 42h16' stroke='%23070b1c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 :root{
-  --paper:#f6f4ee; --paper-2:#efede5; --card:#ffffff; --ink:#15171c; --ink-2:#3c4250;
-  --muted:#525a68; --line:#dcd9cf; --accent:#3346c8; --accent-ink:#ffffff;
-  --accent-soft:#dfe4ff; --radius:16px; --shadow:0 18px 50px -24px rgba(21,23,28,.45);
-  --space-1:8px; --space-2:14px; --space-3:22px; --space-4:34px; --space-5:56px; --space-6:88px;
+  --bg:#0a0b0e; --bg2:#0e1015; --fg:#eef1f6; --fg2:#cbd4e0; --muted:#9aa6b8;
+  --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.22);
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --accent:#e3b672; --accent2:#8fd3c7; --accent-ink:#14110b;
+  --accent-rgb:227,182,114; --accent2-rgb:143,211,199; --accent-soft:#f0d9b3; --accent-lite:#f0cf9a; --code:#f3e7cf;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  --serif:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Songti SC",Georgia,serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,"JetBrains Mono","Cascadia Mono",monospace;
+  --r:18px; --t:.26s;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
-  font-size:17px;line-height:1.75;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto}
-h1,h2,h3,p,li,td,th,blockquote{word-break:keep-all;overflow-wrap:break-word}
-.terminal{word-break:normal;overflow-wrap:anywhere}
-a{color:inherit}
-.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:14px 20px;z-index:50}
-.skip:focus{left:12px;top:12px}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-/* ── 상단 바 ─────────────────────────────────────────── */
-.topbar{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.94);
-  border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(6px)}
-.topbar .wrap{display:flex;align-items:center;gap:var(--space-2);justify-content:space-between;min-height:68px}
-.brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
-.brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
-  background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800}
-.topnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.topnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;
-  font-size:15px;font-weight:600;color:var(--ink-2);text-decoration:none;transition:background-color .18s ease,color .18s ease}
-.topnav a:hover{background:var(--paper-2);color:var(--ink)}
-.topnav a.cta{background:var(--ink);color:#fff}
-.topnav a.cta:hover{background:#000;color:#fff}
-/* ── 히어로 ───────────────────────────────────────────── */
-.hero{padding:var(--space-6) 0 var(--space-5);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-140px;top:-120px;width:420px;height:420px;border-radius:50%;
-  background:var(--accent-soft);filter:blur(6px);opacity:.55;pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--space-5);align-items:end;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 14px;border:1px solid var(--line);
-  border-radius:999px;background:var(--card);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.6s ease-in-out infinite}
-h1{margin:0 0 22px;font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;
-  font-size:clamp(2.7rem,5.4vw,4.4rem);line-height:1.06;letter-spacing:-.035em;font-weight:700}
-.lead{margin:0 0 30px;max-width:36em;font-size:19px;line-height:1.72;color:var(--ink-2)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;min-width:56px;
-  padding:0 24px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;
-  transition:transform .18s ease,background-color .18s ease,color .18s ease}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn:hover{transform:translateY(-2px)}
-.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.stats li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
-.stats strong{display:block;font-size:30px;line-height:1.15;letter-spacing:-.03em}
-.stats span{display:block;margin-top:4px;font-size:14px;color:var(--muted);line-height:1.5}
-.hero-card{background:var(--ink);color:#eef1f6;border-radius:26px;padding:30px;box-shadow:var(--shadow);align-self:end}
-.hero-card h2{margin:0 0 8px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#aab3c2}
-.hero-card p{margin:0 0 20px;color:#d5dbe5;font-size:16px;line-height:1.65}
-.terminal{background:#0b0d11;border:1px solid #2a3038;border-radius:14px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:13.5px;line-height:1.85;color:#cfd6e2;overflow-x:auto}
-.terminal .p{color:#7ee0b0}
-.terminal .c{color:#8ea0b8}
-.cardfoot{margin:18px 0 0;font-size:13.5px;line-height:1.6;color:#9aa7b8}
-/* ── 섹션 ─────────────────────────────────────────────── */
-section{padding:var(--space-5) 0}
-.kicker{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-h2{margin:0 0 14px;font-size:clamp(1.7rem,2.6vw,2.45rem);line-height:1.2;letter-spacing:-.03em}
-h3{margin:0 0 8px;font-size:20px;line-height:1.35;letter-spacing:-.02em}
-.section-lead{margin:0 0 34px;max-width:44em;color:var(--ink-2);font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);
-  transition:transform .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-3px)}
-.card .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--accent-soft);
-  color:var(--ink);font-weight:800;font-size:14px;margin-bottom:14px}
-.card p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.7}
-.band{background:var(--paper-2);border-block:1px solid var(--line)}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.steps .s{display:block;margin-bottom:9px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--accent)}
-.steps strong{display:block;margin-bottom:6px;font-size:17px}
-.steps p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.65}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
-th,td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper-2)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;
+  line-height:1.75;letter-spacing:-.004em;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(52vw 46vh at 8% -6%,rgba(var(--accent-rgb),.20),transparent 62%),
+    radial-gradient(44vw 40vh at 92% 0%,rgba(var(--accent2-rgb),.12),transparent 60%),
+    linear-gradient(180deg,#0a0b0e 0%,#0c0e13 55%,#0a0b0e 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:76px 76px;
+  mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 78%)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,3.7vw,48px);line-height:1.18}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2}
+h3{font-size:20px;line-height:1.35;font-family:var(--sans);font-weight:700}
+p{margin:0 0 14px;font-size:17px;color:var(--fg2)}
+li{font-size:17px;color:var(--fg2)}
+strong,b{color:#fff;font-weight:700}
+a{color:inherit;text-decoration:none}
+code,.mono{font-family:var(--mono);font-size:.92em;color:var(--code);background:rgba(var(--accent-rgb),.10);
+  border:1px solid rgba(var(--accent-rgb),.20);border-radius:7px;padding:1px 6px;overflow-wrap:anywhere}
+pre{margin:0;max-width:100%;overflow-x:auto;background:#07080b;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+pre code{background:none;border:0;padding:0;color:#dfe7f2;font-size:14px;line-height:1.7;white-space:pre}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:14px;top:-90px;z-index:99;display:inline-flex;align-items:center;min-height:44px;min-width:44px;
+  padding:0 18px;border-radius:11px;background:var(--accent2);color:#08110f;font-weight:700;font-size:14px}
+.skip:focus{top:10px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+main section{scroll-margin-top:92px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,11,14,.82);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px) saturate(130%)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:15px}
+.brand .mk{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);
+  font-size:12px;font-weight:800;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;
+  border-radius:11px;font-size:14px;color:var(--muted);border:1px solid transparent;transition:color var(--t) ease,background-color var(--t) ease,border-color var(--t) ease}
+.nav a:hover{color:#fff;background:var(--card);border-color:var(--line)}
+
+/* hero */
+.hero{padding:72px 0 40px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(var(--accent-rgb),.34);background:rgba(var(--accent-rgb),.09);color:var(--accent-soft);
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;margin-bottom:22px}
+.hero h1{margin:0 0 20px;max-width:none}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;line-height:1.7;color:var(--fg2);max-width:64ch;margin:0 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;min-width:44px;
+  padding:0 22px;border-radius:13px;font-size:15.5px;font-weight:700;border:1px solid var(--line2);
+  background:var(--card2);color:#fff;transition:transform var(--t) ease,background-color var(--t) ease,border-color var(--t) ease,box-shadow var(--t) ease}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 14px 34px -18px rgba(var(--accent-rgb),.8)}
+.btn.pri{background:linear-gradient(135deg,var(--accent),var(--accent-lite));color:var(--accent-ink);border-color:transparent}
+.btn.pri:hover{box-shadow:0 18px 40px -18px rgba(var(--accent-rgb),.95)}
+
+/* kpi */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:34px 0 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
+  transition:background-color var(--t) ease,border-color var(--t) ease}
+.kpi div:hover{background:var(--card2);border-color:var(--line2)}
+.kpi b{display:block;font-family:var(--mono);font-size:27px;line-height:1.15;color:#fff;letter-spacing:-.02em}
+.kpi span{display:block;margin-top:6px;font-size:13px;color:var(--muted);letter-spacing:.01em}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 26px;flex-wrap:wrap}
+.sec-no{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.14em}
+.sec-head h2{flex:1 1 auto;min-width:220px}
+.sec-head p{margin:0;color:var(--muted);font-size:14px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  transition:background-color var(--t) ease,border-color var(--t) ease,transform var(--t) ease}
+.card:hover{background:var(--card2);border-color:var(--line2);transform:translateY(-3px)}
+.card h3{margin:0 0 8px}
+.card p{margin:0;font-size:15.5px;color:var(--muted)}
+.card .tag{display:inline-block;margin-bottom:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
+  color:var(--accent-soft);background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.24);border-radius:999px;padding:4px 10px}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-weight:600;background:rgba(255,255,255,.03);white-space:nowrap}
 tr:last-child td{border-bottom:0}
-td strong{font-variant-numeric:tabular-nums}
-.note{margin:26px 0 0;padding:20px 22px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 var(--radius) var(--radius) 0;
-  color:var(--ink-2);font-size:15.5px;line-height:1.7}
-.quote{padding:var(--space-5) 0}
-.quote blockquote{margin:0;padding:34px 36px;background:var(--ink);color:#f2f5f9;border-radius:26px;box-shadow:var(--shadow)}
-.quote p{margin:0 0 14px;font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;font-size:clamp(1.3rem,2.1vw,1.75rem);line-height:1.5;letter-spacing:-.02em}
-.quote footer{background:none;border:0;padding:0;color:#a9b3c2;font-size:14px}
-/* ── 푸터 ─────────────────────────────────────────────── */
-footer{background:#111318;color:#c9d0da;padding:56px 0 40px;margin-top:var(--space-5)}
-footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
-footer .fh{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9aa4b3}
-footer p{margin:0;color:#aeb7c4;font-size:15px;line-height:1.7}
-footer ul{list-style:none;margin:0;padding:0}
-footer li{margin:0}
-footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:#e7ebf1;text-decoration:none;font-size:15px;transition:color .18s ease}
-footer a:hover{color:#fff}
-.legal{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;
-  margin-top:38px;padding-top:22px;border-top:1px solid #252a32;color:#98a2b1;font-size:14px}
-@keyframes pulse{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero .wrap > *{animation:rise .62s cubic-bezier(.2,.8,.2,1) both}
-.hero .wrap > *:nth-child(2){animation-delay:.08s}
-@media (max-width:1024px){
-  .hero .wrap{grid-template-columns:1fr;align-items:start}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  footer .cols{grid-template-columns:1fr 1fr}
-}
-@media (max-width:680px){
+td.num{font-family:var(--mono);color:#fff;white-space:nowrap}
+td .ok{color:#8ee3c0;font-family:var(--mono)}
+td .no{color:#f0a08a;font-family:var(--mono)}
+
+/* layers (interactive) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;
+  border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--fg2);font-size:14px;cursor:pointer;
+  transition:color var(--t) ease,background-color var(--t) ease,border-color var(--t) ease}
+.chip[aria-pressed="true"]{background:rgba(var(--accent-rgb),.16);border-color:rgba(var(--accent-rgb),.5);color:#fff}
+
+/* split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.split>*, .hero-grid>*, .demo>*, .cards>*, .kpi>*{min-width:0}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* list */
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.clean li{position:relative;padding:0 0 0 22px;color:var(--fg2)}
+ul.clean li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px;
+  background:var(--accent);transform:rotate(45deg)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0}
+.meta div{padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.meta dt{font-size:12px;letter-spacing:.06em;color:var(--muted);font-family:var(--mono)}
+.meta dd{margin:5px 0 0;font-size:15.5px;color:#fff}
+
+.note{border:1px solid rgba(var(--accent2-rgb),.28);background:rgba(var(--accent2-rgb),.07);border-radius:14px;padding:16px 18px}
+.note p{margin:0;font-size:15.5px;color:#d8eee9}
+.warn{border:1px solid rgba(240,160,138,.30);background:rgba(240,160,138,.08)}
+.warn p{color:#f6ddd5}
+
+footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;background:rgba(0,0,0,.25)}
+.f-in{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.f-links{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.f-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;
+  font-size:14px;color:var(--fg2);border:1px solid var(--line);transition:color var(--t) ease,border-color var(--t) ease,background-color var(--t) ease}
+.f-links a:hover{color:#fff;border-color:var(--accent)}
+.f-note{font-size:13.5px;color:var(--muted);max-width:52ch;line-height:1.8}
+.f-note b{color:var(--fg2)}
+
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#8ee3c0;display:inline-block;animation:pulse 2.4s ease-in-out infinite}
+
+@media (max-width:640px){
   body{font-size:17px}
-  .wrap{width:min(1160px,100% - 28px)}
-  .topbar .wrap{min-height:64px}
-  .topnav{gap:2px}
-  .topnav a{padding:0 10px;font-size:14px}
-  .topnav a.cta{padding:0 12px}
-  .hero{padding:44px 0 36px}
-  h1{font-size:clamp(2.1rem,9vw,2.8rem)}
-  .lead{font-size:17.5px}
-  .stats{grid-template-columns:1fr 1fr}
-  .grid,.steps{grid-template-columns:1fr}
-  footer .cols{grid-template-columns:1fr}
-  .quote blockquote{padding:26px 22px}
+  .hero{padding:44px 0 24px}
+  .wrap{padding:0 18px}
+  .lede{font-size:17.5px}
+  section{padding:42px 0}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ── 이 사이트 팔레트: 남색 · 청보라 ───────────────────────────────────── */
+:root{
+  --accent:#93a8ff; --accent2:#7fe6d0; --accent-ink:#080c1e;
+  --accent-rgb:147,168,255; --accent2-rgb:127,230,208;
+  --accent-soft:#cbd6ff; --accent-lite:#b6c5ff; --code:#dfe6ff;
+  --bg:#080a14; --bg2:#0b0e1b;
+}
+body::before{background:
+  radial-gradient(50vw 44vh at 10% -8%,rgba(var(--accent-rgb),.22),transparent 62%),
+  radial-gradient(42vw 38vh at 92% 2%,rgba(var(--accent2-rgb),.10),transparent 60%),
+  linear-gradient(180deg,#080a14 0%,#0b0e1b 55%,#080a14 100%)}
+.top{background:rgba(8,10,20,.84)}
+
+/* 상단·히어로 배치 */
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:32px;align-items:start}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.qcard{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:20px}
+.qcard h3{margin:0 0 4px;font-size:16px}
+.qcard .sub{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.qcard pre{margin-top:12px}
+
+/* 질문 → 답변 데모 */
+.demo{display:grid;grid-template-columns:.86fr 1.14fr;gap:20px;align-items:start}
+@media (max-width:900px){.demo{grid-template-columns:1fr}}
+.ask{display:grid;gap:10px;margin:0}
+.ask button{display:grid;gap:4px;text-align:left;min-height:64px;padding:14px 16px;border-radius:13px;
+  border:1px solid var(--line);background:var(--card);color:var(--fg2);font-size:15.5px;cursor:pointer;
+  transition:background-color var(--t) ease,border-color var(--t) ease,color var(--t) ease}
+.ask button:hover{background:var(--card2);border-color:var(--line2)}
+.ask button[aria-pressed="true"]{background:rgba(var(--accent-rgb),.14);border-color:rgba(var(--accent-rgb),.55);color:#fff}
+.ask .q{font-weight:700;color:#fff;font-size:15.5px}
+.ask .who{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--muted)}
+.ans{border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.03);padding:20px}
+.ans-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.badge{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:5px 10px;border-radius:999px;
+  border:1px solid rgba(var(--accent2-rgb),.45);background:rgba(var(--accent2-rgb),.10);color:#b7f0e4}
+.badge.grey{border-color:var(--line2);background:rgba(255,255,255,.05);color:var(--fg2)}
+.ans p.a{margin:0 0 16px;font-size:16px;color:#e6ecf8;line-height:1.75}
+.cites{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.cites li{border:1px solid rgba(var(--accent-rgb),.26);background:rgba(var(--accent-rgb),.06);border-radius:12px;padding:13px 15px}
+.cites .ct{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:0 0 6px}
+.cites .cn{font-family:var(--mono);font-size:12px;color:var(--accent-lite);letter-spacing:.04em}
+.cites .ch{font-weight:700;color:#fff;font-size:14.5px}
+.cites .cb{margin:0;font-size:14px;line-height:1.7;color:var(--fg2)}
+.disclaim{margin:14px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+
+/* 구성 표·목록 */
+.cat{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.cat li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:11px 14px;
+  border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14.5px;color:var(--fg2)}
+.cat li b{color:#fff;font-size:14.5px}
+.cat li .n{font-family:var(--mono);font-size:12px;color:var(--accent-lite);white-space:nowrap}
+.cat li .d{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.6}
+@media (max-width:560px){.cat li{grid-template-columns:1fr}}
+.tree{font-family:"DejaVu Sans Mono",Consolas,Menlo,var(--mono);font-size:13.5px;line-height:1.9;
+  color:var(--fg2);white-space:pre-wrap;overflow-wrap:anywhere}
+.tree .dir{color:#fff}
+.tree .cm{color:var(--muted)}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:15px 16px 15px 58px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.steps li::before{counter-increment:s;content:"0" counter(s);position:absolute;left:16px;top:15px;
+  font-family:var(--mono);font-size:13px;color:var(--accent-lite)}
+.steps b{display:block;color:#fff;font-size:15.5px;margin-bottom:3px}
+.steps span{font-size:14px;color:var(--muted);line-height:1.65}
+/* ── 공통 키트 스타일: KO/EN 토글 · 통합 자료 패키지 · 상태 토스트 ───────── */
+.head-lead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lang{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.30)}
+.lang button{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0 11px;
+  border:1px solid transparent;border-radius:9px;background:none;color:var(--muted);font-family:var(--mono);
+  font-size:12.5px;font-weight:700;letter-spacing:.06em;cursor:pointer;font-family:var(--mono);
+  transition:color var(--t) ease,background-color var(--t) ease,border-color var(--t) ease}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed="true"]{color:#fff;background:rgba(227,182,114,.20);border-color:rgba(227,182,114,.48)}
+
+.pkgbar{display:grid;gap:12px;justify-items:start;margin:0 0 18px}
+.pkgbar .btn{max-width:100%;overflow-wrap:anywhere;text-align:left}
+@media (max-width:560px){.pkgbar{justify-items:stretch}.pkgbar .btn{width:100%}}
+.pkg-hint{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:56ch}
+.pkg-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pkg-list li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;padding:12px 14px;
+  border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14.5px;color:var(--fg2)}
+.pkg-list li b{color:#fff;font-weight:700;font-size:14.5px}
+.pkg-list li .sz{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+.pkg-list li .pd{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.6}
+@media (max-width:560px){.pkg-list li{grid-template-columns:1fr}}
+
+/* 모바일 상단 바: 브랜드 + 언어 토글 한 줄, 메뉴는 가로 스크롤 한 줄 */
+@media (max-width:680px){
+  .top .in{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;min-height:0;padding-top:6px;padding-bottom:6px}
+  .head-lead{display:contents}
+  .brand{grid-column:1;grid-row:1}
+  .lang{grid-column:2;grid-row:1}
+  .nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto}
+  main section{scroll-margin-top:118px}
+}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;width:calc(100% - 32px);max-width:600px;
+  padding:14px 18px;border-radius:14px;border:1px solid rgba(143,211,199,.55);background:#0c1512;color:#d8eee9;
+  font-size:14.5px;line-height:1.6;box-shadow:0 22px 60px -24px #000;
+  opacity:0;pointer-events:none;transition:opacity .2s ease}
+.toast[data-show="true"]{opacity:1}
+.toast[data-ok="false"]{border-color:rgba(240,160,138,.6);background:#1a110f;color:#f6ddd5}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="mark">기</span>기록이 AI 비서</a>
-    <nav class="topnav" aria-label="주요 메뉴">
-      <a href="#features">기능</a>
-      <a href="#story">구성</a>
-      <a href="#facts">실측</a>
-      <a class="cta" href="https://github.com/changgi/discord-ai-assistant">GitHub</a>
+<a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap in">
+    <div class="head-lead">
+      <a class="brand" href="#top"><span class="mk" aria-hidden="true">記</span> <span data-i18n="brand">기록이 AI 비서</span></a>
+      <div class="lang" role="group" aria-label="Language / 언어" data-i18n-aria="langLabel">
+        <button type="button" data-lang-btn="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <nav class="nav" aria-label="주요 항목" data-i18n-aria="navLabel">
+      <a href="#why" data-i18n="nav.why">무엇인가</a>
+      <a href="#demo" data-i18n="nav.demo">조문 답변</a>
+      <a href="#stack" data-i18n="nav.stack">구성</a>
+      <a href="#measure" data-i18n="nav.measure">실측</a>
+      <a href="#run" data-i18n="nav.run">설치</a>
+      <a href="#bundle" data-i18n="nav.bundle">자료 패키지</a>
+      <a href="https://github.com/changgi/discord-ai-assistant">GitHub</a>
     </nav>
   </div>
 </header>
+
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow"><span class="dot"></span>DISCORD · MCP · 기록관리 교육</p>
-        <h1>교육센터의 질문을,<br>한 개의 봇이 받습니다</h1>
-        <p class="lead">법령 원문을 찾아 근거와 함께 답하고, 교육과정·퀴즈·수료증·보존기간 계산까지 한 대화 안에서 끝냅니다. Discord에서 시작해 웹 대시보드·카카오·슬랙으로 같은 두뇌를 이어 붙였습니다.</p>
-        <div class="hero-cta">
-          <a class="btn primary" href="#features">무엇을 하는가</a>
-          <a class="btn ghost" href="https://github.com/changgi/discord-ai-assistant">코드 보기</a>
-        </div>
-        <ul class="stats"><li><strong>91+</strong><span>MCP 도구</span></li>
-<li><strong>89</strong><span>서비스 모듈</span></li>
-<li><strong>583</strong><span>테스트 케이스</span></li>
-<li><strong>8</strong><span>법률 · 170+ 조항</span></li></ul>
-      </div>
-      <aside class="hero-card">
-        <h2>Quick start</h2>
-        <p>Node 18+ · 설치 스크립트 한 줄이면 봇·대시보드·MCP 서버가 함께 뜹니다.</p>
-        <div class="terminal"><span class="c"># 1) 설치</span><br>bash setup.sh<br><span class="c"># 2) 환경변수</span><br>cp .env.example .env<br><span class="c"># 3) 시작</span><br><span class="p">npm start</span><br>npm test  <span class="c"># 583 cases</span></div>
-        <p class="cardfoot">구성 · Discord 봇 / 웹 대시보드 / 카카오 서버 / 슬랙 / MCP</p>
-      </aside>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <p class="kicker">Capabilities</p>
-      <h2>질문에서 답까지, 여섯 개의 층</h2>
-      <p class="section-lead">단순 챗봇이 아니라 교육 운영과 기록관리 실무를 함께 처리하도록 서비스를 나눠 쌓았습니다. 모든 답변에는 근거 법령과 신뢰도 등급이 붙습니다.</p>
-      <div class="grid"><article class="card"><span class="num">01</span><h3>법령 RAG 답변</h3><p>공공기록물법·시행령·시행규칙 등 8개 법률 170여 조항을 벡터 검색과 크로스레퍼런스로 연결해, 조문을 인용한 답을 만듭니다.</p></article>
-<article class="card"><span class="num">02</span><h3>교육 운영</h3><p>10개 교육과정, 94문항 퀴즈, 200+ 용어사전(한·영·일), 모의고사, 플래시카드, 수료증 발급까지 한 흐름으로 처리합니다.</p></article>
-<article class="card"><span class="num">03</span><h3>기록관리 실무</h3><p>보존기간 계산·검증, 이관·평가·폐기 체크리스트, 기관 성숙도 진단, 연간 로드맵을 도구로 제공합니다.</p></article>
-<article class="card"><span class="num">04</span><h3>자동 브리핑</h3><p>매일 아침 업무 브리핑과 주간 리포트를 cron으로 생성해 지정 채널로 보냅니다. 사람이 묻기 전에 먼저 도착합니다.</p></article>
-<article class="card"><span class="num">05</span><h3>5개 채널</h3><p>Discord 봇, 웹 대시보드, 카카오 서버, 슬랙 봇, MCP 서버가 같은 서비스 계층을 공유합니다.</p></article>
-<article class="card"><span class="num">06</span><h3>보안과 권한</h3><p>RBAC 4등급, AES-256-GCM, 레이트 리미터, 감사 로그, PII 마스킹을 기본값으로 두었습니다.</p></article></div>
-      <p class="note">공개 저장소에는 실행 로그와 실제 운영 데이터를 넣지 않았습니다. 설정 파일은 모두 자리표시자(.env.example)이며, 시드 데이터는 테스트용 가명으로만 구성했습니다.</p>
-    </div>
-  </section>
-
-  <section class="band" id="story">
-    <div class="wrap">
-      <p class="kicker">How it works</p>
-      <h2>한 번의 질문이 지나가는 길</h2>
-      <p class="section-lead">의도 분석에서 답변 등급까지, 각 단계가 독립 모듈로 분리되어 있어 한 곳을 바꿔도 나머지가 흔들리지 않습니다.</p>
-      <ol class="steps"><li><span class="s">STEP 1</span><strong>질문 수신</strong><p>Discord 슬래시 커맨드·DM·웹 위젯이 같은 게이트웨이로 들어옵니다.</p></li>
-<li><span class="s">STEP 2</span><strong>의도·맥락</strong><p>질문 유형을 분류하고 대화 맥락과 사용자 권한에 맞는 도구를 고릅니다.</p></li>
-<li><span class="s">STEP 3</span><strong>근거 검색</strong><p>법령 벡터 DB·FAQ·지식 그래프를 하이브리드로 조회해 조문과 해석을 모읍니다.</p></li>
-<li><span class="s">STEP 4</span><strong>답변·등급</strong><p>근거를 인용한 답변과 신뢰도 등급을 만들고, 피드백을 다음 검색에 반영합니다.</p></li></ol>
-    </div>
-  </section>
-
-  <section id="facts">
-    <div class="wrap">
-      <p class="kicker">Measured</p>
-      <h2>실측으로 남긴 숫자</h2>
-      <p class="section-lead">배포 패키지에서 직접 센 값입니다. README의 홍보 수치와 다르면 이 표를 기준으로 봅니다.</p>
-      <div class="tablewrap"><table><thead><tr><th>항목</th><th>실측</th><th>설명</th></tr></thead><tbody><tr><td>패키지 파일</td><td><strong>280개</strong></td><td>소스·테스트·문서·시드 데이터 포함</td></tr><tr><td>TypeScript 파일</td><td><strong>170개</strong></td><td>src 133 + tests 34 + scripts</td></tr><tr><td>서비스 모듈</td><td><strong>89개</strong></td><td>법령·교육·기록·분석·연동 서비스</td></tr><tr><td>테스트</td><td><strong>34파일 · 583케이스</strong></td><td>vitest, v1.0~v14.0 회차별 스위트</td></tr><tr><td>MCP 도구</td><td><strong>91+</strong></td><td>법령·교육·자동화·기관·미디어 카탈로그</td></tr><tr><td>법령 데이터</td><td><strong>8개 법률 · 170+ 조항</strong></td><td>공공기록물법 계열 중심</td></tr></tbody></table></div>
-    </div>
-  </section>
-
-  <section class="quote">
-    <div class="wrap">
-      <blockquote>
-        <p>“선생님, 이거 보존기간 몇 년이에요?”라는 질문에 조문 번호까지 붙여 답하는 것이 목표였습니다.</p>
-        <footer>— 기록관리교육센터 AI 비서, v14.0 TRANSCENDENCE</footer>
-      </blockquote>
-    </div>
-  </section>
-</main>
-<footer>
+<section class="hero" id="top">
   <div class="wrap">
-    <div class="cols">
+    <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.eb">DISCORD · MCP · 기록관리 교육</span></span>
+    <div class="hero-grid">
       <div>
-        <p class="fh">기록이 AI 비서</p>
-        <p>국가기록원 기록관리교육센터의 교육·실무 질문을 받는 Discord 기반 AI 비서. Claude 웹세션(2026-02-28) 산출물을 정리해 공개했습니다.</p>
+        <h1 data-i18n-html="hero.h1">같은 질문이 매일 오면,<br>답은 <em>조문</em>에서 꺼내 씁니다</h1>
+        <p class="lede" data-i18n-html="hero.lede">“보존기간 몇 년이에요?”, “이관은 언제 하죠?”, “폐기해도 되나요?” — 기록관리교육센터에 매일 오는 질문입니다. 기록이는 답을 <strong>법령 조문과 신뢰도 등급</strong>에 붙여 돌려주고, 교육 운영(과정·퀴즈·용어·수료증)과 실무 도구(보존기간·이관·평가·폐기)를 같은 대화에 붙였습니다. Discord에서 시작해 웹 대시보드·카카오·슬랙·MCP로 같은 두뇌를 이어 붙였습니다.</p>
+        <div class="ctas">
+          <a class="btn pri" href="#demo" data-i18n="hero.c1">조문 답변 보기</a>
+          <a class="btn" href="#stack" data-i18n="hero.c2">구성 89개 서비스</a>
+          <button class="btn" type="button" data-pkg data-i18n="hero.c3">통합 자료 패키지 (.zip)</button>
+          <a class="btn" href="#measure" data-i18n="hero.c4">실측 숫자</a>
+        </div>
       </div>
-      <div>
-        <p class="fh">바로가기</p>
-        <ul>
-          <li><a href="https://github.com/changgi/discord-ai-assistant">GitHub 저장소</a></li>
-          <li><a href="#features">핵심 기능</a></li>
-          <li><a href="#facts">실측 지표</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="fh">정보</p>
-        <ul>
-          <li><a href="https://github.com/changgi/discord-ai-assistant#보안마스킹-노트">보안·마스킹</a></li><li><a href="#facts">실측 기준</a></li>
-          <li><a href="mailto:warpies@gmail.com">문의</a></li>
-        </ul>
+      <div class="qcard">
+        <h3 data-i18n="hero.qh">빠른 시작</h3>
+        <p class="sub" data-i18n="hero.qs">Node 18+ · 설치 스크립트 한 줄이면 봇·대시보드·MCP 서버가 함께 뜹니다.</p>
+<pre><code data-i18n="hero.code"># 1) 설치
+bash setup.sh          # Windows: install.bat
+# 2) 환경변수
+cp .env.example .env   # DISCORD_TOKEN, ANTHROPIC_API_KEY …
+# 3) 실행
+npm start
+# 4) 테스트 — 34파일 · 585케이스
+npm test</code></pre>
       </div>
     </div>
-    <div class="legal">
-      <span>© 2026 송창기 · 기록이 AI 비서</span>
-      <span>출처: Claude 웹세션 산출물 2026-02-28 · 정리 2026-12-06</span>
-      <span>v14.0.0 · 최종 갱신 2026-12-06</span>
+    <div class="kpi">
+      <div><b>102</b><span data-i18n="kpi1">MCP 도구 정의 (mcp-server/index.ts)</span></div>
+      <div><b>89</b><span data-i18n="kpi2">서비스 모듈 (법령·교육·기록·분석·연동)</span></div>
+      <div><b>585</b><span data-i18n="kpi3">테스트 케이스 (34파일 · vitest)</span></div>
+      <div><b>5</b><span data-i18n="kpi4">입구 — Discord·웹·카카오·슬랙·MCP</span></div>
     </div>
   </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2 data-i18n="s1.h">왜 조문까지 붙였나</h2><p data-i18n="s1.sub">그럴듯한 답보다, 확인할 수 있는 답</p></div>
+    <div class="cards">
+      <div class="card"><span class="tag" data-i18n="s1.c1t">문제</span><h3 data-i18n="s1.c1h">답은 법령에, 시간은 사람에게</h3><p data-i18n="s1.c1p">질문은 매일 같은데 답을 찾는 일은 매번 처음입니다. 법령 원문을 열어 조문을 찾고, 기관 지침과 대조하고, 근거를 붙여 회신하는 시간이 반복됩니다.</p></div>
+      <div class="card"><span class="tag" data-i18n="s1.c2t">설계</span><h3 data-i18n="s1.c2h">답이 아니라 근거를 먼저 찾는다</h3><p data-i18n="s1.c2p">벡터 검색으로 조문을 먼저 모으고, 그 조문을 인용한 답을 만듭니다. 답변에는 근거 조문과 신뢰도 등급이 함께 붙어, 사람이 원문에서 다시 확인할 수 있습니다.</p></div>
+      <div class="card"><span class="tag" data-i18n="s1.c3t">확장</span><h3 data-i18n="s1.c3h">한 대화에 교육과 실무를</h3><p data-i18n="s1.c3p">법령 답변만 하면 “그래서 어떻게 처리하죠?”가 남습니다. 보존기간 계산·이관 기한·체크리스트·퀴즈·수료증까지 도구로 붙여 한 흐름에서 끝냅니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2 data-i18n="s2.h">질문을 고르면 답이 나옵니다</h2><p data-i18n="s2.sub">저장소 법령 데이터의 조문 청크를 그대로 인용</p></div>
+    <p data-i18n-html="s2.lead">아래 세 질문은 교육센터에서 실제로 반복되는 유형입니다. 버튼을 누르면 앱이 답을 만들 때 쓰는 조문을 그대로 보여 줍니다. 인용문은 저장소 <code>data/law-vectors.json</code>의 청크 원문이며, 조문 원문·최신 개정은 국가법령정보센터에서 확인하세요.</p>
+    <div class="demo">
+      <div>
+        <div class="ask" role="group" aria-label="질문 선택" data-i18n-aria="s2.group">
+          <button type="button" data-q="period" aria-pressed="true"><span class="q" data-i18n="s2.q1">보존기간은 몇 년으로 정하나요?</span><span class="who" data-i18n="s2.q1w">처리과 담당자 · 보존기간</span></button>
+          <button type="button" data-q="transfer" aria-pressed="false"><span class="q" data-i18n="s2.q2">처리과 기록물은 언제 기록관으로 넘기나요?</span><span class="who" data-i18n="s2.q2w">처리과 담당자 · 이관</span></button>
+          <button type="button" data-q="disposal" aria-pressed="false"><span class="q" data-i18n="s2.q3">보존기간이 끝난 기록물, 그냥 폐기해도 되나요?</span><span class="who" data-i18n="s2.q3w">기록관 · 평가·폐기</span></button>
+        </div>
+        <div class="note" style="margin-top:14px"><p data-i18n="s2.note">답변 형식은 앱과 같습니다 — 요지 → 근거 조문 → 신뢰도 등급. 등급은 근거 조문 수와 출처 종류로 매깁니다.</p></div>
+      </div>
+      <div class="ans" aria-live="polite">
+        <div class="ans-top">
+          <span class="badge" id="ansGrade">A · 근거 2건</span>
+          <span class="badge grey" id="ansSrc" data-i18n="s2.srcA">법률 + 시행령</span>
+        </div>
+        <p class="a" id="ansBody" data-i18n="s2.a1">법령은 보존기간을 영구·준영구·30년·10년·5년·3년·1년의 일곱 단계로 나눕니다. 기산일은 단위과제별로 그 기록물철에서 가장 최근에 생산된 기록물의 생산일이 속한 연도의 다음 해 1월 1일입니다. 어떤 단계로 책정할지는 시행령이 기준을 나눠 두었습니다 — 영구는 국가시책과 국민의 권리·의무, 준영구는 행정 참고용, 이하 기간은 업무 참조의 길이로 갈립니다.</p>
+        <ul class="cites" id="ansCites"></ul>
+        <p class="disclaim" data-i18n="s2.disclaim">인용문은 저장소의 법령 데이터 청크 원문입니다. 실제 처분 전에는 국가법령정보센터의 현행 조문과 소관 기관 지침을 확인하세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2 data-i18n="s3.h">다섯 입구, 하나의 두뇌</h2><p data-i18n="s3.sub">채널이 늘어도 서비스 계층은 하나</p></div>
+    <div class="split">
+      <div>
+        <ul class="cat">
+          <li><span><b>Discord</b><span class="d" data-i18n="s3.e1d">슬래시 커맨드 14종 · DM · 채널 멘션. 설치하면 바로 대화할 수 있는 기본 입구</span></span><span class="n">bot.ts</span></li>
+          <li><span><b data-i18n="s3.e2">웹 대시보드</b><span class="d" data-i18n="s3.e2d">관리자 API·KPI·사용 통계. 봇과 같은 서비스 계층을 호출합니다</span></span><span class="n">dashboard/</span></li>
+          <li><span><b data-i18n="s3.e3">카카오 서버</b><span class="d" data-i18n="s3.e3d">메신저 채널용 웹훅 서버. 별도 봇을 만들지 않고 같은 답을 씁니다</span></span><span class="n">kakao-server.ts</span></li>
+          <li><span><b data-i18n="s3.e4">슬랙 봇</b><span class="d" data-i18n="s3.e4d">기관 협업 도구로 옮겨 붙인 입구. 명령·응답 형식만 다릅니다</span></span><span class="n">slack-bot.ts</span></li>
+          <li><span><b data-i18n="s3.e5">MCP 서버</b><span class="d" data-i18n="s3.e5d">Claude Desktop 등 MCP 클라이언트에 도구 102종을 노출합니다</span></span><span class="n">mcp-server/</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="tw" style="padding:16px">
+          <div class="tree" data-i18n="s3.tree">src/
+├── bot.ts · slash-commands.ts   Discord 입구
+├── services/                    89개 서비스
+│   ├── law-vector-db … 법령 검색
+│   ├── curriculum … 교육과정
+│   ├── retention …  보존기간 계산
+│   └── …
+├── tools/                       Notion·Drive·Gmail·Calendar·YouTube
+├── dashboard/                   웹 대시보드 · 관리자 API
+├── cron/                        아침 브리핑 · 주간 리포트 · 인덱서
+├── security/                    RBAC 4등급 · 감사 로그
+└── workflow/ · webhook/         워크플로 · 웹훅
+mcp-server/index.ts               MCP 도구 102종
+tests/                            34파일 · 585케이스</div>
+        </div>
+        <div class="note" style="margin-top:14px"><p data-i18n="s3.note">공개 저장소에는 실행 로그와 실제 운영 데이터를 넣지 않았습니다. 설정은 전부 자리표시자이고, 시드 데이터의 사용자·수강생은 테스트용 가명입니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="measure">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">04</span><h2 data-i18n="s4.h">센 숫자만 적었습니다</h2><p data-i18n="s4.sub">README의 홍보 수치와 다르면 이 표를 기준으로</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th data-i18n="s4.th1">항목</th><th data-i18n="s4.th2">실측</th><th data-i18n="s4.th3">어디서 셌나</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="s4.r1n">저장소 파일</td><td class="num">274</td><td><code>git ls-files</code></td></tr>
+          <tr><td data-i18n="s4.r2n">TypeScript 파일</td><td class="num" data-i18n="s4.v2">123 + 34</td><td><code>src/</code> · <code>tests/</code></td></tr>
+          <tr><td data-i18n="s4.r3n">서비스 모듈</td><td class="num" data-i18n="s4.v3">89</td><td><code>src/services/*.ts</code></td></tr>
+          <tr><td data-i18n="s4.r4n">테스트</td><td class="num" data-i18n="s4.v4">34파일 · 585케이스</td><td data-i18n="s4.w4"><code>it(</code>·<code>test(</code> 호출 수</td></tr>
+          <tr><td data-i18n="s4.r5n">MCP 도구</td><td class="num" data-i18n="s4.v5">102</td><td data-i18n="s4.w5"><code>mcp-server/index.ts</code> 정의</td></tr>
+          <tr><td data-i18n="s4.r6n">법령 데이터</td><td class="num" data-i18n="s4.v6">68청크</td><td data-i18n="s4.w6">법률 44 · 시행령 8 · 시행규칙 4 · 지침 12</td></tr>
+          <tr><td data-i18n="s4.r7n">슬래시 커맨드</td><td class="num" data-i18n="s4.v7">14</td><td><code>slash-commands.ts</code></td></tr>
+          <tr><td data-i18n="s4.r8n">플러그인 · 크론 · 연동</td><td class="num" data-i18n="s4.v8">3 · 3 · 8</td><td><code>plugins/</code> · <code>cron/</code> · <code>tools/</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split" style="margin-top:18px">
+      <div class="warn note"><p data-i18n-html="s4.n1"><strong>README와 다른 두 곳</strong> — 패키지 파일은 원본 배포본 280개, 공개 저장소는 로그를 뺀 274개입니다. 테스트는 README 배지가 583케이스, 저장소에서 센 값은 585케이스입니다. 표는 저장소 실측입니다.</p></div>
+      <div class="note"><p data-i18n-html="s4.n2"><strong>법령 데이터의 범위</strong> — 68개 청크는 공공기록물법 계열을 정리한 교육용 데이터입니다. 8개 법률 170여 조항으로 확장한 원본 패키지와 달리, 공개 저장소에는 이 청크가 들어 있습니다. 조문 판단의 최종 근거는 언제나 현행 법령입니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">05</span><h2 data-i18n="s5.h">설치에서 첫 답변까지</h2><p data-i18n="s5.sub">Windows는 .bat, macOS·Linux는 .sh</p></div>
+    <div class="split">
+      <div>
+        <ul class="steps">
+          <li><b data-i18n="s5.s1h">설치</b><span data-i18n="s5.s1d">setup.sh 또는 install.bat이 의존성·폴더·PM2 설정을 준비합니다.</span></li>
+          <li><b data-i18n="s5.s2h">환경변수</b><span data-i18n="s5.s2d">.env.example을 복사해 Discord 토큰과 모델 키를 채웁니다. 값은 저장소에 없습니다.</span></li>
+          <li><b data-i18n="s5.s3h">실행</b><span data-i18n="s5.s3d">npm start로 봇이 뜨고, npm run server:start로 대시보드를 함께 올립니다.</span></li>
+          <li><b data-i18n="s5.s4h">확인</b><span data-i18n="s5.s4d">npm test로 585케이스를 돌리고, mcp.bat으로 MCP 서버를 등록해 도구 102종을 확인합니다.</span></li>
+        </ul>
+      </div>
+      <div>
+<pre><code data-i18n="s5.code"># 설치 · 실행
+bash setup.sh
+cp .env.example .env
+npm start
+npm test          # 34 files · 585 cases
+
+# MCP 등록 (Claude Desktop 등)
+./mcp.bat
+# 또는
+claude mcp add records -- npx tsx mcp-server/index.ts</code></pre>
+        <div class="note" style="margin-top:14px"><p data-i18n-html="s5.note">법령 벡터 데이터는 저장소에 들어 있어 설치 직후 바로 검색됩니다. 별도 색인 서버가 없어도 <code>law_search</code>가 동작하는 것이 이 구성의 장점입니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bundle">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">06</span><h2 data-i18n="pkg.h">도구·명령·구성을 한 번에</h2><p data-i18n="pkg.sub">파일은 이 브라우저 안에서 만들어지고, 밖으로 나가지 않습니다</p></div>
+    <div class="split">
+      <div>
+        <p data-i18n="pkg.lead">안내문·프로젝트 요약(Word에서 열리는 .doc)·MCP 도구 102종 전체 목록·서비스 89개 목록·파이프라인과 명령을 ZIP 하나로 묶었습니다. 압축하지 않고(store) 담아 어떤 압축 프로그램에서도 열리고, 파일 이름은 UTF-8이라 한글이 깨지지 않습니다.</p>
+        <div class="pkgbar">
+          <button class="btn pri" type="button" data-pkg><span aria-hidden="true">🗜️</span> <span data-i18n="pkg.btn">통합 자료 패키지 내려받기 (.zip)</span></button>
+          <p class="pkg-hint" data-pkg-hint>파일 5종 · ZIP·CRC 자기검사 후 저장 · 외부 전송 0B</p>
+        </div>
+        <div class="note"><p data-i18n="pkg.note">패키지의 도구·서비스 목록은 저장소 파일에서 그대로 뽑았습니다. 실행 로그·토큰·실사용자 데이터는 어느 파일에도 들어 있지 않습니다.</p></div>
+      </div>
+      <div>
+        <ul class="pkg-list">
+          <li><span><b data-i18n="pfn1">00-안내.txt</b><span class="pd" data-i18n="pf1">수록 범위, 읽는 법, 수치의 출처</span></span><span class="sz">TXT</span></li>
+          <li><span><b data-i18n="pfn2">01-프로젝트-요약.doc</b><span class="pd" data-i18n="pf2">문제·설계·구성·실측·한계 — Word·한글에서 열림</span></span><span class="sz">DOC</span></li>
+          <li><span><b data-i18n="pfn3">02-MCP-도구-102.csv</b><span class="pd" data-i18n="pf3">도구 이름·분류·설명·필수 인자</span></span><span class="sz">CSV</span></li>
+          <li><span><b data-i18n="pfn4">03-서비스-89.csv</b><span class="pd" data-i18n="pf4">서비스 모듈 89개와 파일 이름</span></span><span class="sz">CSV</span></li>
+          <li><span><b data-i18n="pfn5">04-파이프라인-명령.csv</b><span class="pd" data-i18n="pf5">질문 처리 단계·슬래시 커맨드·크론·설치 명령</span></span><span class="sz">CSV</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <div>
+      <p class="f-note" data-i18n-html="foot.note"><b>기록이 AI 비서</b> — 국가기록원 기록관리교육센터의 교육·실무 질문을 받는 Discord 기반 AI 비서<br>
+      MCP 도구 102 · 서비스 89 · 테스트 585 · 법령 청크 68 · 입구 5<br>
+      v14.0 (저장소 기준) · 2026-12-06 공개 · 출처: 2026-02-28 Claude 웹세션 산출물 · 라이선스 MIT</p>
+    </div>
+    <nav class="f-links" aria-label="바닥글 링크" data-i18n-aria="footLabel">
+      <a href="https://github.com/changgi/discord-ai-assistant" data-i18n="foot.l1">저장소</a>
+      <a href="https://changgi.archives.ai.kr/" data-i18n="foot.l2">포트폴리오</a>
+      <a href="https://discord-ai-assistant.archives.ai.kr/" data-i18n="foot.l3">이 사이트</a>
+      <a href="#top" data-i18n="foot.l4">맨 위로</a>
+    </nav>
+  </div>
+  <div class="wrap"><p class="f-note" style="margin-top:18px" data-i18n="foot.copy">© 2026 송창기 · 국가기록원 기록관리교육센터. 수치는 공개 저장소에서 직접 센 값이며, 원본 패키지와 다른 항목은 §04에 따로 적었습니다.</p></div>
 </footer>
+
+<div class="toast" id="pkgToast" role="status" aria-live="polite" data-show="false"></div>
+
+<script>
+window.SITE_DATA = {"tools":[{"name":"law_search","group":"법령 DB (3)","desc":"공공기록물관리법 68조항 TF-IDF 벡터 자연어 검색"},{"name":"law_get_article","group":"법령 DB (3)","desc":"특정 조항 직접 조회 (예: 제26조)"},{"name":"law_get_category","group":"법령 DB (3)","desc":"카테고리별 조회 (이관/폐기/생산/공개/비밀/전자기록/기록관/시청각)"},{"name":"chroma_search","group":"ChromaDB (2)","desc":"전체 문서 통합 벡터 검색"},{"name":"chroma_stats","group":"ChromaDB (2)","desc":"벡터 DB 상태 조회"},{"name":"notion_search","group":"Notion (3)","desc":"Notion 문서 검색"},{"name":"notion_read_page","group":"Notion (3)","desc":"Notion 페이지 읽기"},{"name":"notion_query_db","group":"Notion (3)","desc":"Notion DB 필터 조회"},{"name":"drive_search","group":"Google Drive (2)","desc":"Google Drive 파일 검색"},{"name":"drive_read_doc","group":"Google Drive (2)","desc":"Drive 문서 읽기"},{"name":"gmail_search","group":"Gmail (2)","desc":"Gmail 검색"},{"name":"gmail_read_message","group":"Gmail (2)","desc":"Gmail 본문 읽기"},{"name":"calendar_list_events","group":"Calendar (2)","desc":"Google Calendar 일정 조회"},{"name":"calendar_search","group":"Calendar (2)","desc":"Calendar 일정 검색"},{"name":"youtube_search","group":"YouTube (3)","desc":"YouTube 영상 검색"},{"name":"youtube_channel_stats","group":"YouTube (3)","desc":"YouTube 채널 통계"},{"name":"youtube_video_details","group":"YouTube (3)","desc":"YouTube 영상 상세 정보"},{"name":"detect_language","group":"유틸리티 (6)","desc":"텍스트 언어 감지 (ko/en/ja/zh)"},{"name":"translate_term","group":"유틸리티 (6)","desc":"기록관리 전문용어 번역"},{"name":"system_health","group":"유틸리티 (6)","desc":"시스템 전체 상태 조회"},{"name":"analytics_report","group":"유틸리티 (6)","desc":"사용 통계 리포트 생성"},{"name":"knowledge_graph","group":"유틸리티 (6)","desc":"법령 지식 그래프 데이터"},{"name":"benchmark","group":"유틸리티 (6)","desc":"시스템 성능 벤치마크"},{"name":"transfer_calculate","group":"v5.3 신규 도구","desc":"기록물 이관 기한 자동 계산 (생산연도+보존기간 → 이관시기/상태)"},{"name":"checklist_monthly","group":"v5.3 신규 도구","desc":"기록관리 월별 업무 체크리스트 조회"},{"name":"checklist_quarterly","group":"v5.3 신규 도구","desc":"기록관리 분기별 업무 체크리스트 조회"},{"name":"checklist_annual","group":"v5.3 신규 도구","desc":"기록관리 연간 업무 달력 전체 조회"},{"name":"quiz_generate","group":"v5.3 신규 도구","desc":"기록관리 법령 퀴즈 출제 (초급/중급/고급, 카테고리 선택)"},{"name":"quiz_grade","group":"v5.3 신규 도구","desc":"퀴즈 답안 채점 (해설+법적근거 제공)"},{"name":"alert_check","group":"v5.3 신규 도구","desc":"이관 기한 알림 체크 (D-30/D-7 자동 감지)"},{"name":"alert_history","group":"v5.3 신규 도구","desc":"이관 알림 이력 조회"},{"name":"monthly_report","group":"v5.3 신규 도구","desc":"월간 업무 리포트 자동 생성"},{"name":"glossary_search","group":"v5.3 신규 도구","desc":"기록관리 전문용어 검색 (한/영/일 대응, 60+용어)"},{"name":"curriculum_list","group":"v5.3 신규 도구","desc":"기록관리 교육과정 목록 조회 (10개 과정, 4단계)"},{"name":"curriculum_recommend","group":"v5.3 신규 도구","desc":"학습 경로 추천 (입문/기초/심화/전문)"},{"name":"classify_document","group":"v5.3 신규 도구","desc":"기록물 자동 분류 추천 — 문서 내용 분석하여 단위업무/보존기간/공개여부 추천"},{"name":"generate_metadata","group":"v5.3 신규 도구","desc":"메타데이터 자동 생성 — 문서 내용에서 제목/키워드/카테고리/보존기간 추출"},{"name":"mock_exam","group":"v5.3 신규 도구","desc":"기록관리 자격시험 모의고사 생성 (50문제 5과목)"},{"name":"glossary_extended","group":"v5.3 신규 도구","desc":"확장 용어사전 검색 (200+용어, 약어/실무/최신 포함)"},{"name":"institution_diagnose","group":"v5.3 신규 도구","desc":"기관별 기록관리 현황 진단 (5개 영역 100점 만점)"},{"name":"law_chain","group":"v5.3 신규 도구","desc":"법령 해석 체인 — 관련 조항 연쇄 검색 + 교차참조 종합 해석"},{"name":"quality_evaluate","group":"v5.3 신규 도구","desc":"AI 응답 품질 자동 평가 (정확성/완전성/관련성/가독성)"},{"name":"transfer_list","group":"v5.3 신규 도구","desc":"이관 목록 자동 생성"},{"name":"disposal_agenda","group":"v5.3 신규 도구","desc":"폐기 심의 안건 자동 생성"},{"name":"disclosure_assess","group":"v5.3 신규 도구","desc":"정보공개 청구 응답 지원 — 비공개 사유 자동 판단"},{"name":"annual_report","group":"v5.3 신규 도구","desc":"연간 기록관리 보고서 자동 생성"},{"name":"education_simulator","group":"v5.3 신규 도구","desc":"실무 교육 시뮬레이션 (5개 시나리오, 대화형 훈련)"},{"name":"rag_search","group":"v5.3 신규 도구","desc":"RAG 시맨틱 검색 — 문서 임베딩 기반 관련 자료 검색"},{"name":"prompt_build","group":"v5.3 신규 도구","desc":"프롬프트 자동 빌드 — 질문 의도 감지 + 최적화 프롬프트 생성"},{"name":"standards_search","group":"v5.3 신규 도구","desc":"국제 기록관리 표준 검색 (ISO/ICA/OAIS)"},{"name":"certification_roadmap","group":"v5.3 신규 도구","desc":"기록관리 자격증 로드맵 (자격요건/시험과목/학습계획)"},{"name":"institution_compare","group":"v5.3 신규 도구","desc":"기관 간 벤치마킹 비교 (2개 기관 진단 결과 비교)"},{"name":"performance_report","group":"v5.3 신규 도구","desc":"성능 프로파일 리포트 (서비스별 응답시간/병목/권고)"},{"name":"faq_match","group":"v5.3 신규 도구","desc":"FAQ 자동 매칭 — 50개 자주 묻는 질문 즉시 응답"},{"name":"faq_list","group":"v5.3 신규 도구","desc":"FAQ 목록 조회 (카테고리별)"},{"name":"orchestrate","group":"v5.3 신규 도구","desc":"멀티에이전트 오케스트레이터 — 복합 질문 분석 및 실행 계획"},{"name":"calendar_month","group":"v5.3 신규 도구","desc":"기록관리 월별 법정의무 일정 조회"},{"name":"calendar_annual","group":"v5.3 신규 도구","desc":"기록관리 연간 캘린더 전체 조회"},{"name":"flashcard","group":"v5.3 신규 도구","desc":"기록관리 용어 플래시카드 (암기용 학습 카드)"},{"name":"maturity_assess","group":"v5.3 신규 도구","desc":"기관 기록관리 성숙도 평가 (5단계 모델)"},{"name":"law_extended_search","group":"v5.3 신규 도구","desc":"확장 법령 검색 (200+ 조항, 8개 법률)"},{"name":"workflow_get","group":"v5.3 신규 도구","desc":"기록관리 워크플로우 조회 (이관/폐기/재분류)"},{"name":"audit_checklist","group":"v5.3 신규 도구","desc":"감사 대비 자가진단 체크리스트 (45항목)"},{"name":"newsletter","group":"v5.3 신규 도구","desc":"기록관리 뉴스레터 자동 생성"},{"name":"context_route","group":"v5.3 신규 도구","desc":"컨텍스트 라우터 — 의도 감지 + 후속질문 생성"},{"name":"context_status","group":"v5.3 신규 도구","desc":"대화 컨텍스트 상태 조회"},{"name":"knowledge_graph","group":"v5.3 신규 도구","desc":"지식 그래프 탐색 (법령↔업무↔교육↔표준)"},{"name":"feedback_record","group":"v5.3 신규 도구","desc":"사용자 피드백 기록"},{"name":"feedback_report","group":"v5.3 신규 도구","desc":"피드백 분석 리포트"},{"name":"dashboard_kpi","group":"v5.3 신규 도구","desc":"기록관리 대시보드 KPI (7개 지표)"},{"name":"complaint_template","group":"v5.3 신규 도구","desc":"민원 응대 템플릿 조회/작성"},{"name":"cooperation_doc","group":"v5.3 신규 도구","desc":"기관간 협력 문서 생성 (이관협의/수집요청/교류협약)"},{"name":"law_changes","group":"v5.3 신규 도구","desc":"법령 변경 추적 — 최근 개정 이력 + 영향 분석"},{"name":"chatbot_scenario","group":"v5.3 신규 도구","desc":"챗봇 시나리오 조회 (50개 대화 시나리오)"},{"name":"institution_config","group":"v5.3 신규 도구","desc":"기관 맞춤형 설정 생성 (5개 기관유형)"},{"name":"export_csv","group":"v5.3 신규 도구","desc":"데이터 CSV 내보내기"},{"name":"export_json","group":"v5.3 신규 도구","desc":"데이터 JSON 내보내기"},{"name":"export_report","group":"v5.3 신규 도구","desc":"시스템 요약 리포트 내보내기"},{"name":"adaptive_level","group":"v5.3 신규 도구","desc":"적응형 난이도 — 사용자 수준 감지 + 프로필 조회"},{"name":"crossref_search","group":"v5.3 신규 도구","desc":"법령 크로스레퍼런스 (8개 법률 상호참조)"},{"name":"cache_stats","group":"v5.3 신규 도구","desc":"AI 응답 캐시 v2 통계"},{"name":"annual_roadmap","group":"v5.3 신규 도구","desc":"연간 기록관리 로드맵 (12개월 계획)"},{"name":"game_points","group":"v5.3 신규 도구","desc":"게이미피케이션 — 점수 추가"},{"name":"leaderboard","group":"v5.3 신규 도구","desc":"학습 리더보드 조회"},{"name":"auto_report","group":"v5.3 신규 도구","desc":"보고서 자동 작성 (생산현황/이관결과/폐기결과)"},{"name":"query_parse","group":"v5.3 신규 도구","desc":"자연어 질의 해석 — 복합 질문 분해 + 도구 자동 매핑"},{"name":"simulation_v2","group":"v5.3 신규 도구","desc":"대화형 인터랙티브 시뮬레이션 v2 (5시나리오)"},{"name":"law_compare","group":"v5.3 신규 도구","desc":"법령 개정 전/후 비교 분석 (diff)"},{"name":"risk_assess","group":"v5.3 신규 도구","desc":"기록관리 위험도 평가 (6개 카테고리)"},{"name":"certificate","group":"v5.3 신규 도구","desc":"교육 이수 인증서 생성"},{"name":"unified_search","group":"v5.3 신규 도구","desc":"통합 검색 허브 (법령+용어+FAQ+시나리오+교육)"},{"name":"conv_message","group":"v5.3 신규 도구","desc":"멀티턴 대화 매니저 — 메시지 추가/조회"},{"name":"decision_tree","group":"v5.3 신규 도구","desc":"의사결정 트리 (이관/폐기/공개 판정)"},{"name":"learning_path","group":"v5.3 신규 도구","desc":"학습 경로 최적화 — 약점 기반 맞춤 추천"},{"name":"statistics","group":"v5.3 신규 도구","desc":"기록관리 통계 분석"},{"name":"alert_dday","group":"v5.3 신규 도구","desc":"법정 의무 D-day 알림 스케줄러"},{"name":"template_market","group":"v5.3 신규 도구","desc":"공문/보고서/안내문 템플릿 마켓 (6종)"},{"name":"template_fill","group":"v5.3 신규 도구","desc":"템플릿 변수 채워서 문서 생성"},{"name":"quiz_extended","group":"v5.3 신규 도구","desc":"확장 퀴즈 (110+문제, 8개 카테고리)"},{"name":"multilingual_terms","group":"v5.3 신규 도구","desc":"다국어 용어 번역 (한/영/일)"},{"name":"api_docs","group":"v5.3 신규 도구","desc":"MCP API 문서 자동 생성"},{"name":"dependency_map","group":"v5.3 신규 도구","desc":"서비스 의존성 맵"}],"services":["ab-test-service","adaptive-difficulty","agent-prompts","alert-engine","analytics-service","analytics-v2","api-docs-generator","benchmark-v2","certification-roadmap","chatbot-scenarios","checklist-service","chroma-service","classification-engine","command-reference","compliance-checker","content-generator","context-router","conversation-manager","cost-optimizer","curriculum-service","dashboard-kpi","directory-service","education-simulator","embedding-service","event-store","export-service","external-api","faq-templates","feedback-service","flashcard-service","glossary-extended","glossary-service","google-service","hybrid-search","i18n-service","institution-analyzer","institution-config","institution-directory","intent-analyzer","international-standards","knowledge-graph","law-change-detector","law-change-tracker","law-compare-service","law-crossref","law-db-extended","law-interpretation-chain","law-revision-tracker","law-vector-db","learning-path","learning-tracker","maturity-model","metadata-generator","mock-exam","monitoring-service","monthly-report","multi-agent-orchestrator","multilingual-engine","notification-service","notion-service","offline-service","performance-profiler","performance-service","prompt-engineering","prompt-template-engine","quality-evaluator","quality-scorer","query-parser","quiz-bank-extended","quiz-engine-v2","quiz-service","rag-pipeline","records-automation","records-calendar","records-toolkit","report-generator","retention-calculator","retention-validator","scenario-engine","scenario-guide","simulation-v2","smart-cache","speech-service","standards-validator","student-service","transfer-calculator","weekly-report","workflow-engine","youtube-service"],"law":[{"source":"법률","article":"제1조","title":"목적","content":"이 법은 공공기관의 투명하고 책임 있는 행정 구현과 공공기록물의 안전한 보존 및 효율적 활용을 위하여 공공기록물 관리에 필요한 사항을 정함을 목적으로 한다."},{"source":"법률","article":"제2조","title":"적용범위","content":"이 법은 공공기관의 기록물 관리에 적용한다. 다른 법률에 특별한 규정이 있는 경우를 제외하고는 이 법에서 정하는 바에 따른다."},{"source":"법률","article":"제3조","title":"정의","content":"1. 공공기관이란 국가기관, 지방자치단체, 그 밖에 대통령령으로 정하는 기관을 말한다. 2. 기록물이란 공공기관이 업무와 관련하여 생산하거나 접수한 문서·도서·대장·카드·도면·시청각물·전자문서 등 모든 형태의 기록정보 자료와 행정박물을 말한다. 3. 기록관리란 기록물의 생산·분류·정리·이관·수집·평가·폐기·보존·공개·활용 및 이에 부수되는 모든 업무를 말한다."},{"source":"법률","article":"제4조","title":"공공기록물 관리의 원칙","content":"기록물은 전자적으로 생산·관리되어야 하며, 전자적 형태로 생산되지 아니한 기록물도 전자적으로 관리되도록 노력하여야 한다. 기록물관리의 모든 과정은 표준화되어야 한다."},{"source":"법률","article":"제5조","title":"기록물의 관리 의무","content":"공공기관 및 기록물관리기관의 장은 기록물이 생산·접수된 때부터 활용되고 폐기될 때까지의 모든 과정에 걸쳐 진본성·무결성·신뢰성 및 이용가능성이 보장되도록 관리하여야 한다."},{"source":"법률","article":"제6조","title":"기록물의 전자적 생산·관리","content":"공공기관은 업무의 수행과정 및 결과가 기록물로 생산·관리될 수 있도록 업무과정에 기반한 기록물관리를 위하여 필요한 조치를 마련하여야 한다."},{"source":"법률","article":"제7조","title":"중앙기록물관리기관","content":"국가기록원은 중앙기록물관리기관으로서 기록물관리에 관한 기본정책의 수립 및 제도의 개선, 기록물관리 표준의 제정·관리, 기록물관리에 관한 교육·훈련 등의 업무를 수행한다."},{"source":"법률","article":"제8조","title":"국가기록관리위원회","content":"기록물관리에 관한 기본정책 및 중요사항을 심의하기 위하여 국무총리 소속으로 국가기록관리위원회를 둔다. 위원회는 위원장 1명을 포함한 20명 이내의 위원으로 구성한다."},{"source":"법률","article":"제9조","title":"영구기록물관리기관","content":"국가기록원장이 영구기록물관리기관의 장이 된다. 영구기록물관리기관은 기록물의 영구보존 및 활용 등에 관한 업무를 수행한다."},{"source":"법률","article":"제10조","title":"헌법기관기록물관리기관","content":"국회, 대법원, 헌법재판소, 중앙선거관리위원회는 해당 기관의 기록물관리를 위하여 영구기록물관리기관을 설치·운영하여야 한다."},{"source":"법률","article":"제11조","title":"특수기록관","content":"국가정보원, 외교부, 통일부, 국방부 등은 비밀기록물 등을 효율적으로 관리하기 위하여 특수기록관을 설치·운영할 수 있다."},{"source":"법률","article":"제12조","title":"지방기록물관리기관","content":"특별시장·광역시장·도지사·특별자치도지사는 해당 시·도의 기록물관리를 위하여 지방기록물관리기관을 설치·운영할 수 있다."},{"source":"법률","article":"제13조","title":"기록관","content":"기록관은 처리과에서 생산·접수한 기록물을 관리하기 위하여 공공기관에 설치하는 기록물관리기관을 말한다. 중앙행정기관, 시·도 교육청, 공공기관은 기록관을 설치·운영하여야 한다."},{"source":"법률","article":"제14조","title":"기록물관리 관련 기록관리기준표의 관리","content":"기록관의 장은 기록물의 보존기간, 비공개 여부, 접근권한 등 기록물의 관리기준을 포함하는 기록관리기준표를 작성·관리하여야 한다."},{"source":"법률","article":"제15조","title":"기록물의 관리 등","content":"공공기관은 기록물관리를 위하여 기록관리시스템을 도입·운영하여야 하며, 기록관리시스템은 전자기록생산시스템과 연계되어야 한다."},{"source":"법률","article":"제16조","title":"기록물의 생산","content":"공공기관의 장은 법령이나 조례·규칙의 제정 또는 개폐, 주요 정책이나 제도의 결정, 주요 사업의 시행 등에 관한 사항이 포함된 기록물을 생산하여야 한다."},{"source":"법률","article":"제17조","title":"기록물의 생산 등의 의무","content":"조약, 대통령 관련 기록물 등 주요 기록물은 생산 즉시 기록관리시스템에 등록하여야 한다."},{"source":"법률","article":"제18조","title":"조사·연구·검토서의 작성","content":"공공기관은 주요 정책의 결정 및 사업의 시행에 관하여 조사·연구·검토서를 작성하여야 한다."},{"source":"법률","article":"제19조","title":"회의록의 작성","content":"공공기관은 주요 회의의 회의록을 작성하여야 한다. 대통령령으로 정하는 주요 회의에 대해서는 속기록 또는 녹음기록을 작성하여야 한다."},{"source":"법률","article":"제20조","title":"기록물의 등록·분류·편철","content":"공공기관은 업무수행 과정에서 기록물을 생산하거나 접수한 때에는 그 기록물의 등록·분류·편철에 필요한 조치를 하여야 한다. 기록물에는 등록번호, 생산일시, 제목 등을 등록하여야 한다."},{"source":"법률","article":"제21조","title":"시청각기록물의 관리","content":"공공기관은 업무수행과 관련한 시청각기록물을 생산한 때에는 관련 사항을 기록관리시스템에 등록하고, 원본을 보존하여야 한다."},{"source":"법률","article":"제22조","title":"간행물의 관리","content":"공공기관이 발행하는 간행물에 대하여는 발간등록번호를 부여받아야 한다. 간행물 원본 2부를 국가기록원에 납본하여야 한다."},{"source":"법률","article":"제22조의2","title":"행정정보 데이터세트의 관리","content":"공공기관은 행정정보시스템에서 생산·관리되는 행정정보 데이터세트를 기록물로서 관리하여야 한다. 관리기준표를 작성하여 국가기록원에 등록하여야 한다."},{"source":"법률","article":"제23조","title":"행정박물의 관리","content":"공공기관은 행정박물을 생산한 때에는 기록관리시스템에 등록하고 적절한 환경에서 보존하여야 한다."},{"source":"법률","article":"제24조","title":"기록관리기준표의 적용","content":"기록관의 장은 기록관리기준표에 따라 기록물의 보존기간, 공개여부, 접근권한을 적용하여 관리하여야 한다."},{"source":"법률","article":"제25조","title":"기록물 생산현황의 통보","content":"공공기관의 장은 매년 기록물 생산현황을 다음 연도 3월 말까지 기록관으로 이관하고, 기록관의 장은 이를 종합하여 국가기록원에 통보하여야 한다."},{"source":"법률","article":"제26조","title":"기록물의 이관","content":"처리과에서 생산·접수한 기록물은 2년의 범위에서 대통령령으로 정하는 기간이 지난 후 기록관이나 특수기록관으로 이관하여야 한다. 기록관이나 특수기록관의 장은 보존기간이 30년 이상인 기록물에 대해서는 보존기간 시작일부터 10년이 지난 후 중앙기록물관리기관등으로 이관하여야 한다."},{"source":"법률","article":"제27조","title":"보존기간","content":"기록물의 보존기간은 영구, 준영구, 30년, 10년, 5년, 3년, 1년으로 구분한다. 보존기간의 기산일은 단위과제별로 해당 기록물철의 기록물 중 가장 최근에 생산된 기록물의 생산일이 속한 연도의 다음 연도 1월 1일로 한다."},{"source":"법률","article":"제28조","title":"기록물의 정리","content":"기록관의 장은 기록물을 인수받은 때에는 기록관리기준표에 따라 정리하여야 한다. 기록물의 정리에 필요한 사항은 대통령령으로 정한다."},{"source":"법률","article":"제29조","title":"기록물의 보존","content":"기록물관리기관의 장은 기록물이 훼손 또는 변조되지 아니하도록 적절한 보존환경을 조성하고 보존에 필요한 시설·장비를 갖추어야 한다."},{"source":"법률","article":"제30조","title":"기록물의 보존매체 수록","content":"기록물관리기관의 장은 기록물의 안전한 보존 및 효율적 활용을 위하여 기록물을 보존매체에 수록하여야 한다."},{"source":"법률","article":"제31조","title":"보존기간의 재책정","content":"기록물관리기관의 장은 보존 중인 기록물에 대하여 보존기간의 재책정이 필요한 경우 이를 실시할 수 있다."},{"source":"법률","article":"제32조","title":"기록물의 폐기","content":"기록관의 장은 보존기간이 경과한 기록물에 대하여 기록물평가심의회의 심의를 거쳐 폐기 여부를 결정한다. 폐기 대상 목록을 국가기록원에 제출하여 의견조회를 거쳐야 한다."},{"source":"법률","article":"제33조","title":"기록물의 공개 여부 분류","content":"공공기관은 소관 기록물에 대하여 생산 당시부터 공개 여부를 분류하여야 한다. 비공개로 분류된 기록물은 생산 연도 종료 후 30년이 경과하면 공개하는 것을 원칙으로 한다."},{"source":"법률","article":"제34조","title":"기록물 평가","content":"영구기록물관리기관의 장은 보존 중인 기록물의 보존기간, 공개 여부 등의 재분류를 위하여 기록물 평가를 실시하여야 한다."},{"source":"법률","article":"제35조","title":"비밀 기록물의 관리","content":"비밀 기록물을 생산한 공공기관은 비밀 보호기간이 경과한 때에는 비밀 해제 및 재분류 등 적절한 조치를 취하여야 한다. 비밀 기록물은 일반 기록물과 분리하여 관리하여야 한다."},{"source":"법률","article":"제36조","title":"비공개 기록물의 이관연장","content":"특수기록관은 비공개 기록물에 대하여 이관 시기를 연장할 수 있다. 다만 30년을 초과할 수 없다."},{"source":"법률","article":"제37조","title":"비공개기록물의 제한적 열람","content":"누구든지 비공개 기록물에 대하여 기록물관리기관의 장에게 제한적 열람을 청구할 수 있다."},{"source":"법률","article":"제38조","title":"민간기록물 등의 수집","content":"중앙기록물관리기관의 장은 국가적으로 보존가치가 높은 민간기록물 등의 수집에 필요한 시책을 수립하여야 한다."},{"source":"법률","article":"제39조","title":"국가지정기록물의 지정","content":"중앙기록물관리기관의 장은 국가적으로 영구히 보존할 가치가 있다고 인정되는 민간기록물을 국가지정기록물로 지정할 수 있다."},{"source":"법률","article":"제40조","title":"국가지정기록물의 관리","content":"국가지정기록물의 소유자 또는 관리자는 해당 기록물을 선량한 관리자의 주의로 관리하여야 한다."},{"source":"법률","article":"제41조","title":"기록물관리 전문요원","content":"영구기록물관리기관, 기록관 및 특수기록관에는 기록물관리 전문요원을 배치하여야 한다. 기록물관리 전문요원은 기록관리학 석사 학위 이상 소지자 또는 역사학, 문헌정보학 석사 이상으로서 기록관리학 교육과정을 이수한 자이다."},{"source":"법률","article":"제42조","title":"기록물 무단 파기 등의 금지","content":"누구든지 정당한 사유 없이 기록물을 파기, 손상, 은닉 또는 유출하여서는 아니 된다."},{"source":"법률","article":"제50조","title":"벌칙","content":"기록물을 무단으로 파기한 자는 7년 이하의 징역 또는 3천만원 이하의 벌금에 처한다. 기록물을 손상·은닉·유출한 자는 5년 이하의 징역 또는 2천만원 이하의 벌금에 처한다."},{"source":"시행령","article":"제3조","title":"공공기관의 범위","content":"법 제3조 제1호에서 대통령령으로 정하는 기관이란 공공기관의 운영에 관한 법률에 따른 공공기관, 지방공기업법에 따른 지방공기업, 초중등교육법 및 고등교육법에 따른 각급 학교 등을 말한다."},{"source":"시행령","article":"제21조","title":"기록물의 등록","content":"기록물에는 등록번호, 일련번호, 생산등록번호, 기록물명, 생산(접수)일자, 생산(접수)기관, 보존기간, 공개여부, 접수번호 등을 등록하여야 한다."},{"source":"시행령","article":"제25조","title":"보존기간의 구분 및 책정기준","content":"보존기간별 책정기준은 다음과 같다. 영구: 국가시책, 국민의 권리·의무에 관한 사항. 준영구: 행정 참고용 또는 관리업무에 참고가 되는 사항. 30년: 10년 이상의 장기적 업무 참고가 되는 사항. 10년: 정책의 시행 및 제도 관련 사항. 5년: 일반적인 업무 관련 사항. 3년: 단순 업무 관련 사항. 1년: 처리 완료 후 행정적 가치가 소멸되는 사항."},{"source":"시행령","article":"제32조","title":"기록관에서 영구기록물관리기관으로의 이관 시기","content":"기록관의 장은 보존기간이 30년 이상인 기록물에 대하여 생산연도 종료 후 10년이 지난 후 관할 영구기록물관리기관으로 이관하여야 한다. 다만, 업무 수행에 필요한 경우 이관 시기를 연장할 수 있다."},{"source":"시행령","article":"제39조","title":"기록물의 폐기절차","content":"기록관의 장은 보존기간이 만료된 기록물에 대하여 생산부서의 의견을 수렴하고, 기록물평가심의회의 심의를 거친 후 폐기할 수 있다. 폐기 목록은 관할 영구기록물관리기관에 제출하여 보존 여부에 대한 의견을 받아야 한다."},{"source":"시행령","article":"제45조","title":"비밀기록물의 관리","content":"비밀기록물은 비밀보호에 적합한 별도의 잠금장치가 있는 안전한 용기에 보관하여야 한다. 비밀기록물관리부에 기록물을 등록하여야 한다."},{"source":"시행령","article":"제73조","title":"공개재분류 절차","content":"기록물관리기관의 장은 비공개로 분류된 기록물에 대하여 5년마다 공개 여부를 재분류하여야 한다. 재분류 결과 공개로 전환된 기록물은 즉시 공개하여야 한다."},{"source":"시행령","article":"제78조","title":"전문요원의 자격요건","content":"법 제41조에 따른 기록물관리 전문요원은 다음의 자격 요건을 갖추어야 한다. 1. 기록관리학 석사 학위 이상 취득자 2. 역사학 또는 문헌정보학 석사 학위 이상 취득자로서 행정안전부장관이 지정하는 교육기관에서 기록관리학 교육과정을 이수한 자."},{"source":"시행규칙","article":"제5조","title":"등록번호 표시방법","content":"기록물의 등록번호는 기관코드-생산연도-일련번호의 방식으로 표시한다. 접수기록물에는 접수일련번호를 별도 부여한다."},{"source":"시행규칙","article":"제10조","title":"보존용 표지","content":"기록물철의 보존용 표지에는 기관명, 보존기간, 기록물철명, 생산연도, 등록번호, 페이지 수 등을 기재하여야 한다."},{"source":"시행규칙","article":"제15조","title":"보존상자 규격","content":"기록물 보존상자는 중성판지 800g/㎡ 이상의 재질로 제작하여야 한다. 규격은 가로 350mm, 세로 250mm, 높이 135mm를 표준으로 한다."},{"source":"시행규칙","article":"제20조","title":"서고 환경기준","content":"기록물 보존서고의 온도는 20±2℃, 습도는 50±5%를 유지하여야 한다. 조도는 100럭스 이하, 자외선은 75μW/㎡ 이하로 관리하여야 한다."},{"source":"지침","article":"제2장 제1절","title":"기록관리기준표 작성 (2025)","content":"기록관리기준표는 단위과제별로 보존기간, 비공개 사유, 접근범위를 설정한다. 2025년부터 종합관리시스템을 통한 기준표 작성이 의무화되었다. 단위과제 신설·변경 시 30일 이내에 기준표를 수정하여야 한다."},{"source":"지침","article":"제2장 제2절","title":"기록물 등록·편철 (2025)","content":"전자기록물은 전자기록생산시스템에서 자동 등록된다. 비전자기록물은 기록관리시스템에 수동 등록하여야 한다. 등록 시 제목, 생산일자, 보존기간, 공개여부, 보안등급을 입력한다."},{"source":"지침","article":"제2장 제4절","title":"기록물 이관 (2025)","content":"처리과에서 기록관으로의 이관은 생산연도 종료 후 다음 연도 상반기에 실시한다. 전자기록물은 기록관리시스템을 통한 온라인 이관이 원칙이다. 비전자기록물은 보존상자에 넣어 이관목록과 함께 인수한다."},{"source":"지침","article":"제2장 제5절","title":"기록물 평가 및 폐기 (2025)","content":"보존기간이 경과한 기록물은 기록물평가심의회의 심의를 거쳐 폐기 여부를 결정한다. 평가심의회는 기록물관리 전문요원, 업무담당자, 외부 전문가 등으로 구성한다. 폐기 대상 목록을 국가기록원에 제출하여 의견조회를 거쳐야 한다. 의견조회 기간은 30일이며, 보존 요청이 있는 기록물은 보존기간을 재책정한다."},{"source":"지침","article":"제2장 제6절-3","title":"시청각기록물 관리 (2025)","content":"시청각기록물은 사진, 필름, 녹음·녹화물, 행정영상 등을 포함한다. 생산 즉시 기록관리시스템에 등록하고, 원본과 사본을 분리 보관한다. 디지털 시청각기록물은 원본 포맷과 보존 포맷을 병행 관리한다. 사진은 TIFF 또는 RAW, 영상은 AVI 또는 MOV 원본을 보존한다."},{"source":"지침","article":"제2장 제6절-4","title":"간행물 관리 (2025)","content":"간행물 발간 시 국가기록원에 발간등록번호를 신청하여야 한다. 발간된 간행물 원본 2부를 국가기록원에 납본하여야 한다. 2025년부터 연속간행물의 발간등록번호 부여 방법이 변경되었다."},{"source":"지침","article":"제2장 제6절-7","title":"행정정보 데이터세트 관리 (2025)","content":"행정정보 데이터세트는 행정정보시스템에서 생산·관리되는 정형화된 전자기록물이다. 관리기준표를 작성하여 국가기록원에 등록한다. 2025년부터 종합관리시스템과의 연계가 강화되었다. 관리기준표 항목이 일부 수정되었다."},{"source":"지침","article":"제3장 제3절","title":"처리과 기록물 인수 (2025)","content":"기록관의 장은 처리과 기록물의 인수 시 기록물의 완전성, 등록사항의 정확성, 편철 상태를 검수한다. 미비사항이 있을 경우 보완을 요청하여야 한다. 2025년부터 전자기록물 통합인수가 강화되었다."},{"source":"지침","article":"제3장 제4절","title":"보존포맷 변환 (2025)","content":"기록관의 장은 전자기록물에 대하여 장기보존포맷으로 변환하여야 한다. 문서류는 PDF/A, 이미지류는 TIFF 또는 JPEG2000, 동영상은 MPEG-4로 변환한다. 장기보존패키지(SIP/AIP/DIP)를 생성하여 관리한다."},{"source":"지침","article":"제3장 제5절","title":"영구기록물관리기관 이관 (2025)","content":"기록관의 장은 보존기간이 30년 이상인 기록물을 생산연도 종료 후 10년이 지난 후 영구기록물관리기관으로 이관한다. 전자기록물은 온라인 이관, 비전자기록물은 보존상자로 이관한다. 이관 전 기록물의 상태를 점검하고 이관목록을 작성한다."},{"source":"지침","article":"제3장 제7절","title":"공개재분류 (2025)","content":"기록관의 장은 비공개 기록물에 대하여 5년 주기로 공개 여부를 재분류한다. 재분류 시 정보공개법 제9조의 비공개 사유 해당 여부를 검토한다. 생산 후 30년 경과 시 원칙적으로 공개한다."},{"source":"지침","article":"제3장 제9절","title":"보존서고·보안·재난관리 (2025)","content":"기록물 보존서고는 온도 20±2℃, 습도 50±5%를 유지한다. 소화설비, CCTV, 출입통제시스템을 갖추어야 한다. 재난대비계획을 수립하고 연 1회 이상 훈련을 실시하여야 한다."}],"law_sources":{"법률":44,"시행규칙":4,"시행령":8,"지침":12},"plugins":["date-calculator","memo-writer","retention-checker"],"cron":["auto-indexer","morning-briefing","weekly-report"],"integrations":["chroma","gmail","google-calendar","google-drive","index","law-rag","notion","youtube"],"tests":{"files":34,"cases":585},"src_ts_files":123,"slash_commands":["일정","법령","검색","상태","질문","브리핑","교육","도움말","이관계산","체크리스트","퀴즈","알림","벤치마크","주간리포트"]};
+
+window.I18N_DATA = {
+  "ko": {
+    "__title": "기록이 AI 비서 — 기록관리교육센터의 질문을 조문 근거로 받는 봇",
+    "__desc": "공공기록물 법령 조문을 근거로 답하는 Discord 기반 기록관리 AI 비서. MCP 도구 102종 · 서비스 89개 · 테스트 585케이스 — 다섯 입구.",
+    "__ogTitle": "기록이 AI 비서 — 조문 근거로 답하는 기록관리 AI",
+    "__ogDesc": "“보존기간 몇 년이에요?”에 조문 번호와 신뢰도 등급을 붙여 답하는 봇.",
+    "__pkgHint": "파일 5종 · ZIP·CRC 자기검사 후 저장 · 외부 전송 0B",
+    "__pkgOk": "파일 {n}종 · {size} · ZIP 검증 · CRC 검증 · 외부 전송 0B · {name}",
+    "__pkgErr": "패키지를 만들지 못했습니다",
+    "skip": "본문으로 건너뛰기",
+    "langLabel": "언어 / Language",
+    "navLabel": "주요 항목",
+    "brand": "기록이 AI 비서",
+    "nav.why": "무엇인가", "nav.demo": "조문 답변", "nav.stack": "구성", "nav.measure": "실측", "nav.run": "설치", "nav.bundle": "자료 패키지",
+    "hero.eb": "DISCORD · MCP · 기록관리 교육",
+    "hero.h1": "같은 질문이 매일 오면,<br>답은 <em>조문</em>에서 꺼내 씁니다",
+    "hero.lede": "“보존기간 몇 년이에요?”, “이관은 언제 하죠?”, “폐기해도 되나요?” — 기록관리교육센터에 매일 오는 질문입니다. 기록이는 답을 <strong>법령 조문과 신뢰도 등급</strong>에 붙여 돌려주고, 교육 운영(과정·퀴즈·용어·수료증)과 실무 도구(보존기간·이관·평가·폐기)를 같은 대화에 붙였습니다. Discord에서 시작해 웹 대시보드·카카오·슬랙·MCP로 같은 두뇌를 이어 붙였습니다.",
+    "hero.c1": "조문 답변 보기", "hero.c2": "구성 89개 서비스", "hero.c3": "통합 자료 패키지 (.zip)", "hero.c4": "실측 숫자",
+    "hero.qh": "빠른 시작", "hero.qs": "Node 18+ · 설치 스크립트 한 줄이면 봇·대시보드·MCP 서버가 함께 뜹니다.",
+    "hero.code": "# 1) 설치\nbash setup.sh          # Windows: install.bat\n# 2) 환경변수\ncp .env.example .env   # DISCORD_TOKEN, ANTHROPIC_API_KEY …\n# 3) 실행\nnpm start\n# 4) 테스트 — 34파일 · 585케이스\nnpm test",
+    "s5.code": "# 설치 · 실행\nbash setup.sh\ncp .env.example .env\nnpm start\nnpm test          # 34 files · 585 cases\n\n# MCP 등록 (Claude Desktop 등)\n./mcp.bat\n# 또는\nclaude mcp add records -- npx tsx mcp-server/index.ts",
+    "s4.v2": "123 + 34", "s4.v3": "89", "s4.v4": "34파일 · 585케이스", "s4.v5": "102",
+    "s4.v6": "68청크", "s4.v7": "14", "s4.v8": "3 · 3 · 8",
+    "s4.w4": "it( · test( 호출 수", "s4.w5": "mcp-server/index.ts 정의", "s4.w6": "법률 44 · 시행령 8 · 시행규칙 4 · 지침 12",
+    "kpi1": "MCP 도구 정의 (mcp-server/index.ts)", "kpi2": "서비스 모듈 (법령·교육·기록·분석·연동)",
+    "kpi3": "테스트 케이스 (34파일 · vitest)", "kpi4": "입구 — Discord·웹·카카오·슬랙·MCP",
+    "s1.h": "왜 조문까지 붙였나", "s1.sub": "그럴듯한 답보다, 확인할 수 있는 답",
+    "s1.c1t": "문제", "s1.c1h": "답은 법령에, 시간은 사람에게", "s1.c1p": "질문은 매일 같은데 답을 찾는 일은 매번 처음입니다. 법령 원문을 열어 조문을 찾고, 기관 지침과 대조하고, 근거를 붙여 회신하는 시간이 반복됩니다.",
+    "s1.c2t": "설계", "s1.c2h": "답이 아니라 근거를 먼저 찾는다", "s1.c2p": "벡터 검색으로 조문을 먼저 모으고, 그 조문을 인용한 답을 만듭니다. 답변에는 근거 조문과 신뢰도 등급이 함께 붙어, 사람이 원문에서 다시 확인할 수 있습니다.",
+    "s1.c3t": "확장", "s1.c3h": "한 대화에 교육과 실무를", "s1.c3p": "법령 답변만 하면 “그래서 어떻게 처리하죠?”가 남습니다. 보존기간 계산·이관 기한·체크리스트·퀴즈·수료증까지 도구로 붙여 한 흐름에서 끝냅니다.",
+    "s2.h": "질문을 고르면 답이 나옵니다", "s2.sub": "저장소 법령 데이터의 조문 청크를 그대로 인용",
+    "s2.lead": "아래 세 질문은 교육센터에서 실제로 반복되는 유형입니다. 버튼을 누르면 앱이 답을 만들 때 쓰는 조문을 그대로 보여 줍니다. 인용문은 저장소 <code>data/law-vectors.json</code>의 청크 원문이며, 조문 원문·최신 개정은 국가법령정보센터에서 확인하세요.",
+    "s2.group": "질문 선택",
+    "s2.q1": "보존기간은 몇 년으로 정하나요?", "s2.q1w": "처리과 담당자 · 보존기간",
+    "s2.q2": "처리과 기록물은 언제 기록관으로 넘기나요?", "s2.q2w": "처리과 담당자 · 이관",
+    "s2.q3": "보존기간이 끝난 기록물, 그냥 폐기해도 되나요?", "s2.q3w": "기록관 · 평가·폐기",
+    "s2.note": "답변 형식은 앱과 같습니다 — 요지 → 근거 조문 → 신뢰도 등급. 등급은 근거 조문 수와 출처 종류로 매깁니다.",
+    "s2.srcA": "법률 + 시행령", "s2.srcB": "법률 + 지침", "s2.srcC": "법률 + 시행령",
+    "s2.a1": "법령은 보존기간을 영구·준영구·30년·10년·5년·3년·1년의 일곱 단계로 나눕니다. 기산일은 단위과제별로 그 기록물철에서 가장 최근에 생산된 기록물의 생산일이 속한 연도의 다음 해 1월 1일입니다. 어떤 단계로 책정할지는 시행령이 기준을 나눠 두었습니다 — 영구는 국가시책과 국민의 권리·의무, 준영구는 행정 참고용, 이하 기간은 업무 참조의 길이로 갈립니다.",
+    "s2.a2": "처리과 기록물은 생산연도 종료 후 2년의 범위에서 대통령령이 정한 기간이 지나면 기록관이나 특수기록관으로 이관해야 합니다. 기록관은 보존기간 30년 이상인 기록물을 보존기간 시작일부터 10년이 지난 뒤 영구기록물관리기관으로 넘깁니다. 실무 지침은 시점을 조금 더 좁혀, 생산연도 종료 후 다음 연도 상반기에 이관하도록 두고 있습니다.",
+    "s2.a3": "그냥 버리면 안 됩니다. 기록관의 장이 보존기간이 지난 기록물을 폐기하려면 기록물평가심의회의 심의를 거쳐야 하고, 폐기 대상 목록을 국가기록원에 제출해 의견 조회를 거쳐야 합니다. 시행령은 절차를 더 구체화해 생산부서의 의견 수렴과 관할 영구기록물관리기관의 의견을 함께 요구합니다.",
+    "s2.disclaim": "인용문은 저장소의 법령 데이터 청크 원문입니다. 실제 처분 전에는 국가법령정보센터의 현행 조문과 소관 기관 지침을 확인하세요.",
+    "s2.gradeA": "A · 근거 2건", "s2.gradeB": "A · 근거 2건", "s2.gradeC": "A · 근거 2건",
+    "s3.h": "다섯 입구, 하나의 두뇌", "s3.sub": "채널이 늘어도 서비스 계층은 하나",
+    "s3.e2": "웹 대시보드", "s3.e2d": "관리자 API·KPI·사용 통계. 봇과 같은 서비스 계층을 호출합니다",
+    "s3.e3": "카카오 서버", "s3.e3d": "메신저 채널용 웹훅 서버. 별도 봇을 만들지 않고 같은 답을 씁니다",
+    "s3.e4": "슬랙 봇", "s3.e4d": "기관 협업 도구로 옮겨 붙인 입구. 명령·응답 형식만 다릅니다",
+    "s3.e5": "MCP 서버", "s3.e5d": "Claude Desktop 등 MCP 클라이언트에 도구 102종을 노출합니다",
+    "s3.e1d": "슬래시 커맨드 14종 · DM · 채널 멘션. 설치하면 바로 대화할 수 있는 기본 입구",
+    "s3.note": "공개 저장소에는 실행 로그와 실제 운영 데이터를 넣지 않았습니다. 설정은 전부 자리표시자이고, 시드 데이터의 사용자·수강생은 테스트용 가명입니다.",
+    "s3.tree": "src/\n├── bot.ts · slash-commands.ts   Discord 입구\n├── services/                    89개 서비스\n│   ├── law-vector-db … 법령 검색\n│   ├── curriculum … 교육과정\n│   ├── retention …  보존기간 계산\n│   └── …\n├── tools/                       Notion·Drive·Gmail·Calendar·YouTube\n├── dashboard/                   웹 대시보드 · 관리자 API\n├── cron/                        아침 브리핑 · 주간 리포트 · 인덱서\n├── security/                    RBAC 4등급 · 감사 로그\n└── workflow/ · webhook/         워크플로 · 웹훅\nmcp-server/index.ts               MCP 도구 102종\ntests/                            34파일 · 585케이스",
+    "s4.h": "센 숫자만 적었습니다", "s4.sub": "README의 홍보 수치와 다르면 이 표를 기준으로",
+    "s4.th1": "항목", "s4.th2": "실측", "s4.th3": "어디서 셌나",
+    "s4.r1n": "저장소 파일", "s4.r2n": "TypeScript 파일", "s4.r3n": "서비스 모듈", "s4.r4n": "테스트",
+    "s4.r5n": "MCP 도구", "s4.r6n": "법령 데이터", "s4.r7n": "슬래시 커맨드", "s4.r8n": "플러그인 · 크론 · 연동",
+    "s4.n1": "<strong>README와 다른 두 곳</strong> — 패키지 파일은 원본 배포본 280개, 공개 저장소는 로그를 뺀 274개입니다. 테스트는 README 배지가 583케이스, 저장소에서 센 값은 585케이스입니다. 표는 저장소 실측입니다.",
+    "s4.n2": "<strong>법령 데이터의 범위</strong> — 68개 청크는 공공기록물법 계열을 정리한 교육용 데이터입니다. 8개 법률 170여 조항으로 확장한 원본 패키지와 달리, 공개 저장소에는 이 청크가 들어 있습니다. 조문 판단의 최종 근거는 언제나 현행 법령입니다.",
+    "s5.h": "설치에서 첫 답변까지", "s5.sub": "Windows는 .bat, macOS·Linux는 .sh",
+    "s5.s1h": "설치", "s5.s1d": "setup.sh 또는 install.bat이 의존성·폴더·PM2 설정을 준비합니다.",
+    "s5.s2h": "환경변수", "s5.s2d": ".env.example을 복사해 Discord 토큰과 모델 키를 채웁니다. 값은 저장소에 없습니다.",
+    "s5.s3h": "실행", "s5.s3d": "npm start로 봇이 뜨고, npm run server:start로 대시보드를 함께 올립니다.",
+    "s5.s4h": "확인", "s5.s4d": "npm test로 585케이스를 돌리고, mcp.bat으로 MCP 서버를 등록해 도구 102종을 확인합니다.",
+    "s5.note": "법령 벡터 데이터는 저장소에 들어 있어 설치 직후 바로 검색됩니다. 별도 색인 서버가 없어도 <code>law_search</code>가 동작하는 것이 이 구성의 장점입니다.",
+    "pkg.h": "도구·명령·구성을 한 번에", "pkg.sub": "파일은 이 브라우저 안에서 만들어지고, 밖으로 나가지 않습니다",
+    "pkg.lead": "안내문·프로젝트 요약(Word에서 열리는 .doc)·MCP 도구 102종 전체 목록·서비스 89개 목록·파이프라인과 명령을 ZIP 하나로 묶었습니다. 압축하지 않고(store) 담아 어떤 압축 프로그램에서도 열리고, 파일 이름은 UTF-8이라 한글이 깨지지 않습니다.",
+    "pkg.btn": "통합 자료 패키지 내려받기 (.zip)",
+    "pkg.note": "패키지의 도구·서비스 목록은 저장소 파일에서 그대로 뽑았습니다. 실행 로그·토큰·실사용자 데이터는 어느 파일에도 들어 있지 않습니다.",
+    "pfn1": "00-안내.txt", "pf1": "수록 범위, 읽는 법, 수치의 출처",
+    "pfn2": "01-프로젝트-요약.doc", "pf2": "문제·설계·구성·실측·한계 — Word·한글에서 열림",
+    "pfn3": "02-MCP-도구-102.csv", "pf3": "도구 이름·분류·설명 (102종 전체)",
+    "pfn4": "03-서비스-89.csv", "pf4": "서비스 모듈 89개와 파일 이름",
+    "pfn5": "04-파이프라인-명령.csv", "pf5": "질문 처리 단계·슬래시 커맨드·크론·설치 명령",
+    "foot.note": "<b>기록이 AI 비서</b> — 국가기록원 기록관리교육센터의 교육·실무 질문을 받는 Discord 기반 AI 비서<br>\n      MCP 도구 102 · 서비스 89 · 테스트 585 · 법령 청크 68 · 입구 5<br>\n      v14.0 (저장소 기준) · 2026-12-06 공개 · 출처: 2026-02-28 Claude 웹세션 산출물 · 라이선스 MIT",
+    "footLabel": "바닥글 링크", "foot.l1": "저장소", "foot.l2": "포트폴리오", "foot.l3": "이 사이트", "foot.l4": "맨 위로",
+    "foot.copy": "© 2026 송창기 · 국가기록원 기록관리교육센터. 수치는 공개 저장소에서 직접 센 값이며, 원본 패키지와 다른 항목은 §04에 따로 적었습니다."
+  },
+  "en": {
+    "__title": "Records Assistant — a bot that answers records-management questions with the article text",
+    "__desc": "A Discord-based records-management AI assistant that answers from the articles of Korea's public records law. 102 MCP tools · 89 services · 585 tests · five entry points.",
+    "__ogTitle": "Records Assistant — answers grounded in law articles",
+    "__ogDesc": "“How many years is the retention period?” answered with the article number and a confidence grade.",
+    "__pkgHint": "5 files · ZIP and CRC self-check before saving · 0 B sent out",
+    "__pkgOk": "{n} files · {size} · ZIP verified · CRC verified · 0 B sent · {name}",
+    "__pkgErr": "Could not build the package",
+    "skip": "Skip to content",
+    "langLabel": "Language",
+    "navLabel": "Main sections",
+    "brand": "Records Assistant",
+    "nav.why": "What it is", "nav.demo": "Article answers", "nav.stack": "Architecture", "nav.measure": "Measured", "nav.run": "Install", "nav.bundle": "Bundle",
+    "hero.eb": "DISCORD · MCP · RECORDS TRAINING",
+    "hero.h1": "When the same question arrives daily,<br>the answer comes from the <em>article</em>",
+    "hero.lede": "“How many years is the retention period?” “When do we transfer records?” “Can we dispose of these?” — the questions the Records Management Education Center gets every day. Records Assistant returns an answer tied to <strong>the article text and a confidence grade</strong>, and puts training operations (courses, quizzes, glossary, certificates) and working tools (retention, transfer, appraisal, disposal) in the same conversation. It began on Discord and carries one brain across the web dashboard, Kakao, Slack and MCP.",
+    "hero.c1": "See an article answer", "hero.c2": "89 services", "hero.c3": "Download the bundle (.zip)", "hero.c4": "Measured numbers",
+    "hero.qh": "Quick start", "hero.qs": "Node 18+ · one install script brings up the bot, dashboard and MCP server together.",
+    "hero.code": "# 1) install\nbash setup.sh          # Windows: install.bat\n# 2) environment\ncp .env.example .env   # DISCORD_TOKEN, ANTHROPIC_API_KEY …\n# 3) run\nnpm start\n# 4) test — 34 files · 585 cases\nnpm test",
+    "s5.code": "# install · run\nbash setup.sh\ncp .env.example .env\nnpm start\nnpm test          # 34 files · 585 cases\n\n# register the MCP server (Claude Desktop etc.)\n./mcp.bat\n# or\nclaude mcp add records -- npx tsx mcp-server/index.ts",
+    "s4.v2": "123 + 34", "s4.v3": "89", "s4.v4": "34 files · 585 cases", "s4.v5": "102",
+    "s4.v6": "68 chunks", "s4.v7": "14", "s4.v8": "3 · 3 · 8",
+    "s4.w4": "calls to it( and test(", "s4.w5": "definitions in mcp-server/index.ts", "s4.w6": "Act 44 · Decree 8 · Rule 4 · Guideline 12",
+    "kpi1": "MCP tool definitions (mcp-server/index.ts)", "kpi2": "Service modules (law, training, records, analytics, integrations)",
+    "kpi3": "Test cases (34 files, vitest)", "kpi4": "Entry points — Discord, web, Kakao, Slack, MCP",
+    "s1.h": "Why cite the article at all", "s1.sub": "An answer you can check beats an answer that sounds right",
+    "s1.c1t": "Problem", "s1.c1h": "The answer is in the statute; the time is the person's", "s1.c1p": "The question repeats daily, but the search starts from zero each time: open the statute, find the article, compare it with agency guidance, and write the reply with the citation attached.",
+    "s1.c2t": "Design", "s1.c2h": "Find the grounds before the answer", "s1.c2p": "Vector search gathers the articles first, then the answer is written to cite them. Each answer carries its source articles and a confidence grade, so a person can verify it in the original text.",
+    "s1.c3t": "Extension", "s1.c3h": "Training and practice in one conversation", "s1.c3p": "A legal answer on its own leaves the follow-up unanswered: “so what do we do?” Retention calculation, transfer deadlines, checklists, quizzes and certificates are attached as tools so the task ends in one flow.",
+    "s2.h": "Pick a question, see the answer", "s2.sub": "Quoting the article chunks exactly as they sit in the repository",
+    "s2.lead": "These three question types repeat at the center. Press one and the page shows the articles the app would answer from. The quotes are the chunks in <code>data/law-vectors.json</code>; for the statute itself and later amendments, check the Korean Law Information Center.",
+    "s2.group": "Choose a question",
+    "s2.q1": "How many years is the retention period?", "s2.q1w": "Records officer · retention",
+    "s2.q2": "When do records move from the office to the archive?", "s2.q2w": "Records officer · transfer",
+    "s2.q3": "The retention period has passed — can we just dispose of it?", "s2.q3w": "Archivist · appraisal and disposal",
+    "s2.note": "The shape matches the app: summary → source articles → confidence grade. The grade comes from how many articles and which kinds of source back it.",
+    "s2.srcA": "Act + Decree", "s2.srcB": "Act + Guideline", "s2.srcC": "Act + Decree",
+    "s2.a1": "The Act divides retention into seven steps: permanent, semi-permanent, 30, 10, 5, 3 and 1 years. The clock starts on 1 January of the year after the most recently created record in that file. Which step applies is set out in the Enforcement Decree — permanent for state policy and citizens' rights and duties, semi-permanent for administrative reference, and shorter periods in proportion to how long the work is referenced.",
+    "s2.a2": "Records created or received by a business unit move to the archive (or a special archive) after the period set by presidential decree, within two years. For records kept 30 years or longer, the archive hands them to the permanent records institution ten years after the retention period starts. The working guideline tightens the timing: transfer in the first half of the year after the creation year ends.",
+    "s2.a3": "Not without a process. To dispose of records whose retention has expired, the head of the archive must obtain a review by the records appraisal committee, and submit the disposal list to the National Archives for comment. The Enforcement Decree adds the producing unit's opinion and the opinion of the competent permanent records institution.",
+    "s2.disclaim": "Quoted provisions are translated on this page; the Korean original sits in the repository. Before acting, check the current article at the Korean Law Information Center and your agency's guideline.",
+    "s2.gradeA": "A · 2 sources", "s2.gradeB": "A · 2 sources", "s2.gradeC": "A · 2 sources",
+    "s3.h": "Five doors, one brain", "s3.sub": "Add a channel without adding a second brain",
+    "s3.e2": "Web dashboard", "s3.e2d": "Admin API, KPIs and usage statistics calling the same service layer as the bot",
+    "s3.e3": "Kakao server", "s3.e3d": "A webhook server for the messenger channel; the same answers, no second bot",
+    "s3.e4": "Slack bot", "s3.e4d": "The same services behind a workplace tool; only command and reply formats differ",
+    "s3.e5": "MCP server", "s3.e5d": "Exposes the 102 tools to MCP clients such as Claude Desktop",
+    "s3.e1d": "14 slash commands, DMs and channel mentions — the default door that works right after install",
+    "s3.note": "The public repository carries no run logs and no production data. Every setting is a placeholder, and the seeded users and learners are test pseudonyms.",
+    "s3.tree": "src/\n├── bot.ts · slash-commands.ts   Discord entry\n├── services/                    89 services\n│   ├── law-vector-db … law search\n│   ├── curriculum … courses\n│   ├── retention …  retention calculation\n│   └── …\n├── tools/                       Notion, Drive, Gmail, Calendar, YouTube\n├── dashboard/                   web dashboard · admin API\n├── cron/                        morning briefing · weekly report · indexer\n├── security/                    RBAC 4 levels · audit log\n└── workflow/ · webhook/         workflow · webhook\nmcp-server/index.ts               102 MCP tools\ntests/                            34 files · 585 cases",
+    "s4.h": "Only numbers we counted", "s4.sub": "Where these differ from the README badge, this table wins",
+    "s4.th1": "Item", "s4.th2": "Measured", "s4.th3": "Where it was counted",
+    "s4.r1n": "Repository files", "s4.r2n": "TypeScript files", "s4.r3n": "Service modules", "s4.r4n": "Tests",
+    "s4.r5n": "MCP tools", "s4.r6n": "Law data", "s4.r7n": "Slash commands", "s4.r8n": "Plugins · cron · integrations",
+    "s4.n1": "<strong>Two places differ from the README</strong> — the original package had 280 files; the public repository has 274 after the logs were removed. The README badge says 583 tests; counting the repository gives 585. The table reports the repository.",
+    "s4.n2": "<strong>Scope of the law data</strong> — the 68 chunks are training material distilled from the public records act family. Unlike the original package's 8 statutes and 170-plus articles, the public repository holds these chunks. The final ground for any decision is always the statute in force.",
+    "s5.h": "From install to the first answer", "s5.sub": ".bat on Windows, .sh on macOS and Linux",
+    "s5.s1h": "Install", "s5.s1d": "setup.sh or install.bat prepares dependencies, folders and the PM2 definition.",
+    "s5.s2h": "Environment", "s5.s2d": "Copy .env.example and fill in the Discord token and model key. No value lives in the repository.",
+    "s5.s3h": "Run", "s5.s3d": "npm start brings up the bot; npm run server:start adds the dashboard.",
+    "s5.s4h": "Verify", "s5.s4d": "Run the 585 cases with npm test, then register the MCP server with mcp.bat to see the 102 tools.",
+    "s5.note": "The law vectors ship with the repository, so search works right after install. No separate index server is needed for <code>law_search</code> — that is the point of this layout.",
+    "pkg.h": "Tools, commands and layout in one file", "pkg.sub": "Built inside this browser; nothing leaves it",
+    "pkg.lead": "A readme, a project summary (.doc that opens in Word), the full list of 102 MCP tools, the list of 89 services, and the pipeline and command sheet, packed into one ZIP. Files are stored, not compressed, so any archiver opens them, and names are UTF-8 so nothing garbles.",
+    "pkg.btn": "Download the bundle (.zip)",
+    "pkg.note": "The tool and service lists are taken straight from the repository files. No run log, token or real user record is in any of them.",
+    "pfn1": "00-README.txt", "pf1": "What is inside, how to read it, where the figures come from",
+    "pfn2": "01-project-summary.doc", "pf2": "Problem, design, architecture, measurements, limits — opens in Word",
+    "pfn3": "02-mcp-tools-102.csv", "pf3": "Tool name, group, description — all 102",
+    "pfn4": "03-services-89.csv", "pf4": "The 89 service modules and their file names",
+    "pfn5": "04-pipeline-and-commands.csv", "pf5": "Answer pipeline stages, slash commands, cron jobs, install commands",
+    "foot.note": "<b>Records Assistant</b> — a Discord-based AI assistant for training and practice questions at the Records Management Education Center, National Archives of Korea<br>\n      102 MCP tools · 89 services · 585 tests · 68 law chunks · 5 doors<br>\n      v14.0 (repository) · published 2026-12-06 · source: Claude session of 2026-02-28 · MIT licence",
+    "footLabel": "Footer links", "foot.l1": "Repository", "foot.l2": "Portfolio", "foot.l3": "This site", "foot.l4": "Back to top",
+    "foot.copy": "© 2026 Song Chang-gi · Records Management Education Center, National Archives of Korea. Figures were counted in the public repository; items that differ from the original package are listed in §04."
+  }
+};
+</script>
+
+<script>
+window.PKG_FILES = function (lang) {
+  var en = lang === 'en';
+  var D = window.SITE_DATA;
+  var N = en
+    ? { readme: '00-README.txt', doc: '01-project-summary.doc', tools: '02-mcp-tools-102.csv',
+        services: '03-services-89.csv', pipeline: '04-pipeline-and-commands.csv',
+        zip: 'RECORDS-ASSISTANT_bundle_20261206.zip' }
+    : { readme: '00-안내.txt', doc: '01-프로젝트-요약.doc', tools: '02-MCP-도구-102.csv',
+        services: '03-서비스-89.csv', pipeline: '04-파이프라인-명령.csv',
+        zip: '기록이-AI비서_자료패키지_20261206.zip' };
+
+  var GROUP_EN = {
+    '법령 DB (3)': 'Law DB', 'ChromaDB (2)': 'ChromaDB', 'Notion (3)': 'Notion',
+    'Google Drive (2)': 'Google Drive', 'Gmail (2)': 'Gmail', 'Calendar (2)': 'Calendar',
+    'YouTube (3)': 'YouTube', '유틸리티 (6)': 'Utilities', 'v5.3 신규 도구': 'Added in v5.3'
+  };
+  var GROUP_KO = {
+    '법령 DB (3)': '법령 DB', 'ChromaDB (2)': '벡터 DB', 'Notion (3)': 'Notion',
+    'Google Drive (2)': 'Google Drive', 'Gmail (2)': 'Gmail', 'Calendar (2)': 'Calendar',
+    'YouTube (3)': 'YouTube', '유틸리티 (6)': '유틸리티', 'v5.3 신규 도구': 'v5.3 신규'
+  };
+
+  var tools = [[en ? 'Tool' : '도구', en ? 'Group' : '분류', en ? 'Description (source, Korean)' : '설명']];
+  for (var i = 0; i < D.tools.length; i++) {
+    var t = D.tools[i];
+    var g = en ? (GROUP_EN[t.group] || t.group) : (GROUP_KO[t.group] || t.group);
+    tools.push([t.name, g, t.desc]);
+  }
+
+  var services = [[en ? 'No.' : '번호', en ? 'Service module' : '서비스 모듈', 'src/services/…']];
+  for (var j = 0; j < D.services.length; j++) {
+    services.push([String(j + 1), D.services[j] + '.ts', 'src/services/' + D.services[j] + '.ts']);
+  }
+
+  var pipeline = en ? [
+    ['Stage', 'Component', 'What it does'],
+    ['1. Receive', 'bot.ts · slash-commands.ts', 'Slash command, DM or channel mention enters one gateway'],
+    ['2. Route', 'services/context-router.ts', 'Classify the question and pick tools for the user role and context'],
+    ['3. Ground', 'services/law-vector-db.ts', 'Hybrid lookup over the law chunks, FAQ and knowledge graph'],
+    ['4. Answer', 'services/* (analytics, feedback)', 'Write the answer with citations and a confidence grade, feed feedback into the next search'],
+    ['5. Schedule', 'cron/morning-briefing · weekly-report · auto-indexer', 'Deliver briefings before anyone asks'],
+    ['6. Expose', 'mcp-server/index.ts', 'Publish ' + D.tools.length + ' tools to MCP clients'],
+    ['Slash commands', D.slash_commands.join(' · ') + ' (' + D.slash_commands.length + ')', 'Discord command names in the repository'],
+    ['Cron', D.cron.join(' · '), 'Scheduled jobs'],
+    ['Plugins', D.plugins.join(' · '), 'Retention check, memo and date calculators'],
+    ['Install', 'bash setup.sh / install.bat → cp .env.example .env → npm start → npm test', 'Node 18+, ' + D.tests.files + ' test files']
+  ] : [
+    ['단계', '구성 요소', '하는 일'],
+    ['1. 수신', 'bot.ts · slash-commands.ts', '슬래시 커맨드·DM·채널 멘션이 하나의 게이트웨이로 들어옴'],
+    ['2. 라우팅', 'services/context-router.ts', '질문 유형을 분류하고 사용자 권한·맥락에 맞는 도구를 고름'],
+    ['3. 근거', 'services/law-vector-db.ts', '법령 청크·FAQ·지식 그래프를 하이브리드로 조회'],
+    ['4. 답변', 'services/* (analytics, feedback)', '조문을 인용한 답과 신뢰도 등급을 만들고 피드백을 다음 검색에 반영'],
+    ['5. 예약', 'cron/morning-briefing · weekly-report · auto-indexer', '묻기 전에 브리핑을 먼저 보냄'],
+    ['6. 노출', 'mcp-server/index.ts', D.tools.length + '개 도구를 MCP 클라이언트에 공개'],
+    ['슬래시 커맨드', D.slash_commands.join(' · ') + ' (' + D.slash_commands.length + ')', '저장소에 정의된 Discord 명령 이름'],
+    ['크론', D.cron.join(' · '), '예약 작업'],
+    ['플러그인', D.plugins.join(' · '), '보존기간 점검·메모·날짜 계산'],
+    ['설치', 'bash setup.sh / install.bat → cp .env.example .env → npm start → npm test', 'Node 18+, 테스트 ' + D.tests.files + '파일']
+  ];
+
+  var readme = en ? [
+    'Records Assistant — project bundle',
+    'Generated 2026-12-06 · Song Chang-gi, Records Management Education Center, National Archives of Korea',
+    '',
+    'WHAT IS IN THIS ZIP (5 files)',
+    '  00-README.txt .................. this file',
+    '  01-project-summary.doc ......... problem, design, architecture, measurements, limits',
+    '  02-mcp-tools-102.csv ........... all ' + D.tools.length + ' MCP tools with group and description',
+    '  03-services-89.csv ............. the ' + D.services.length + ' service modules',
+    '  04-pipeline-and-commands.csv ... pipeline stages, slash commands, cron, install commands',
+    '',
+    'HOW TO READ',
+    '  · CSVs carry a UTF-8 BOM so Excel opens them without garbling; comma delimiter, CRLF line endings.',
+    '  · 01-project-summary.doc is HTML saved as .doc — Word and Hangul open it directly.',
+    '  · Nothing is compressed (store), so any archiver reads it.',
+    '',
+    'WHERE THE FIGURES COME FROM',
+    '  Counted in the public repository: ' + D.tools.length + ' MCP tool definitions in mcp-server/index.ts, ' +
+      D.services.length + ' service modules under src/services, ' + D.tests.files + ' test files with ' + D.tests.cases +
+      ' cases, ' + D.law.length + ' law chunks (Act 44 · Decree 8 · Rule 4 · Guideline 12), ' + D.slash_commands.length + ' slash commands.',
+    '  The README badge says 583 cases and the original package had 280 files; this bundle reports the repository (585 cases, 274 files).',
+    '',
+    'WHAT IS NOT IN THIS ZIP',
+    '  Run logs, tokens, .env values and real user records. The public repository excludes them and so does this bundle.',
+    '  Descriptions in column 3 of 02-mcp-tools-102.csv are the Korean strings as written in the source.',
+    '',
+    'PRIVACY',
+    '  Built inside the browser of whoever downloaded it. No byte was sent anywhere; no server call, account or tracking in the path.',
+    '',
+    'SOURCE · LICENCE',
+    '  https://discord-ai-assistant.archives.ai.kr/ · https://github.com/changgi/discord-ai-assistant · MIT',
+    '  The quoted law text is training data distilled for this project; check the statute in force before acting.'
+  ].join('\r\n') : [
+    '기록이 AI 비서 — 프로젝트 자료 패키지',
+    '2026-12-06 생성 · 송창기 · 국가기록원 기록관리교육센터',
+    '',
+    '이 ZIP에 든 것 (5종)',
+    '  00-안내.txt .................... 이 파일',
+    '  01-프로젝트-요약.doc ........... 문제·설계·구성·실측·한계',
+    '  02-MCP-도구-102.csv ............ MCP 도구 ' + D.tools.length + '종 전체 목록(분류·설명)',
+    '  03-서비스-89.csv ............... 서비스 모듈 ' + D.services.length + '개 목록',
+    '  04-파이프라인-명령.csv ......... 처리 단계·슬래시 커맨드·크론·설치 명령',
+    '',
+    '읽는 법',
+    '  · CSV는 UTF-8 BOM으로 저장해 엑셀에서 한글이 깨지지 않습니다. 구분자는 쉼표, 줄바꿈은 CRLF입니다.',
+    '  · 01-프로젝트-요약.doc은 .doc로 저장한 HTML이라 Word·한글에서 바로 열립니다.',
+    '  · 이 ZIP은 압축하지 않고(store) 담았으므로 어떤 압축 프로그램에서도 열립니다.',
+    '',
+    '수치의 출처',
+    '  공개 저장소에서 직접 센 값입니다 — MCP 도구 ' + D.tools.length + '종(mcp-server/index.ts), 서비스 ' + D.services.length +
+      '개(src/services), 테스트 ' + D.tests.files + '파일 ' + D.tests.cases + '케이스, 법령 청크 ' + D.law.length +
+      '개(법률 44·시행령 8·시행규칙 4·지침 12), 슬래시 커맨드 ' + D.slash_commands.length + '종.',
+    '  README 배지는 583케이스, 원본 배포본은 280파일이지만 이 묶음은 저장소 실측(585케이스·274파일)을 적었습니다.',
+    '',
+    '이 ZIP에 없는 것',
+    '  실행 로그·토큰·.env 값·실사용자 데이터입니다. 공개 저장소와 같은 기준으로 뺐습니다.',
+    '',
+    '개인정보',
+    '  이 압축 파일은 받는 사람의 브라우저 안에서 만들어졌습니다. 어느 바이트도 밖으로 나가지 않았고 서버 호출·계정·추적이 없습니다.',
+    '',
+    '출처 · 라이선스',
+    '  https://discord-ai-assistant.archives.ai.kr/ · https://github.com/changgi/discord-ai-assistant · MIT',
+    '  인용한 법령 텍스트는 이 프로젝트를 위해 정리한 교육용 데이터입니다. 실제 처분 전 현행 법령을 확인하세요.'
+  ].join('\r\n');
+
+  var doc = window.PKG_DOC({
+    lang: en ? 'en' : 'ko',
+    title: en ? 'Records Assistant — project summary' : '기록이 AI 비서 — 프로젝트 요약',
+    meta: en
+      ? ['Records Management Education Center, National Archives of Korea', 'published 2026-12-06', 'repository: github.com/changgi/discord-ai-assistant']
+      : ['국가기록원 기록관리교육센터', '2026-12-06 공개', '저장소: github.com/changgi/discord-ai-assistant'],
+    sections: en ? [
+      { h: 'Problem', p: ['The same questions arrive daily — retention periods, transfer timing, disposal procedure — and each one costs a search through the statute, the decree and the agency guideline before a cited reply can be written.'] },
+      { h: 'Design', p: ['Gather the article text first, then write the answer to cite it. Every answer carries its sources and a confidence grade so a person can verify it in the original.', 'Training operations and working tools sit behind the same service layer, so one conversation can answer a legal question and then calculate a transfer deadline.'] },
+      { h: 'Architecture', kvHead: ['Layer', 'Content'], kv: [
+        ['Entry points', 'Discord bot · web dashboard · Kakao server · Slack bot · MCP server'],
+        ['Service layer', D.services.length + ' modules under src/services'],
+        ['Tools', D.tools.length + ' MCP tool definitions in mcp-server/index.ts'],
+        ['Law data', D.law.length + ' chunks — Act 44, Decree 8, Rule 4, Guideline 12'],
+        ['Scheduled', 'morning briefing · weekly report · auto indexer'],
+        ['Security', 'RBAC 4 levels · AES-256-GCM · rate limiter · audit log · PII masking']
+      ] },
+      { h: 'Measured', ul: [
+        D.tests.files + ' test files · ' + D.tests.cases + ' cases (vitest)',
+        D.services.length + ' service modules · ' + D.slash_commands.length + ' slash commands',
+        '274 files tracked in the public repository',
+        'README badge 583 cases and original package 280 files — the table reports the repository'
+      ] },
+      { h: 'Limits', ul: [
+        'The 68 law chunks are training data distilled from the public records act family, not a live statute feed.',
+        'Confidence grades rank the grounding, not the legal correctness of a decision.',
+        'Run logs and production data are not published; seeded learners are pseudonyms.'
+      ] }
+    ] : [
+      { h: '문제', p: ['보존기간·이관 시기·폐기 절차 같은 질문이 매일 반복되고, 답 하나에 법령·시행령·기관 지침을 차례로 찾아 조문을 붙이는 시간이 듭니다.'] },
+      { h: '설계', p: ['조문을 먼저 모으고, 그 조문을 인용한 답을 씁니다. 답변마다 근거 조문과 신뢰도 등급을 붙여 사람이 원문에서 확인할 수 있게 했습니다.', '교육 운영과 실무 도구를 같은 서비스 계층 뒤에 두어, 한 대화에서 법령 답변 뒤에 이관 기한 계산까지 이어집니다.'] },
+      { h: '구성', kvHead: ['계층', '내용'], kv: [
+        ['입구', 'Discord 봇 · 웹 대시보드 · 카카오 서버 · 슬랙 봇 · MCP 서버'],
+        ['서비스 계층', 'src/services ' + D.services.length + '개 모듈'],
+        ['도구', 'mcp-server/index.ts MCP 도구 ' + D.tools.length + '종'],
+        ['법령 데이터', '청크 ' + D.law.length + '개 — 법률 44 · 시행령 8 · 시행규칙 4 · 지침 12'],
+        ['예약 작업', '아침 브리핑 · 주간 리포트 · 자동 인덱서'],
+        ['보안', 'RBAC 4등급 · AES-256-GCM · 레이트 리미터 · 감사 로그 · PII 마스킹']
+      ] },
+      { h: '실측', ul: [
+        '테스트 ' + D.tests.files + '파일 · ' + D.tests.cases + '케이스(vitest)',
+        '서비스 ' + D.services.length + '개 · 슬래시 커맨드 ' + D.slash_commands.length + '종',
+        '공개 저장소 추적 파일 274개',
+        'README 배지 583케이스·원본 배포본 280파일 — 표는 저장소 실측을 적음'
+      ] },
+      { h: '한계', ul: [
+        '법령 청크 68개는 공공기록물법 계열을 정리한 교육용 데이터이며 실시간 법령 피드가 아닙니다.',
+        '신뢰도 등급은 근거의 충실도를 나타내며, 처분의 법적 정당성을 보증하지 않습니다.',
+        '실행 로그와 운영 데이터는 공개하지 않았고, 시드 수강생은 가명입니다.'
+      ] }
+    ],
+    footer: en
+      ? ['Built in the browser of the visitor who downloaded it · no data sent', 'https://discord-ai-assistant.archives.ai.kr/']
+      : ['받는 사람의 브라우저 안에서 생성 · 외부 전송 0B', 'https://discord-ai-assistant.archives.ai.kr/']
+  });
+
+  return {
+    name: N.zip,
+    files: [
+      { name: N.readme, text: readme },
+      { name: N.doc, text: doc },
+      { name: N.tools, text: window.PKG_CSV(tools) },
+      { name: N.services, text: window.PKG_CSV(services) },
+      { name: N.pipeline, text: window.PKG_CSV(pipeline) }
+    ]
+  };
+};
+</script>
+
+<script>/* ── 공통 키트: KO/EN 전환 · 브라우저 내 무압축 ZIP ─────────────────────────
+   외부 라이브러리 0KB. ZIP은 local header + central directory + EOCD를 직접 씁니다.
+   파일 이름은 UTF-8(일반 플래그 0x0800), 압축 방식 store(0), CRC-32 자기검사 후 저장. */
+(function () {
+  'use strict';
+
+  var D = window.I18N_DATA || { ko: {}, en: {} };
+  var KEY = window.LANG_KEY || 'site-lang-v1';
+  var lang = 'ko';
+
+  function dict(l) { return (D[l] || D.ko || {}); }
+  function t(key, l) {
+    var v = dict(l || lang)[key];
+    if (v === undefined || v === null) v = dict('ko')[key];
+    return v === undefined || v === null ? '' : v;
+  }
+
+  function paramLang() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'ko' || q === 'en') return q;
+    } catch (e) {}
+    return null;
+  }
+  function storedLang() {
+    try {
+      var v = window.localStorage.getItem(KEY);
+      if (v === 'ko' || v === 'en') return v;
+    } catch (e) {}
+    return null;
+  }
+
+  function setAttr(el, attr, val) {
+    if (val === '' || val === undefined || val === null) return;
+    el.setAttribute(attr, val);
+  }
+
+  function apply(l, opts) {
+    lang = (l === 'en') ? 'en' : 'ko';
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('data-lang', lang);
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      var v = t(k);
+      if (v !== '') nodes[i].textContent = v;
+    }
+    var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmlNodes.length; j++) {
+      var hk = htmlNodes[j].getAttribute('data-i18n-html');
+      var hv = t(hk);
+      if (hv !== '') htmlNodes[j].innerHTML = hv;
+    }
+    var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var a = 0; a < ariaNodes.length; a++) {
+      setAttr(ariaNodes[a], 'aria-label', t(ariaNodes[a].getAttribute('data-i18n-aria')));
+    }
+    var titleNodes = document.querySelectorAll('[data-i18n-title]');
+    for (var ti = 0; ti < titleNodes.length; ti++) {
+      setAttr(titleNodes[ti], 'title', t(titleNodes[ti].getAttribute('data-i18n-title')));
+    }
+
+    var titleKey = t('__title');
+    if (titleKey) document.title = titleKey;
+    var descKey = t('__desc');
+    if (descKey) {
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', descKey);
+    }
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt && t('__ogTitle')) ogt.setAttribute('content', t('__ogTitle'));
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd && t('__ogDesc')) ogd.setAttribute('content', t('__ogDesc'));
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute('content', lang === 'ko' ? 'ko_KR' : 'en_US');
+
+    var btns = document.querySelectorAll('[data-lang-btn]');
+    for (var b = 0; b < btns.length; b++) {
+      var isOn = btns[b].getAttribute('data-lang-btn') === lang;
+      btns[b].setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    }
+
+    try { window.localStorage.setItem(KEY, lang); } catch (e) {}
+    if (opts && opts.push !== false) {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', u.toString());
+      } catch (e) {}
+    }
+    var dlg = document.querySelector('[data-pkg-hint]');
+    if (dlg) dlg.textContent = t('__pkgHint');
+
+    try {
+      document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
+    } catch (e) {}
+  }
+
+  var initial = paramLang() || storedLang() || 'ko';
+  apply(initial, { push: !!paramLang() });
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-lang-btn]') : null;
+    if (!el) return;
+    ev.preventDefault();
+    apply(el.getAttribute('data-lang-btn'));
+  });
+
+  /* ── CRC-32 ───────────────────────────────────────────────────────────── */
+  var CRC_TABLE = (function () {
+    var tab = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      tab[n] = c >>> 0;
+    }
+    return tab;
+  })();
+  function crc32(bytes) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function dosDateTime(d) {
+    var year = d.getFullYear() < 1980 ? 1980 : d.getFullYear();
+    var time = ((d.getHours() & 0x1F) << 11) | ((d.getMinutes() & 0x3F) << 5) | ((d.getSeconds() / 2) & 0x1F);
+    var date = (((year - 1980) & 0x7F) << 9) | (((d.getMonth() + 1) & 0x0F) << 5) | (d.getDate() & 0x1F);
+    return { time: time & 0xFFFF, date: date & 0xFFFF };
+  }
+
+  function u16(v) { return new Uint8Array([v & 0xFF, (v >>> 8) & 0xFF]); }
+  function u32(v) { return new Uint8Array([v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]); }
+  function concat(parts) {
+    var len = 0, i;
+    for (i = 0; i < parts.length; i++) len += parts[i].length;
+    var out = new Uint8Array(len), off = 0;
+    for (i = 0; i < parts.length; i++) { out.set(parts[i], off); off += parts[i].length; }
+    return out;
+  }
+
+  /* files: [{name, text}] (text는 UTF-8로 저장, BOM이 필요하면 호출 측이 넣는다) */
+  function buildZip(files) {
+    var enc = new TextEncoder();
+    var dt = dosDateTime(new Date());
+    var locals = [], centrals = [];
+    var offset = 0;
+
+    for (var i = 0; i < files.length; i++) {
+      var nameBytes = enc.encode(files[i].name);
+      var dataBytes = files[i].text instanceof Uint8Array ? files[i].text : enc.encode(files[i].text);
+      var crc = crc32(dataBytes);
+      var common = concat([
+        u16(0x0800),        // flag: UTF-8 이름
+        u16(0),             // method: store
+        u16(dt.time), u16(dt.date),
+        u32(crc), u32(dataBytes.length), u32(dataBytes.length),
+        u16(nameBytes.length), u16(0)
+      ]);
+      var local = concat([u32(0x04034b50), u16(20), common, nameBytes, dataBytes]);
+      var central = concat([
+        u32(0x02014b50), u16(20), u16(20), common, u16(0), u16(0), u16(0),
+        u32(0), u32(offset), nameBytes
+      ]);
+      locals.push(local);
+      centrals.push(central);
+      offset += local.length;
+    }
+
+    var cd = concat(centrals);
+    var eocd = concat([
+      u32(0x06054b50), u16(0), u16(0),
+      u16(files.length), u16(files.length),
+      u32(cd.length), u32(offset), u16(0)
+    ]);
+    return { bytes: concat(locals.concat([cd, eocd])), count: files.length, cdOffset: offset, cdSize: cd.length };
+  }
+
+  /* 내려받기 전 자기검사: 서명·항목 수·항목별 CRC */
+  function verifyZip(zip, files) {
+    var b = zip.bytes;
+    if (!(b[0] === 0x50 && b[1] === 0x4B && b[2] === 0x03 && b[3] === 0x04)) return 'ZIP 서명 불일치';
+    var eocdPos = b.length - 22;
+    if (!(b[eocdPos] === 0x50 && b[eocdPos + 1] === 0x4B && b[eocdPos + 2] === 0x05 && b[eocdPos + 3] === 0x06)) return 'EOCD 불일치';
+    var count = b[eocdPos + 10] | (b[eocdPos + 11] << 8);
+    if (count !== files.length) return '항목 수 불일치';
+    var p = 0;
+    for (var i = 0; i < files.length; i++) {
+      if (!(b[p] === 0x50 && b[p + 1] === 0x4B && b[p + 2] === 0x03 && b[p + 3] === 0x04)) return '로컬 헤더 불일치';
+      var flags = b[p + 6] | (b[p + 7] << 8);
+      var crc = (b[p + 14] | (b[p + 15] << 8) | (b[p + 16] << 16) | (b[p + 17] << 24)) >>> 0;
+      var size = (b[p + 18] | (b[p + 19] << 8) | (b[p + 20] << 16) | (b[p + 21] << 24)) >>> 0;
+      var nlen = b[p + 26] | (b[p + 27] << 8);
+      var elen = b[p + 28] | (b[p + 29] << 8);
+      if (flags !== 0x0800) return 'UTF-8 플래그 아님';
+      var start = p + 30 + nlen + elen;
+      var body = b.subarray(start, start + size);
+      if (crc32(body) !== crc) return 'CRC 불일치';
+      p = start + size;
+    }
+    return null;
+  }
+
+  function fmtBytes(n) {
+    if (n < 1024) return n + 'B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + 'KB';
+    return (n / (1024 * 1024)).toFixed(2) + 'MB';
+  }
+
+  var toastTimer = null;
+  function toast(msg, ok) {
+    var el = document.getElementById('pkgToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.setAttribute('data-show', 'true');
+    el.setAttribute('data-ok', ok ? 'true' : 'false');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.setAttribute('data-show', 'false'); }, ok ? 9000 : 12000);
+  }
+
+  function download(name, bytes, mime) {
+    var blob = new Blob([bytes], { type: mime || 'application/zip' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+    return blob.size;
+  }
+
+  function makePackage() {
+    if (typeof window.PKG_FILES !== 'function') return;
+    var spec = window.PKG_FILES(lang);
+    var files = spec.files;
+    var zip = buildZip(files);
+    var problem = verifyZip(zip, files);
+    if (problem) {
+      toast(t('__pkgErr') + ' — ' + problem, false);
+      return;
+    }
+    var size = download(spec.name, zip.bytes, 'application/zip');
+    var msg = t('__pkgOk')
+      .replace('{n}', String(files.length))
+      .replace('{size}', fmtBytes(zip.bytes.length))
+      .replace('{name}', spec.name);
+    toast(msg, true);
+    document.documentElement.setAttribute('data-pkg-bytes', String(zip.bytes.length));
+    document.documentElement.setAttribute('data-pkg-files', String(files.length));
+    document.documentElement.setAttribute('data-pkg-size-echo', String(size));
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-pkg]') : null;
+    if (!el) return;
+    ev.preventDefault();
+    try {
+      makePackage();
+    } catch (e) {
+      toast(t('__pkgErr') + ' — ' + (e && e.message ? e.message : 'unknown'), false);
+    }
+  });
+
+  /* ── 문서 도우미: UTF-8 BOM CSV · Word에서 열리는 .doc ──────────────── */
+  function csvCell(v) {
+    var s = v === undefined || v === null ? '' : String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  window.PKG_CSV = function (rows) {
+    var body = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+    return '\ufeff' + body + '\r\n';
+  };
+  function esc(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  window.PKG_DOC = function (spec) {
+    var out = [];
+    out.push('\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="' + (spec.lang || 'ko') + '">');
+    out.push('<head><meta charset="utf-8"><title>' + esc(spec.title) + '</title>');
+    out.push('<style>@page{size:A4;margin:2cm}body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:10.5pt;line-height:1.7;color:#111}h1{font-size:17pt;margin:0 0 6pt}h2{font-size:12pt;margin:16pt 0 6pt;border-bottom:1px solid #ccc;padding-bottom:3pt}p{margin:0 0 6pt}li{margin:0 0 3pt}table{border-collapse:collapse;width:100%;margin:4pt 0 10pt;font-size:9.5pt}th,td{border:1px solid #bbb;padding:4pt 6pt;text-align:left;vertical-align:top}th{background:#f2f2f2}.meta{color:#555;font-size:9pt;margin:0 0 12pt}</style></head><body>');
+    out.push('<h1>' + esc(spec.title) + '</h1>');
+    if (spec.meta) out.push('<p class="meta">' + spec.meta.map(esc).join(' · ') + '</p>');
+    (spec.sections || []).forEach(function (s) {
+      out.push('<h2>' + esc(s.h) + '</h2>');
+      (s.p || []).forEach(function (p) { out.push('<p>' + esc(p) + '</p>'); });
+      if (s.ul) out.push('<ul>' + s.ul.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul>');
+      if (s.kv) {
+        out.push('<table><tr><th>' + esc(s.kvHead ? s.kvHead[0] : '') + '</th><th>' + esc(s.kvHead ? s.kvHead[1] : '') + '</th></tr>' +
+          s.kv.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>');
+      }
+    });
+    if (spec.footer) out.push('<p class="meta">' + spec.footer.map(esc).join(' · ') + '</p>');
+    out.push('</body></html>');
+    return out.join('\n');
+  };
+
+  /* 테스트/검증용 훅 — 페이지 안에서만 쓰입니다. */
+  window.PKG_KIT = {
+    build: function (l) { return buildZip(window.PKG_FILES(l || lang).files); },
+    files: function (l) { return window.PKG_FILES(l || lang); },
+    verify: function (l) {
+      var spec = window.PKG_FILES(l || lang);
+      return verifyZip(buildZip(spec.files), spec.files);
+    },
+    lang: function () { return lang; },
+    apply: apply
+  };
+})();</script>
+
+<script>
+(function () {
+  'use strict';
+  var D = window.SITE_DATA;
+  var law = D.law;
+
+  function find(source, article) {
+    for (var i = 0; i < law.length; i++) {
+      if (law[i].source === source && law[i].article === article) return law[i];
+    }
+    return null;
+  }
+
+  var CASES = {
+    period: { grade: 's2.gradeA', src: 's2.srcA', body: 's2.a1',
+      cites: [find('법률', '제27조'), find('시행령', '제25조')] },
+    transfer: { grade: 's2.gradeB', src: 's2.srcB', body: 's2.a2',
+      cites: [find('법률', '제26조'), find('지침', '제2장 제4절')] },
+    disposal: { grade: 's2.gradeC', src: 's2.srcC', body: 's2.a3',
+      cites: [find('법률', '제32조'), find('시행령', '제39조')] }
+  };
+
+  function t(key) {
+    var lang = document.documentElement.getAttribute('data-lang') || 'ko';
+    var d = (window.I18N_DATA[lang] || {})[key];
+    return d === undefined ? '' : d;
+  }
+
+  var LAW_EN = {
+    '법률|제27조': { s: 'Act', a: '§27', t: 'Retention periods', c: 'Retention periods are divided into permanent, semi-permanent, 30 years, 10 years, 5 years, 3 years and 1 year. The period runs from 1 January of the year following the year in which the most recently created record of that file was created.' },
+    '시행령|제25조': { s: 'Enforcement Decree', a: '§25', t: 'Retention classes and how they are set', c: 'Permanent: state policy, and matters of citizens\' rights and duties. Semi-permanent: matters used for administrative or management reference. 30 years: long-term work of ten years or more. 10 years: policy implementation and system matters. 5 years: general work. 3 years: simple work. 1 year: matters whose administrative value ends on completion.' },
+    '법률|제26조': { s: 'Act', a: '§26', t: 'Transfer of records', c: 'Records created or received by a business unit must be transferred to the archive or a special archive once the period set by presidential decree has passed, within a two-year range. Records retained 30 years or more are transferred by the archive to the permanent records institution ten years after the retention period began.' },
+    '지침|제2장 제4절': { s: 'Guideline', a: 'Ch. 2 §4', t: 'Transfer of records (2025)', c: 'Transfer from a business unit to the archive takes place in the first half of the year after the creation year ends. Electronic records are transferred online through the records system; non-electronic records are handed over in archival boxes with a transfer list.' },
+    '법률|제32조': { s: 'Act', a: '§32', t: 'Disposal of records', c: 'The head of the archive decides whether to dispose of records whose retention period has expired, after review by the records appraisal committee, and must submit the disposal list to the National Archives for comment.' },
+    '시행령|제39조': { s: 'Enforcement Decree', a: '§39', t: 'Disposal procedure', c: 'The head of the archive may dispose of records whose retention has expired after collecting the producing unit\'s opinion and after review by the records appraisal committee. The disposal list goes to the competent permanent records institution for an opinion on whether to keep the records.' }
+  };
+
+  function render(key) {
+    var c = CASES[key];
+    if (!c) return;
+    var en = (document.documentElement.getAttribute('data-lang') || 'ko') === 'en';
+    var list = document.getElementById('ansCites');
+    var html = '';
+    for (var i = 0; i < c.cites.length; i++) {
+      var a = c.cites[i];
+      if (!a) continue;
+      var tr = en ? LAW_EN[a.source + '|' + a.article] : null;
+      var src = tr ? tr.s : a.source;
+      var art = tr ? tr.a : a.article;
+      var title = tr ? tr.t : a.title;
+      var body = tr ? tr.c : a.content;
+      html += '<li><div class="ct"><span class="cn">' + src + ' ' + art +
+        '</span><span class="ch">' + title + '</span></div><p class="cb">' + body + '</p></li>';
+    }
+    list.innerHTML = html;
+    document.getElementById('ansBody').textContent = t(c.body);
+    document.getElementById('ansGrade').textContent = t(c.grade);
+    document.getElementById('ansSrc').textContent = t(c.src);
+    var btns = document.querySelectorAll('[data-q]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-q') === key ? 'true' : 'false');
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-q]') : null;
+    if (!el) return;
+    render(el.getAttribute('data-q'));
+  });
+
+  document.addEventListener('langchange', function () {
+    var on = document.querySelector('[data-q][aria-pressed="true"]');
+    render(on ? on.getAttribute('data-q') : 'period');
+  });
+
+  render('period');
+})();
+</script>
 </body>
 </html>

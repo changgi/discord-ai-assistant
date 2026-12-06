@@ -9,6 +9,8 @@
 
 **전시 페이지** · https://discord-ai-assistant.archives.ai.kr
 
+**KO / EN · 통합 자료 패키지** — 전시 페이지 오른쪽 위 `KO / EN` 토글(`?lang=en`·`localStorage` 유지). 아래 버튼 하나로 안내문·프로젝트 요약(.doc)·MCP 도구 102종 목록·서비스 89개 목록(.csv)을 브라우저 안에서 만들어 내려받습니다(외부 전송 0B).
+
 ---
 
 ## 왜 만들었나
