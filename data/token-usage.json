@@ -1,0 +1,19 @@
+{
+  "haiku": {
+    "input": 0,
+    "output": 0,
+    "calls": 0
+  },
+  "sonnet": {
+    "input": 0,
+    "output": 0,
+    "calls": 0
+  },
+  "local": {
+    "calls": 13
+  },
+  "saved": {
+    "calls": 13,
+    "estimatedTokens": 7800
+  }
+}

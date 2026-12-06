@@ -1,0 +1,46 @@
+{
+  "id": "date-calculator",
+  "name": "이관 기한 계산기",
+  "version": "1.0.0",
+  "description": "기록물 이관/폐기/보존 기한을 자동 계산합니다.",
+  "author": "기록관리교육센터",
+  "tools": [
+    {
+      "name": "calc_transfer_deadline",
+      "description": "기록물 이관 기한을 계산합니다. 생산년도와 보존기간을 입력하면 이관 시기를 알려줍니다.",
+      "handler": "calcTransferDeadline",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "production_year": { "type": "number", "description": "기록물 생산년도 (예: 2020)" },
+          "retention_period": { "type": "number", "description": "보존기간 (년, 예: 5)" },
+          "type": { "type": "string", "enum": ["이관", "폐기", "재분류"], "description": "기한 유형" }
+        },
+        "required": ["production_year", "retention_period"]
+      }
+    },
+    {
+      "name": "calc_bulk_deadlines",
+      "description": "여러 기록물의 기한을 일괄 계산합니다.",
+      "handler": "calcBulkDeadlines",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "description": "기록물 목록 [{name, production_year, retention_period}]",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "production_year": { "type": "number" },
+                "retention_period": { "type": "number" }
+              }
+            }
+          }
+        },
+        "required": ["records"]
+      }
+    }
+  ]
+}

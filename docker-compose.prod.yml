@@ -1,0 +1,53 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    container_name: archives-ai
+    restart: always
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Seoul
+    ports:
+      - "3000:3000"
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./plugins:/app/plugins
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  nginx:
+    image: nginx:alpine
+    container_name: archives-nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      app:
+        condition: service_healthy
+
+  backup:
+    image: alpine:latest
+    container_name: archives-backup
+    restart: always
+    volumes:
+      - ./data:/data:ro
+      - ./backups:/backups
+    entrypoint: /bin/sh
+    command: -c "while true; do DATE=$$(date +%Y%m%d_%H%M); tar czf /backups/data-$$DATE.tar.gz /data; find /backups -mtime +7 -delete; sleep 86400; done"

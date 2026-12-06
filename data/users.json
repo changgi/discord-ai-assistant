@@ -1,0 +1,26 @@
+[
+  {
+    "id": "test-123",
+    "platform": "discord",
+    "displayName": "테스트",
+    "role": "student",
+    "createdAt": "2026-02-28T01:16:18.950Z",
+    "lastActive": "2026-02-28T01:16:18.951Z"
+  },
+  {
+    "id": "e2e-admin",
+    "platform": "discord",
+    "displayName": "관리자",
+    "role": "admin",
+    "createdAt": "2026-02-28T01:16:28.440Z",
+    "lastActive": "2026-02-28T01:16:28.440Z"
+  },
+  {
+    "id": "e2e-guest",
+    "platform": "discord",
+    "displayName": "게스트",
+    "role": "student",
+    "createdAt": "2026-02-28T01:16:28.442Z",
+    "lastActive": "2026-02-28T01:16:28.442Z"
+  }
+]

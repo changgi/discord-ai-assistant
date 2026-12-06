@@ -1,0 +1,117 @@
+# .github/workflows/ci.yml
+# 🏛️ 기록이 AI 비서 v4.5.2 - CI/CD 파이프라인
+
+name: CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  NODE_VERSION: "20"
+
+jobs:
+  # ── 1단계: 타입 체크 ──
+  typecheck:
+    name: TypeScript Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+
+  # ── 2단계: 테스트 (매트릭스 분할) ──
+  test:
+    name: Test / ${{ matrix.group }}
+    runs-on: ubuntu-latest
+    needs: typecheck
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [unit, e2e, mcp, integration]
+    env:
+      DISCORD_TOKEN: test
+      ANTHROPIC_API_KEY: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Run ${{ matrix.group }} tests
+        run: |
+          case "${{ matrix.group }}" in
+            unit)        npx vitest run tests/agents.test.ts tests/tools.test.ts tests/chroma.test.ts tests/stats.test.ts ;;
+            e2e)         npx vitest run tests/e2e.test.ts tests/e2e-pipeline.test.ts ;;
+            mcp)         npx vitest run tests/mcp.test.ts tests/mcp-advanced.test.ts ;;
+            integration) npx vitest run tests/integration.test.ts ;;
+          esac
+
+  # ── 3단계: 커버리지 ──
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    needs: test
+    env:
+      DISCORD_TOKEN: test
+      ANTHROPIC_API_KEY: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+
+  # ── 4단계: Docker 빌드 ──
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t archives-ai-secretary:${{ github.sha }} .
+      - name: Smoke Test
+        run: |
+          docker run -d --name test-bot \
+            -e DISCORD_TOKEN=test -e ANTHROPIC_API_KEY=test \
+            archives-ai-secretary:${{ github.sha }}
+          sleep 5
+          docker logs test-bot 2>&1 | head -20
+          docker stop test-bot
+
+  # ── 5단계: 릴리스 (main + 태그) ──
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    needs: [test, docker]
+    if: github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release:')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci && npm run build
+      - name: Package
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          tar czf archives-ai-secretary-v${VERSION}.tar.gz \
+            --exclude='node_modules' --exclude='.git' .
+      - uses: softprops/action-gh-release@v1
+        with:
+          files: archives-ai-secretary-*.tar.gz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

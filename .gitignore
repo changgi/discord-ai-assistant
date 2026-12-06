@@ -1,0 +1,28 @@
+node_modules/
+dist/
+logs/
+*.tar.gz
+
+# 환경변수 (비밀!)
+.env
+
+# 데이터 (로컬 생성)
+data/usage-stats.json
+data/indexer-state.json
+data/chroma-vectors.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# 공개 이관 시 제외 (2026-12-06)
+logs/*
+!logs/.gitkeep
+*.log
+.env.local
+config.json

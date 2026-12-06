@@ -1,0 +1,12 @@
+{"id":"evt_1772239175813_000001","type":"message.received","timestamp":"2026-02-28T00:39:35.813Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772239175814_000002","type":"tool.called","timestamp":"2026-02-28T00:39:35.814Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772239175814_000003","type":"response.generated","timestamp":"2026-02-28T00:39:35.814Z","data":{"length":500},"metadata":{}}
+{"id":"evt_1772239463021_000001","type":"message.received","timestamp":"2026-02-28T00:44:23.021Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772239463022_000002","type":"tool.called","timestamp":"2026-02-28T00:44:23.022Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772239463023_000003","type":"response.generated","timestamp":"2026-02-28T00:44:23.023Z","data":{"length":500},"metadata":{}}
+{"id":"evt_1772240951477_000001","type":"message.received","timestamp":"2026-02-28T01:09:11.477Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772240951484_000002","type":"tool.called","timestamp":"2026-02-28T01:09:11.484Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772240951485_000003","type":"response.generated","timestamp":"2026-02-28T01:09:11.485Z","data":{"length":500},"metadata":{}}
+{"id":"evt_1772241392546_000001","type":"message.received","timestamp":"2026-02-28T01:16:32.546Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772241392547_000002","type":"tool.called","timestamp":"2026-02-28T01:16:32.547Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772241392547_000003","type":"response.generated","timestamp":"2026-02-28T01:16:32.547Z","data":{"length":500},"metadata":{}}

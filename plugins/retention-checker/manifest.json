@@ -1,0 +1,36 @@
+{
+  "id": "retention-checker",
+  "name": "보존기간 검증기",
+  "version": "1.0.0",
+  "description": "기록물 보존기간 적정성을 검증하고 기록관리기준표 기반 추천을 제공합니다.",
+  "author": "기록관리교육센터",
+  "tools": [
+    {
+      "name": "check_retention",
+      "description": "기록물의 보존기간이 적정한지 검증합니다. 단위업무와 현재 설정된 보존기간을 입력하면 권장 보존기간과 비교합니다.",
+      "handler": "checkRetention",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_name": { "type": "string", "description": "단위업무명 (예: '교육과정 기획')" },
+          "current_period": { "type": "number", "description": "현재 설정된 보존기간 (년)" },
+          "record_type": { "type": "string", "enum": ["일반", "비밀", "시청각", "전자기록", "간행물"], "description": "기록물 유형" }
+        },
+        "required": ["task_name", "current_period"]
+      }
+    },
+    {
+      "name": "suggest_retention",
+      "description": "기록물 유형과 단위업무에 적합한 보존기간을 추천합니다.",
+      "handler": "suggestRetention",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_name": { "type": "string", "description": "단위업무명" },
+          "record_type": { "type": "string", "description": "기록물 유형" }
+        },
+        "required": ["task_name"]
+      }
+    }
+  ]
+}

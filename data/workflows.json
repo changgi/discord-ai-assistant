@@ -1,0 +1,24 @@
+[
+  {
+    "name": "E2E",
+    "description": "test",
+    "trigger": "manual",
+    "enabled": true,
+    "nodes": [
+      {
+        "id": "n1",
+        "type": "action",
+        "name": "set",
+        "config": {
+          "action": "set_variable",
+          "key": "r",
+          "value": "ok"
+        }
+      }
+    ],
+    "id": "wf_mm5mrj96",
+    "createdAt": "2026-02-28T01:16:28.602Z",
+    "runCount": 1,
+    "lastRunAt": "2026-02-28T01:16:28.604Z"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "기록이-ai-비서": {
+      "command": "npx",
+      "args": ["tsx", "mcp-server/index.ts"],
+      "cwd": "/path/to/archives-ai-secretary",
+      "env": {
+        "DISCORD_TOKEN": "your-discord-token",
+        "ANTHROPIC_API_KEY": "your-anthropic-key"
+      }
+    }
+  }
+}

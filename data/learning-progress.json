@@ -1,0 +1,1955 @@
+{
+  "learners": [
+    {
+      "id": "L-MM2VZ9JI",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2VZ9JK",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2W10O5",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2W10O7",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2W2V6H",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2W2V6J",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2X9SK1",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2X9SK3",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2XEECI",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2XEECK",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2XG3MB",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2XG3MD",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2Y6AK9",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2Y6AKA",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2Y8NZ7",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM2Y8NZ9",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3ATRQ5",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3ATRQ7",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3AVLJQ",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3AVLJT",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3AXNSJ",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3AXNSL",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BD9ZJ",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BD9ZL",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BF4K9",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BF4KB",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BH0UT",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BH0UU",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BUZ69",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BUZ6B",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BXXI0",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3BXXI2",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3C009S",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3C009U",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3C3J9D",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3C3J9F",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3C5N3V",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3C5N3X",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3C7Q28",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3C7Q2B",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HGHYI",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HGHYK",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HJ1PK",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HJ1PN",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HLT8N",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HLT8R",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HQYKW",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HQYKY",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HUWUY",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HUWV2",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HXHBT",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3HXHBX",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3KWBLI",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3KWBLL",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3KY2SA",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3KY2SC",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3L0N4M",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3L0N4P",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3L2VDC",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3L2VDF",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LAEWA",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LAEWC",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LC9YB",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LC9YD",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LE89U",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LE89X",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LFTNN",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LFTNQ",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LIM9O",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3LIM9R",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3M3265",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3M3267",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3M5WBQ",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3M5WBS",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3M8TTE",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3M8TUY",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3YFTR5",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3YFTR7",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3Z6XB5",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3Z6XB7",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3ZLDM2",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM3ZLDM5",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-26",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-26"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-26",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WJY8X",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WJY8Z",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-27"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-27",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WLONM",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WLONP",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-27"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-27",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WO89Q",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WO89T",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-27"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-27",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WQ25M",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WQ25P",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-27"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-27",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WSO3Z",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM4WSO42",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-27",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-27"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-27",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM5LG20D",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-28",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM5LG20G",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-28",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-28"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-28",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM5LM7M3",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-28",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM5LM7M6",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-28",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-28"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-28",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM5MI40C",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-28",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM5MI40F",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-28",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-28"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-28",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM5MRK7I",
+      "name": "테스트학생",
+      "level": "입문",
+      "enrollDate": "2026-02-28",
+      "quizHistory": [],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 0,
+      "lastStudyDate": "",
+      "badges": [
+        "🎓 입학"
+      ]
+    },
+    {
+      "id": "L-MM5MRK7L",
+      "name": "테스트2",
+      "level": "기초",
+      "enrollDate": "2026-02-28",
+      "quizHistory": [
+        {
+          "quizType": "퀴즈",
+          "totalQuestions": 10,
+          "correctAnswers": 8,
+          "wrongQuestionIds": [
+            "Q001",
+            "Q002"
+          ],
+          "date": "2026-02-28"
+        }
+      ],
+      "completedCourses": [],
+      "totalStudyHours": 0,
+      "streakDays": 1,
+      "lastStudyDate": "2026-02-28",
+      "badges": [
+        "🎓 입학"
+      ]
+    }
+  ],
+  "lastUpdated": "2026-02-28T01:16:29.843Z"
+}

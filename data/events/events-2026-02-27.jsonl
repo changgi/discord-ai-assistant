@@ -1,0 +1,15 @@
+{"id":"evt_1772197367354_000001","type":"message.received","timestamp":"2026-02-27T13:02:47.354Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772197367355_000002","type":"tool.called","timestamp":"2026-02-27T13:02:47.355Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772197367356_000003","type":"response.generated","timestamp":"2026-02-27T13:02:47.356Z","data":{"length":500},"metadata":{}}
+{"id":"evt_1772197448138_000001","type":"message.received","timestamp":"2026-02-27T13:04:08.138Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772197448139_000002","type":"tool.called","timestamp":"2026-02-27T13:04:08.139Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772197448139_000003","type":"response.generated","timestamp":"2026-02-27T13:04:08.139Z","data":{"length":500},"metadata":{}}
+{"id":"evt_1772197567033_000001","type":"message.received","timestamp":"2026-02-27T13:06:07.033Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772197567034_000002","type":"tool.called","timestamp":"2026-02-27T13:06:07.034Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772197567034_000003","type":"response.generated","timestamp":"2026-02-27T13:06:07.034Z","data":{"length":500},"metadata":{}}
+{"id":"evt_1772197652331_000001","type":"message.received","timestamp":"2026-02-27T13:07:32.331Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772197652332_000002","type":"tool.called","timestamp":"2026-02-27T13:07:32.332Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772197652333_000003","type":"response.generated","timestamp":"2026-02-27T13:07:32.333Z","data":{"length":500},"metadata":{}}
+{"id":"evt_1772197774034_000001","type":"message.received","timestamp":"2026-02-27T13:09:34.034Z","channelId":"test","data":{"text":"테스트 메시지"},"metadata":{}}
+{"id":"evt_1772197774035_000002","type":"tool.called","timestamp":"2026-02-27T13:09:34.035Z","data":{"tool":"law_search"},"metadata":{}}
+{"id":"evt_1772197774035_000003","type":"response.generated","timestamp":"2026-02-27T13:09:34.035Z","data":{"length":500},"metadata":{}}

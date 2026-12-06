@@ -1,0 +1,729 @@
+{
+  "nodes": [
+    {
+      "id": "law_main",
+      "type": "law",
+      "label": "공공기록물 관리에 관한 법률",
+      "properties": {
+        "sourceType": "법률"
+      }
+    },
+    {
+      "id": "law_decree",
+      "type": "law",
+      "label": "시행령",
+      "properties": {
+        "sourceType": "시행령"
+      }
+    },
+    {
+      "id": "law_rule",
+      "type": "law",
+      "label": "시행규칙",
+      "properties": {
+        "sourceType": "시행규칙"
+      }
+    },
+    {
+      "id": "law_guide",
+      "type": "law",
+      "label": "2025 지침",
+      "properties": {
+        "sourceType": "지침"
+      }
+    },
+    {
+      "id": "art_5",
+      "type": "article",
+      "label": "제5조 기록관리 기본원칙",
+      "properties": {
+        "number": "제5조",
+        "title": "기록관리 기본원칙"
+      }
+    },
+    {
+      "id": "kw_원칙",
+      "type": "keyword",
+      "label": "원칙",
+      "properties": {}
+    },
+    {
+      "id": "kw_진본성",
+      "type": "keyword",
+      "label": "진본성",
+      "properties": {}
+    },
+    {
+      "id": "kw_무결성",
+      "type": "keyword",
+      "label": "무결성",
+      "properties": {}
+    },
+    {
+      "id": "art_11",
+      "type": "article",
+      "label": "제11조 기록물 생산의무",
+      "properties": {
+        "number": "제11조",
+        "title": "기록물 생산의무"
+      }
+    },
+    {
+      "id": "kw_생산",
+      "type": "keyword",
+      "label": "생산",
+      "properties": {}
+    },
+    {
+      "id": "kw_의무",
+      "type": "keyword",
+      "label": "의무",
+      "properties": {}
+    },
+    {
+      "id": "kw_등록",
+      "type": "keyword",
+      "label": "등록",
+      "properties": {}
+    },
+    {
+      "id": "art_17",
+      "type": "article",
+      "label": "제17조 기록관리기준표",
+      "properties": {
+        "number": "제17조",
+        "title": "기록관리기준표"
+      }
+    },
+    {
+      "id": "kw_기준표",
+      "type": "keyword",
+      "label": "기준표",
+      "properties": {}
+    },
+    {
+      "id": "kw_보존기간",
+      "type": "keyword",
+      "label": "보존기간",
+      "properties": {}
+    },
+    {
+      "id": "kw_분류",
+      "type": "keyword",
+      "label": "분류",
+      "properties": {}
+    },
+    {
+      "id": "art_19",
+      "type": "article",
+      "label": "제19조 기록물의 등록",
+      "properties": {
+        "number": "제19조",
+        "title": "기록물의 등록"
+      }
+    },
+    {
+      "id": "kw_접수",
+      "type": "keyword",
+      "label": "접수",
+      "properties": {}
+    },
+    {
+      "id": "art_26",
+      "type": "article",
+      "label": "제26조 기록물의 이관",
+      "properties": {
+        "number": "제26조",
+        "title": "기록물의 이관"
+      }
+    },
+    {
+      "id": "kw_이관",
+      "type": "keyword",
+      "label": "이관",
+      "properties": {}
+    },
+    {
+      "id": "kw_처리과",
+      "type": "keyword",
+      "label": "처리과",
+      "properties": {}
+    },
+    {
+      "id": "kw_기록관",
+      "type": "keyword",
+      "label": "기록관",
+      "properties": {}
+    },
+    {
+      "id": "art_27",
+      "type": "article",
+      "label": "제27조 기록물의 폐기",
+      "properties": {
+        "number": "제27조",
+        "title": "기록물의 폐기"
+      }
+    },
+    {
+      "id": "kw_폐기",
+      "type": "keyword",
+      "label": "폐기",
+      "properties": {}
+    },
+    {
+      "id": "kw_심의",
+      "type": "keyword",
+      "label": "심의",
+      "properties": {}
+    },
+    {
+      "id": "kw_평가",
+      "type": "keyword",
+      "label": "평가",
+      "properties": {}
+    },
+    {
+      "id": "art_32",
+      "type": "article",
+      "label": "제32조 비공개 기록물",
+      "properties": {
+        "number": "제32조",
+        "title": "비공개 기록물"
+      }
+    },
+    {
+      "id": "kw_비공개",
+      "type": "keyword",
+      "label": "비공개",
+      "properties": {}
+    },
+    {
+      "id": "kw_공개",
+      "type": "keyword",
+      "label": "공개",
+      "properties": {}
+    },
+    {
+      "id": "kw_비밀",
+      "type": "keyword",
+      "label": "비밀",
+      "properties": {}
+    },
+    {
+      "id": "art_41",
+      "type": "article",
+      "label": "제41조 전문요원",
+      "properties": {
+        "number": "제41조",
+        "title": "전문요원"
+      }
+    },
+    {
+      "id": "kw_전문요원",
+      "type": "keyword",
+      "label": "전문요원",
+      "properties": {}
+    },
+    {
+      "id": "kw_자격",
+      "type": "keyword",
+      "label": "자격",
+      "properties": {}
+    },
+    {
+      "id": "kw_배치",
+      "type": "keyword",
+      "label": "배치",
+      "properties": {}
+    },
+    {
+      "id": "dec_25",
+      "type": "article",
+      "label": "시행령 제25조 보존기간 구분",
+      "properties": {
+        "number": "시행령 제25조",
+        "title": "보존기간 구분"
+      }
+    },
+    {
+      "id": "kw_영구",
+      "type": "keyword",
+      "label": "영구",
+      "properties": {}
+    },
+    {
+      "id": "kw_준영구",
+      "type": "keyword",
+      "label": "준영구",
+      "properties": {}
+    },
+    {
+      "id": "dec_32",
+      "type": "article",
+      "label": "시행령 제32조 이관시기",
+      "properties": {
+        "number": "시행령 제32조",
+        "title": "이관시기"
+      }
+    },
+    {
+      "id": "kw_시기",
+      "type": "keyword",
+      "label": "시기",
+      "properties": {}
+    },
+    {
+      "id": "kw_절차",
+      "type": "keyword",
+      "label": "절차",
+      "properties": {}
+    },
+    {
+      "id": "dec_42",
+      "type": "article",
+      "label": "시행령 제42조 폐기절차",
+      "properties": {
+        "number": "시행령 제42조",
+        "title": "폐기절차"
+      }
+    },
+    {
+      "id": "kw_의견조회",
+      "type": "keyword",
+      "label": "의견조회",
+      "properties": {}
+    },
+    {
+      "id": "guide_ch2",
+      "type": "article",
+      "label": "지침 제2장 기록물 이관 관리",
+      "properties": {
+        "number": "지침 제2장",
+        "title": "기록물 이관 관리"
+      }
+    },
+    {
+      "id": "kw_전자",
+      "type": "keyword",
+      "label": "전자",
+      "properties": {}
+    },
+    {
+      "id": "kw_비전자",
+      "type": "keyword",
+      "label": "비전자",
+      "properties": {}
+    },
+    {
+      "id": "org_국가기록원",
+      "type": "organization",
+      "label": "국가기록원",
+      "properties": {}
+    },
+    {
+      "id": "org_기록관리교육센터",
+      "type": "organization",
+      "label": "기록관리교육센터",
+      "properties": {}
+    },
+    {
+      "id": "org_중앙기록물관리기관",
+      "type": "organization",
+      "label": "중앙기록물관리기관",
+      "properties": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "law_main",
+      "target": "art_5",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "art_5",
+      "target": "kw_원칙",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_5",
+      "target": "kw_진본성",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_5",
+      "target": "kw_무결성",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_main",
+      "target": "art_11",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "art_11",
+      "target": "art_17",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "art_11",
+      "target": "kw_생산",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_11",
+      "target": "kw_의무",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_11",
+      "target": "kw_등록",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_main",
+      "target": "art_17",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "art_17",
+      "target": "art_19",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "art_17",
+      "target": "art_26",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "art_17",
+      "target": "kw_기준표",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_17",
+      "target": "kw_보존기간",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_17",
+      "target": "kw_분류",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_main",
+      "target": "art_19",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "art_19",
+      "target": "art_11",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "art_19",
+      "target": "kw_등록",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_19",
+      "target": "kw_생산",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_19",
+      "target": "kw_접수",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_main",
+      "target": "art_26",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "art_26",
+      "target": "art_27",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "art_26",
+      "target": "dec_32",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "art_26",
+      "target": "kw_이관",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_26",
+      "target": "kw_처리과",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_26",
+      "target": "kw_기록관",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_main",
+      "target": "art_27",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "art_27",
+      "target": "art_26",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "art_27",
+      "target": "kw_폐기",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_27",
+      "target": "kw_심의",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_27",
+      "target": "kw_평가",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_main",
+      "target": "art_32",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "art_32",
+      "target": "kw_비공개",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_32",
+      "target": "kw_공개",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_32",
+      "target": "kw_비밀",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_main",
+      "target": "art_41",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "art_41",
+      "target": "kw_전문요원",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_41",
+      "target": "kw_자격",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "art_41",
+      "target": "kw_배치",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_decree",
+      "target": "dec_25",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "dec_25",
+      "target": "art_17",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "dec_25",
+      "target": "kw_보존기간",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "dec_25",
+      "target": "kw_영구",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "dec_25",
+      "target": "kw_준영구",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_decree",
+      "target": "dec_32",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "dec_32",
+      "target": "art_26",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "dec_32",
+      "target": "kw_이관",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "dec_32",
+      "target": "kw_시기",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "dec_32",
+      "target": "kw_절차",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_decree",
+      "target": "dec_42",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "dec_42",
+      "target": "art_27",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "dec_42",
+      "target": "kw_폐기",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "dec_42",
+      "target": "kw_심의",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "dec_42",
+      "target": "kw_의견조회",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "law_guide",
+      "target": "guide_ch2",
+      "type": "belongs_to",
+      "weight": 1,
+      "label": "소속"
+    },
+    {
+      "source": "guide_ch2",
+      "target": "art_26",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "guide_ch2",
+      "target": "dec_32",
+      "type": "references",
+      "weight": 0.8,
+      "label": "참조"
+    },
+    {
+      "source": "guide_ch2",
+      "target": "kw_이관",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "guide_ch2",
+      "target": "kw_전자",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "guide_ch2",
+      "target": "kw_비전자",
+      "type": "mentions",
+      "weight": 0.5
+    },
+    {
+      "source": "org_기록관리교육센터",
+      "target": "org_국가기록원",
+      "type": "belongs_to",
+      "weight": 1
+    }
+  ],
+  "lastUpdated": "2026-02-13T23:15:39.465Z"
+}

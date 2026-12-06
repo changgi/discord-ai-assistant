@@ -1,0 +1,19 @@
+{
+  "name": "girogie-mcp-server",
+  "version": "3.2.0",
+  "description": "기록관리교육센터 AI 비서 MCP 서버",
+  "main": "dist/index.js",
+  "bin": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0"
+  }
+}

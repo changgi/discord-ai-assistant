@@ -1,0 +1,24 @@
+{
+  "id": "memo-writer",
+  "name": "업무 메모 작성기",
+  "version": "1.0.0",
+  "description": "기록관리 업무 메모를 정형화된 양식으로 자동 생성합니다.",
+  "author": "기록관리교육센터",
+  "tools": [
+    {
+      "name": "create_memo",
+      "description": "기록관리 업무 메모를 양식에 맞게 생성합니다. (제목, 내용, 수신자, 우선순위 지정)",
+      "handler": "createMemo",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "description": "메모 제목" },
+          "content": { "type": "string", "description": "메모 내용" },
+          "recipient": { "type": "string", "description": "수신자 (부서/이름)" },
+          "priority": { "type": "string", "enum": ["일반", "긴급", "중요"], "description": "우선순위" }
+        },
+        "required": ["title", "content"]
+      }
+    }
+  ]
+}

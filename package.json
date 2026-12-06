@@ -1,0 +1,47 @@
+{
+  "name": "archives-ai-secretary",
+  "version": "1.0.0",
+  "description": "국가기록원 기록관리교육센터 AI 비서 Discord Bot",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "build-law-db": "tsx scripts/build-law-db.ts",
+    "build-full-law-db": "tsx scripts/build-full-law-db.ts",
+    "build-chroma-db": "tsx scripts/build-chroma-db.ts",
+    "google-auth": "tsx scripts/google-auth.ts",
+    "briefing": "tsx src/cron/morning-briefing.ts",
+    "weekly": "tsx src/cron/weekly-report.ts",
+    "server:start": "pm2 start ecosystem.config.js",
+    "server:stop": "pm2 stop all",
+    "server:restart": "pm2 restart all",
+    "server:status": "pm2 status",
+    "server:logs": "pm2 logs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@notionhq/client": "^2.2.0",
+    "discord.js": "^14.16.0",
+    "dotenv": "^16.4.0",
+    "googleapis": "^144.0.0",
+    "natural": "^8.0.1"
+  },
+  "optionalDependencies": {
+    "@slack/bolt": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.9",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

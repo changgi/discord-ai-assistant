@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기록이 AI 비서 — 기록관리교육센터의 질문을 받는 봇</title>
+<meta name="description" content="공공기록물법 8개 법률 170여 조항을 근거로 답하는 Discord AI 비서. MCP 도구 91종 · 서비스 89개 · 테스트 583케이스.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="기록이 AI 비서 (archives-ai-secretary v14.0)">
+<meta property="og:description" content="공공기록물법 8개 법률 170여 조항을 근거로 답하는 Discord AI 비서. MCP 도구 91종 · 서비스 89개 · 테스트 583케이스.">
+<meta property="og:type" content="website">
+
+<style>
+:root{
+  --paper:#f6f4ee; --paper-2:#efede5; --card:#ffffff; --ink:#15171c; --ink-2:#3c4250;
+  --muted:#525a68; --line:#dcd9cf; --accent:#3346c8; --accent-ink:#ffffff;
+  --accent-soft:#dfe4ff; --radius:16px; --shadow:0 18px 50px -24px rgba(21,23,28,.45);
+  --space-1:8px; --space-2:14px; --space-3:22px; --space-4:34px; --space-5:56px; --space-6:88px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:17px;line-height:1.75;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+a{color:inherit}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:14px 20px;z-index:50}
+.skip:focus{left:12px;top:12px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+/* ── 상단 바 ─────────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.94);
+  border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(6px)}
+.topbar .wrap{display:flex;align-items:center;gap:var(--space-2);justify-content:space-between;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800}
+.topnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.topnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;
+  font-size:15px;font-weight:600;color:var(--ink-2);text-decoration:none;transition:background-color .18s ease,color .18s ease}
+.topnav a:hover{background:var(--paper-2);color:var(--ink)}
+.topnav a.cta{background:var(--ink);color:#fff}
+.topnav a.cta:hover{background:#000;color:#fff}
+/* ── 히어로 ───────────────────────────────────────────── */
+.hero{padding:var(--space-6) 0 var(--space-5);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-140px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:var(--accent-soft);filter:blur(6px);opacity:.55;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--space-5);align-items:end;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 14px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.6s ease-in-out infinite}
+h1{margin:0 0 22px;font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;
+  font-size:clamp(2.7rem,5.4vw,4.4rem);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+.lead{margin:0 0 30px;max-width:36em;font-size:19px;line-height:1.72;color:var(--ink-2)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;min-width:56px;
+  padding:0 24px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;
+  transition:transform .18s ease,background-color .18s ease,color .18s ease}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stats li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.stats strong{display:block;font-size:30px;line-height:1.15;letter-spacing:-.03em}
+.stats span{display:block;margin-top:4px;font-size:14px;color:var(--muted);line-height:1.5}
+.hero-card{background:var(--ink);color:#eef1f6;border-radius:26px;padding:30px;box-shadow:var(--shadow);align-self:end}
+.hero-card h2{margin:0 0 8px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#aab3c2}
+.hero-card p{margin:0 0 20px;color:#d5dbe5;font-size:16px;line-height:1.65}
+.terminal{background:#0b0d11;border:1px solid #2a3038;border-radius:14px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13.5px;line-height:1.85;color:#cfd6e2;overflow-x:auto}
+.terminal .p{color:#7ee0b0}
+.terminal .c{color:#8ea0b8}
+.cardfoot{margin:18px 0 0;font-size:13.5px;line-height:1.6;color:#9aa7b8}
+/* ── 섹션 ─────────────────────────────────────────────── */
+section{padding:var(--space-5) 0}
+.kicker{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h2{margin:0 0 14px;font-size:clamp(1.7rem,2.6vw,2.45rem);line-height:1.2;letter-spacing:-.03em}
+h3{margin:0 0 8px;font-size:20px;line-height:1.35;letter-spacing:-.02em}
+.section-lead{margin:0 0 34px;max-width:44em;color:var(--ink-2);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);
+  transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px)}
+.card .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--accent-soft);
+  color:var(--ink);font-weight:800;font-size:14px;margin-bottom:14px}
+.card p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.7}
+.band{background:var(--paper-2);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.steps .s{display:block;margin-bottom:9px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--accent)}
+.steps strong{display:block;margin-bottom:6px;font-size:17px}
+.steps p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.65}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+th,td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper-2)}
+tr:last-child td{border-bottom:0}
+td strong{font-variant-numeric:tabular-nums}
+.note{margin:26px 0 0;padding:20px 22px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 var(--radius) var(--radius) 0;
+  color:var(--ink-2);font-size:15.5px;line-height:1.7}
+.quote{padding:var(--space-5) 0}
+.quote blockquote{margin:0;padding:34px 36px;background:var(--ink);color:#f2f5f9;border-radius:26px;box-shadow:var(--shadow)}
+.quote p{margin:0 0 14px;font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;font-size:clamp(1.3rem,2.1vw,1.75rem);line-height:1.5;letter-spacing:-.02em}
+.quote footer{background:none;border:0;padding:0;color:#a9b3c2;font-size:14px}
+/* ── 푸터 ─────────────────────────────────────────────── */
+footer{background:#111318;color:#c9d0da;padding:56px 0 40px;margin-top:var(--space-5)}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+footer .fh{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9aa4b3}
+footer p{margin:0;color:#aeb7c4;font-size:15px;line-height:1.7}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0}
+footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:#e7ebf1;text-decoration:none;font-size:15px;transition:color .18s ease}
+footer a:hover{color:#fff}
+.legal{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;
+  margin-top:38px;padding-top:22px;border-top:1px solid #252a32;color:#98a2b1;font-size:14px}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .wrap > *{animation:rise .62s cubic-bezier(.2,.8,.2,1) both}
+.hero .wrap > *:nth-child(2){animation-delay:.08s}
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;align-items:start}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  body{font-size:17px}
+  .wrap{width:min(1160px,100% - 28px)}
+  .topbar .wrap{min-height:64px}
+  .topnav{gap:2px}
+  .topnav a{padding:0 10px;font-size:14px}
+  .topnav a.cta{padding:0 12px}
+  .hero{padding:44px 0 36px}
+  h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .lead{font-size:17.5px}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid,.steps{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+  .quote blockquote{padding:26px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">기</span>기록이 AI 비서</a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#features">기능</a>
+      <a href="#story">구성</a>
+      <a href="#facts">실측</a>
+      <a class="cta" href="https://github.com/changgi/discord-ai-assistant">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>DISCORD · MCP · 기록관리 교육</p>
+        <h1>교육센터의 질문을,<br>한 개의 봇이 받습니다</h1>
+        <p class="lead">법령 원문을 찾아 근거와 함께 답하고, 교육과정·퀴즈·수료증·보존기간 계산까지 한 대화 안에서 끝냅니다. Discord에서 시작해 웹 대시보드·카카오·슬랙으로 같은 두뇌를 이어 붙였습니다.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#features">무엇을 하는가</a>
+          <a class="btn ghost" href="https://github.com/changgi/discord-ai-assistant">코드 보기</a>
+        </div>
+        <ul class="stats"><li><strong>91+</strong><span>MCP 도구</span></li>
+<li><strong>89</strong><span>서비스 모듈</span></li>
+<li><strong>583</strong><span>테스트 케이스</span></li>
+<li><strong>8</strong><span>법률 · 170+ 조항</span></li></ul>
+      </div>
+      <aside class="hero-card">
+        <h2>Quick start</h2>
+        <p>Node 18+ · 설치 스크립트 한 줄이면 봇·대시보드·MCP 서버가 함께 뜹니다.</p>
+        <div class="terminal"><span class="c"># 1) 설치</span><br>bash setup.sh<br><span class="c"># 2) 환경변수</span><br>cp .env.example .env<br><span class="c"># 3) 시작</span><br><span class="p">npm start</span><br>npm test  <span class="c"># 583 cases</span></div>
+        <p class="cardfoot">구성 · Discord 봇 / 웹 대시보드 / 카카오 서버 / 슬랙 / MCP</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <p class="kicker">Capabilities</p>
+      <h2>질문에서 답까지, 여섯 개의 층</h2>
+      <p class="section-lead">단순 챗봇이 아니라 교육 운영과 기록관리 실무를 함께 처리하도록 서비스를 나눠 쌓았습니다. 모든 답변에는 근거 법령과 신뢰도 등급이 붙습니다.</p>
+      <div class="grid"><article class="card"><span class="num">01</span><h3>법령 RAG 답변</h3><p>공공기록물법·시행령·시행규칙 등 8개 법률 170여 조항을 벡터 검색과 크로스레퍼런스로 연결해, 조문을 인용한 답을 만듭니다.</p></article>
+<article class="card"><span class="num">02</span><h3>교육 운영</h3><p>10개 교육과정, 94문항 퀴즈, 200+ 용어사전(한·영·일), 모의고사, 플래시카드, 수료증 발급까지 한 흐름으로 처리합니다.</p></article>
+<article class="card"><span class="num">03</span><h3>기록관리 실무</h3><p>보존기간 계산·검증, 이관·평가·폐기 체크리스트, 기관 성숙도 진단, 연간 로드맵을 도구로 제공합니다.</p></article>
+<article class="card"><span class="num">04</span><h3>자동 브리핑</h3><p>매일 아침 업무 브리핑과 주간 리포트를 cron으로 생성해 지정 채널로 보냅니다. 사람이 묻기 전에 먼저 도착합니다.</p></article>
+<article class="card"><span class="num">05</span><h3>5개 채널</h3><p>Discord 봇, 웹 대시보드, 카카오 서버, 슬랙 봇, MCP 서버가 같은 서비스 계층을 공유합니다.</p></article>
+<article class="card"><span class="num">06</span><h3>보안과 권한</h3><p>RBAC 4등급, AES-256-GCM, 레이트 리미터, 감사 로그, PII 마스킹을 기본값으로 두었습니다.</p></article></div>
+      <p class="note">공개 저장소에는 실행 로그와 실제 운영 데이터를 넣지 않았습니다. 설정 파일은 모두 자리표시자(.env.example)이며, 시드 데이터는 테스트용 가명으로만 구성했습니다.</p>
+    </div>
+  </section>
+
+  <section class="band" id="story">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>한 번의 질문이 지나가는 길</h2>
+      <p class="section-lead">의도 분석에서 답변 등급까지, 각 단계가 독립 모듈로 분리되어 있어 한 곳을 바꿔도 나머지가 흔들리지 않습니다.</p>
+      <ol class="steps"><li><span class="s">STEP 1</span><strong>질문 수신</strong><p>Discord 슬래시 커맨드·DM·웹 위젯이 같은 게이트웨이로 들어옵니다.</p></li>
+<li><span class="s">STEP 2</span><strong>의도·맥락</strong><p>질문 유형을 분류하고 대화 맥락과 사용자 권한에 맞는 도구를 고릅니다.</p></li>
+<li><span class="s">STEP 3</span><strong>근거 검색</strong><p>법령 벡터 DB·FAQ·지식 그래프를 하이브리드로 조회해 조문과 해석을 모읍니다.</p></li>
+<li><span class="s">STEP 4</span><strong>답변·등급</strong><p>근거를 인용한 답변과 신뢰도 등급을 만들고, 피드백을 다음 검색에 반영합니다.</p></li></ol>
+    </div>
+  </section>
+
+  <section id="facts">
+    <div class="wrap">
+      <p class="kicker">Measured</p>
+      <h2>실측으로 남긴 숫자</h2>
+      <p class="section-lead">배포 패키지에서 직접 센 값입니다. README의 홍보 수치와 다르면 이 표를 기준으로 봅니다.</p>
+      <div class="tablewrap"><table><thead><tr><th>항목</th><th>실측</th><th>설명</th></tr></thead><tbody><tr><td>패키지 파일</td><td><strong>280개</strong></td><td>소스·테스트·문서·시드 데이터 포함</td></tr><tr><td>TypeScript 파일</td><td><strong>170개</strong></td><td>src 133 + tests 34 + scripts</td></tr><tr><td>서비스 모듈</td><td><strong>89개</strong></td><td>법령·교육·기록·분석·연동 서비스</td></tr><tr><td>테스트</td><td><strong>34파일 · 583케이스</strong></td><td>vitest, v1.0~v14.0 회차별 스위트</td></tr><tr><td>MCP 도구</td><td><strong>91+</strong></td><td>법령·교육·자동화·기관·미디어 카탈로그</td></tr><tr><td>법령 데이터</td><td><strong>8개 법률 · 170+ 조항</strong></td><td>공공기록물법 계열 중심</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <blockquote>
+        <p>“선생님, 이거 보존기간 몇 년이에요?”라는 질문에 조문 번호까지 붙여 답하는 것이 목표였습니다.</p>
+        <footer>— 기록관리교육센터 AI 비서, v14.0 TRANSCENDENCE</footer>
+      </blockquote>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="fh">기록이 AI 비서</p>
+        <p>국가기록원 기록관리교육센터의 교육·실무 질문을 받는 Discord 기반 AI 비서. Claude 웹세션(2026-02-28) 산출물을 정리해 공개했습니다.</p>
+      </div>
+      <div>
+        <p class="fh">바로가기</p>
+        <ul>
+          <li><a href="https://github.com/changgi/discord-ai-assistant">GitHub 저장소</a></li>
+          <li><a href="#features">핵심 기능</a></li>
+          <li><a href="#facts">실측 지표</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="fh">정보</p>
+        <ul>
+          <li><a href="https://github.com/changgi/discord-ai-assistant#보안마스킹-노트">보안·마스킹</a></li><li><a href="#facts">실측 기준</a></li>
+          <li><a href="mailto:warpies@gmail.com">문의</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 송창기 · 기록이 AI 비서</span>
+      <span>출처: Claude 웹세션 산출물 2026-02-28 · 정리 2026-12-06</span>
+      <span>v14.0.0 · 최종 갱신 2026-12-06</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

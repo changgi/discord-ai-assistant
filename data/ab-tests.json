@@ -1,0 +1,190 @@
+[
+  {
+    "id": "exp_mm5mrbto",
+    "name": "프롬프트 비교 테스트",
+    "description": "간결 vs 상세 프롬프트",
+    "status": "completed",
+    "createdAt": "2026-02-28T01:16:18.972Z",
+    "variants": [
+      {
+        "name": "간결",
+        "type": "prompt",
+        "value": "짧게 답변",
+        "description": "간결한 프롬프트",
+        "id": "v0"
+      },
+      {
+        "name": "상세",
+        "type": "prompt",
+        "value": "상세히 답변",
+        "description": "상세한 프롬프트",
+        "id": "v1"
+      }
+    ],
+    "trafficSplit": [
+      50,
+      50
+    ],
+    "minSamples": 5,
+    "metrics": {
+      "variants": [
+        {
+          "variantId": "v0",
+          "samples": 6,
+          "avgResponseTime": 1250,
+          "avgSatisfaction": 4,
+          "avgTokenUsage": 200,
+          "toolCallRate": 100,
+          "errorRate": 0,
+          "results": [
+            {
+              "userId": "user-0",
+              "query": "테스트",
+              "responseTime": 1000,
+              "tokenUsage": 200,
+              "satisfaction": 4,
+              "toolsCalled": [
+                "law_search"
+              ],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.975Z"
+            },
+            {
+              "userId": "user-1",
+              "query": "테스트",
+              "responseTime": 1100,
+              "tokenUsage": 200,
+              "satisfaction": 4,
+              "toolsCalled": [
+                "law_search"
+              ],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.976Z"
+            },
+            {
+              "userId": "user-2",
+              "query": "테스트",
+              "responseTime": 1200,
+              "tokenUsage": 200,
+              "satisfaction": 4,
+              "toolsCalled": [
+                "law_search"
+              ],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.976Z"
+            },
+            {
+              "userId": "user-3",
+              "query": "테스트",
+              "responseTime": 1300,
+              "tokenUsage": 200,
+              "satisfaction": 4,
+              "toolsCalled": [
+                "law_search"
+              ],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.977Z"
+            },
+            {
+              "userId": "user-4",
+              "query": "테스트",
+              "responseTime": 1400,
+              "tokenUsage": 200,
+              "satisfaction": 4,
+              "toolsCalled": [
+                "law_search"
+              ],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.977Z"
+            },
+            {
+              "userId": "user-5",
+              "query": "테스트",
+              "responseTime": 1500,
+              "tokenUsage": 200,
+              "satisfaction": 4,
+              "toolsCalled": [
+                "law_search"
+              ],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.978Z"
+            }
+          ]
+        },
+        {
+          "variantId": "v1",
+          "samples": 6,
+          "avgResponseTime": 1750,
+          "avgSatisfaction": 3,
+          "avgTokenUsage": 400,
+          "toolCallRate": 0,
+          "errorRate": 0,
+          "results": [
+            {
+              "userId": "user-0",
+              "query": "테스트",
+              "responseTime": 1500,
+              "tokenUsage": 400,
+              "satisfaction": 3,
+              "toolsCalled": [],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.975Z"
+            },
+            {
+              "userId": "user-1",
+              "query": "테스트",
+              "responseTime": 1600,
+              "tokenUsage": 400,
+              "satisfaction": 3,
+              "toolsCalled": [],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.976Z"
+            },
+            {
+              "userId": "user-2",
+              "query": "테스트",
+              "responseTime": 1700,
+              "tokenUsage": 400,
+              "satisfaction": 3,
+              "toolsCalled": [],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.977Z"
+            },
+            {
+              "userId": "user-3",
+              "query": "테스트",
+              "responseTime": 1800,
+              "tokenUsage": 400,
+              "satisfaction": 3,
+              "toolsCalled": [],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.977Z"
+            },
+            {
+              "userId": "user-4",
+              "query": "테스트",
+              "responseTime": 1900,
+              "tokenUsage": 400,
+              "satisfaction": 3,
+              "toolsCalled": [],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.978Z"
+            },
+            {
+              "userId": "user-5",
+              "query": "테스트",
+              "responseTime": 2000,
+              "tokenUsage": 400,
+              "satisfaction": 3,
+              "toolsCalled": [],
+              "error": false,
+              "timestamp": "2026-02-28T01:16:18.979Z"
+            }
+          ]
+        }
+      ]
+    },
+    "startedAt": "2026-02-28T01:16:18.974Z",
+    "completedAt": "2026-02-28T01:16:18.978Z"
+  }
+]

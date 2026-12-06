@@ -1,0 +1,37 @@
+# ════════════════════════════════════════
+# 🏛️ 기록관리교육센터 AI 비서 - Docker Compose
+# ════════════════════════════════════════
+# 사용법:
+#   docker-compose up -d          # 시작
+#   docker-compose logs -f        # 로그 확인
+#   docker-compose down           # 중지
+#   docker-compose up -d --build  # 재빌드 + 시작
+
+version: "3.8"
+
+services:
+  bot:
+    build: .
+    container_name: 기록이-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - TZ=Asia/Seoul
+      - DASHBOARD_PORT=3000
+    ports:
+      - "3000:3000"     # 웹 대시보드
+      - "5000:5000"     # 카카오톡 스킬서버
+    # MCP 서버는 stdio 모드로 동작 (별도 포트 불필요)
+    volumes:
+      - ./data:/app/data     # 법령 DB, 통계 데이터 영속화
+      - ./logs:/app/logs     # 로그 영속화
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
