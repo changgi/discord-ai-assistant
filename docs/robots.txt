@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://discord-ai-assistant.archives.ai.kr/sitemap.xml
