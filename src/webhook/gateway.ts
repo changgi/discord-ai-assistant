@@ -20,6 +20,8 @@ function registerBuiltinHandlers() {
   // 1. 법령 개정 알림 (실제 Discord/Slack 알림 + DB 갱신 트리거)
   register("law-revision", {
     description: "국가법령정보센터 법령 개정 웹훅",
+    // 이 핸들러는 법령 DB 재구축(npx tsx)을 띄우므로 서명이 필요하다.
+    secret: process.env.LAW_WEBHOOK_SECRET,
     handler: async (payload) => {
       const lawName = payload.lawName || "알 수 없음";
       const revDate = payload.revisionDate || new Date().toISOString().slice(0, 10);
@@ -186,7 +188,10 @@ export function handleWebhookRoute(req: http.IncomingMessage, res: http.ServerRe
 function verifySignature(body: string, secret: string, signature?: string): boolean {
   if (!signature) return false;
   const expected = "sha256=" + crypto.createHmac("sha256", secret).update(body).digest("hex");
-  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+  // 길이가 다르면 timingSafeEqual 이 예외를 던진다 — 401 로 끝나도록 먼저 걸러낸다.
+  const a = Buffer.from(expected);
+  const b = Buffer.from(signature);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
 // ── 초기화 ──

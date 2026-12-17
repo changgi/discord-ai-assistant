@@ -4,6 +4,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { logger } from "../utils/logger";
+import { randomUUID } from "crypto";
 
 const MOD = "Feedback";
 const DATA_PATH = path.join(process.cwd(), "data", "feedback.json");
@@ -55,7 +56,7 @@ function save() {
 export function recordFeedback(entry: Omit<FeedbackEntry, "id" | "timestamp">): FeedbackEntry {
   const full: FeedbackEntry = {
     ...entry,
-    id: `fb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    id: `fb-${Date.now()}-${randomUUID().slice(0, 8)}`,
     timestamp: new Date().toISOString(),
   };
   db.entries.push(full);

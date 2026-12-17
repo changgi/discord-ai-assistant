@@ -11,6 +11,9 @@ import { getStats } from "../utils/stats";
 
 const MOD = "Admin";
 
+// 법령 DB 재구축이 돌고 있는지 — 동시 요청이 프로세스를 여러 개 띄우지 않게 한다.
+let lawDbRebuildRunning = false;
+
 // ── 에이전트 상태 관리 ──
 const agentStatus: Record<string, boolean> = {
   education: true,
@@ -150,9 +153,17 @@ export function handleAdminRoute(req: http.IncomingMessage, res: http.ServerResp
 
   // POST /api/admin/law-db/rebuild
   if (url.pathname === "/api/admin/law-db/rebuild" && req.method === "POST") {
+    // 동시 요청이 프로세스를 여러 개 띄우지 않도록, 돌고 있으면 새로 시작하지 않는다.
+    if (lawDbRebuildRunning) {
+      res.writeHead(409);
+      res.end(JSON.stringify({ status: "already-running", message: "이미 재구축 중입니다." }));
+      return true;
+    }
+    lawDbRebuildRunning = true;
     // 비동기로 재구축 트리거
-    const { exec } = require("child_process");
-    exec("npx tsx scripts/build-full-law-db.ts", { cwd: process.cwd() }, (err: any, stdout: string) => {
+    const { execFile } = require("child_process");
+    execFile("npx", ["tsx", "scripts/build-full-law-db.ts"], { cwd: process.cwd() }, (err: any) => {
+      lawDbRebuildRunning = false;
       if (err) logger.error(MOD, `법령 DB 재구축 실패: ${err.message}`);
       else logger.info(MOD, "법령 DB 재구축 완료");
     });

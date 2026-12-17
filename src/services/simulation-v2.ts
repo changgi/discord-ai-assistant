@@ -2,6 +2,7 @@
 // 대화형 인터랙티브 시뮬레이션 v2 + 법령비교 + 위험도평가 + 인증서 + 통합검색
 
 import { logger } from "../utils/logger";
+import { randomUUID } from "crypto";
 
 const MOD = "SimV2";
 
@@ -190,7 +191,8 @@ interface Certificate {
 
 export function generateCertificate(userName: string, courseName: string, score: number): Certificate {
   const grade = score >= 90 ? "우수" : score >= 70 ? "보통" : "미흡";
-  const certNo = `CERT-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
+  // 수료증 번호는 발급 증빙으로 쓰이므로 Math.random() 대신 임의 UUID에서 뽑는다.
+  const certNo = `CERT-${Date.now().toString(36).toUpperCase()}-${randomUUID().replace(/-/g, "").slice(0, 6).toUpperCase()}`;
   return {
     id: certNo, userName, courseName, completionDate: new Date().toISOString().slice(0, 10),
     score, grade, issuer: "국가기록원 기록관리교육센터", certificateNo: certNo,

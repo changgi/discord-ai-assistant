@@ -11,6 +11,7 @@ import { handleWebhookRoute, initWebhookGateway } from "../webhook/gateway";
 import { handleMonitoringRoute } from "../services/monitoring-service";
 import { handleApiDocsRoute } from "./api-docs";
 import { serveDashboardV2 } from "./dashboard-v2";
+import { accessControlEnabled, hasAdminAccess, handleAdminLogin, needsAdminAccess, denyAdminAccess } from "./access";
 
 const MOD = "Dashboard";
 const PORT = parseInt(process.env.DASHBOARD_PORT || "3000");
@@ -47,8 +48,17 @@ export function startDashboard() {
     // CORS
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token, Authorization");
     if (req.method === "OPTIONS") { res.writeHead(200); res.end(); return; }
+
+    // 로그인: /dashboard?token=<ADMIN_API_TOKEN> → 쿠키를 심고 토큰을 주소에서 지운다
+    if (handleAdminLogin(req, res, url)) return;
+
+    // 관리자 API·대화 이력: ADMIN_API_TOKEN 이 맞아야 통과한다. 미설정이면 403 으로 닫는다.
+    if (needsAdminAccess(url.pathname) && !hasAdminAccess(req)) {
+      denyAdminAccess(req, res);
+      return;
+    }
 
     // ── 관리자 API ──
     if (url.pathname.startsWith("/api/admin") || url.pathname === "/admin") {
@@ -409,6 +419,12 @@ export function startDashboard() {
 
     // ── HTML 대시보드 ──
     if (url.pathname === "/" || url.pathname === "/dashboard") {
+      // 토큰이 설정되어 있는데 쿠키가 없으면, 토큰을 붙여 다시 열도록 안내한다.
+      if (accessControlEnabled() && !hasAdminAccess(req)) {
+        res.writeHead(401, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("관리자 토큰이 필요합니다. /dashboard?token=<ADMIN_API_TOKEN> 으로 여세요.");
+        return;
+      }
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       res.end(getDashboardHTML());
       return;
@@ -421,6 +437,9 @@ export function startDashboard() {
   const tryListen = (port: number, retries = 5) => {
     server.listen(port, () => {
       logger.info(MOD, `🖥️ 대시보드: http://localhost:${port}`);
+      if (!accessControlEnabled()) {
+        logger.warn(MOD, "ADMIN_API_TOKEN 미설정 — /api/admin·/api/history 가 403 으로 잠겨 있습니다. 대시보드를 쓰려면 토큰을 설정하세요.");
+      }
     });
     server.on("error", (err: NodeJS.ErrnoException) => {
       if (err.code === "EADDRINUSE" && retries > 0) {
