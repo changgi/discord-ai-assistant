@@ -1,0 +1,88 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "discord-ai-assistant",
+  "stack": "other",
+  "build": [
+    "npm ci --no-audit --no-fund",
+    "npm run build"
+  ],
+  "launch": {
+    "command": "ANTHROPIC_API_KEY=test DASHBOARD_PORT=3000 node dist/index.js < /dev/null",
+    "port": 3000,
+    "health_url": "http://127.0.0.1:3000/health/live",
+    "ready_timeout_s": 30
+  },
+  "checks": [
+    {
+      "name": "health-live-ok",
+      "command": "curl -s http://127.0.0.1:3000/health/live",
+      "expect": { "exit_code": 0, "contains": "OK" }
+    },
+    {
+      "name": "health-ready-ok",
+      "command": "curl -s http://127.0.0.1:3000/health/ready",
+      "expect": { "exit_code": 0, "contains": "READY" }
+    },
+    {
+      "name": "health-law-db-68",
+      "command": "curl -s http://127.0.0.1:3000/health",
+      "expect": { "exit_code": 0, "contains": "68 조항 로드됨" }
+    },
+    {
+      "name": "health-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/health",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "metrics-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/metrics",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "metrics-name",
+      "command": "curl -s http://127.0.0.1:3000/metrics",
+      "expect": { "exit_code": 0, "contains": "girogie_messages_total" }
+    },
+    {
+      "name": "dashboard-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/dashboard",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "dashboard-title",
+      "command": "curl -s http://127.0.0.1:3000/dashboard | grep -o -m1 \"기록이 대시보드\"",
+      "expect": { "exit_code": 0, "contains": "기록이 대시보드" }
+    },
+    {
+      "name": "admin-api-403",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/api/admin/stats",
+      "expect": { "exit_code": 0, "contains": "403" }
+    },
+    {
+      "name": "history-403",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/api/history",
+      "expect": { "exit_code": 0, "contains": "403" }
+    },
+    {
+      "name": "api-docs-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/api/docs",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "expect": { "exit_code": 0 }
+    },
+    {
+      "name": "ci-matrix-tests-160",
+      "command": "DISCORD_TOKEN=test ANTHROPIC_API_KEY=test npx vitest run --api.host 127.0.0.1 tests/agents.test.ts tests/tools.test.ts tests/chroma.test.ts tests/stats.test.ts tests/e2e.test.ts tests/e2e-pipeline.test.ts tests/mcp.test.ts tests/mcp-advanced.test.ts tests/integration.test.ts",
+      "expect": { "exit_code": 0, "contains": "160 passed" }
+    }
+  ],
+  "budgets": {
+    "ready_ms": 5000,
+    "ci_p90_minutes": 5
+  },
+  "timeout_s": 900,
+  "skip_policy": "fail"
+}

@@ -107,6 +107,14 @@ cp ci/github-workflows/ci.yml .github/workflows/ci.yml
 # workflows 권한이 있는 토큰(또는 GitHub 웹 편집기)으로 커밋·푸시
 ```
 
+## 에이전틱 저장소 표준
+
+- 원칙 문서: `docs/PRODUCT.md` · `DESIGN.md` · `docs/SECURITY.md` · `docs/WEEKLY_MAINTENANCE.md`
+- 스스로 검증하기: `.claude/skills/verify/SKILL.md` + `.claude/skills/verify/verify.recipe.json` — `python3 ai-dev-toolkit/skills/agentic-repo-standard/scripts/repo_standard.py run --project .`
+  (build `npm ci` → `npm run build` → 서버 `node dist/index.js` → `/health/live`·`/health/ready`·`/health`·`/metrics`·`/dashboard`·`/api/docs`·`/api/admin/*` 403 → `tsc --noEmit` → CI 매트릭스 9파일 160 테스트)
+- 점검 결과: 2026-12-25 `lint` **100.0 / 100 PASS** · `run` **PASS** (13/13 checks, `ready_ms` 실측 3,023~3,638 ms / 예산 5,000 ms)
+- 알려진 것: 전체 스위트는 35파일 602개 중 601 통과 · 1 실패 — `tests/v110-infinity.test.ts` «최근 변경 이력 조회» 는 시드 날짜(2024년)가 24개월 창 밖으로 밀려 실패하는 날짜 의존 기존 실패다.
+
 ## 라이선스
 
 MIT — `LICENSE` 참조. 원저작: 국가기록원 기록관리교육센터 업무 맥락에서 작성.
