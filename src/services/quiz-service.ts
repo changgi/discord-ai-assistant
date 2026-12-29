@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 // src/services/quiz-service.ts
 // 교육용 법령 퀴즈 자동 생성
 
@@ -107,7 +108,7 @@ function generateMultipleChoiceQuestion(art: any, idx: number, allArticles: any[
       ? `'${keywords[0]}'과 관련된 ${art.source}의 규정으로 올바른 것은?`
       : `${art.article}에서 다루는 주제로 올바른 것은?`,
   ];
-  const question = templates[Math.floor(Math.random() * templates.length)];  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
+  const question = templates[Math.floor(Math.random() * templates.length)];  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 
   // 정답 선지: 실제 내용에서 추출
   const sentences = content.split(/[.。]\s*/).filter((s: string) => s.length > 10);

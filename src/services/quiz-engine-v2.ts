@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 // src/services/quiz-engine-v2.ts
 // 고도화 퀴즈 엔진 v2 — 난이도/해설/오답노트/진행도 추적
 

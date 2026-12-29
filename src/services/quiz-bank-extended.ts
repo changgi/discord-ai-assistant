@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 // src/services/quiz-bank-extended.ts
 // 확장 퀴즈 뱅크 — 추가 110문제 (총 204+)
 

@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 // src/services/content-generator.ts
 // 교육 콘텐츠 자동 생성 — 카드뉴스, 핵심 요약 카드, 학습 플래시카드
 

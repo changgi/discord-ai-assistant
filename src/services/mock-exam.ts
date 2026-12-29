@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 // src/services/mock-exam.ts
 // 기록관리 자격시험 모의고사 — 실전 형식 50문제/60분
 

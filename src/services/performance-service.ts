@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 // src/services/performance-service.ts
 // ⚡ 성능 최적화
 // 응답 캐싱 + 메모리 관리 + 벤치마크

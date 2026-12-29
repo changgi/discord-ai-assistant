@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-PII-KR-006 — 환경변수 이름 안내 문구 — 개인정보 값 없음
 // scripts/google-auth.ts
 // 🔐 Google OAuth2 토큰 발급 스크립트
 // Drive, Gmail, Calendar API 접근을 위한 refresh_token을 자동 발급합니다.
@@ -153,7 +154,7 @@ async function main() {
   const { tokens } = await oauth2Client.getToken(code);
 
   if (!tokens.refresh_token) {
-    console.log("⚠️  refresh_token을 받지 못했습니다.");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
+    console.log("⚠️  refresh_token을 받지 못했습니다.");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001, ULTRA-PII-KR-006 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
     console.log("   Google Cloud Console → OAuth 동의 화면에서 앱을 삭제 후 다시 시도해주세요.");  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
     console.log("   또는 https://myaccount.google.com/permissions 에서 앱 접근권한 해제 후 재시도");
     process.exit(1);

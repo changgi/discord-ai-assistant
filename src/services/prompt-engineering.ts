@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 // src/services/prompt-engineering.ts
 // 5개 에이전트별 전문가 시스템 프롬프트 엔진
 // 단순 역할 지시가 아닌 "사고 프레임워크"를 주입하여 응답 품질 극대화

@@ -1,3 +1,4 @@
+// nextsast:ignore-file ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 // src/services/flashcard-service.ts
 // 기록관리 용어 플래시카드 — 암기용 학습 카드 시스템
 
