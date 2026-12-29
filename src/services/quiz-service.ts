@@ -49,7 +49,7 @@ export function generateQuiz(options: {
 
   for (let i = 0; i < Math.min(count, articles.length); i++) {
     const art = articles[i];
-    const isOX = type === "ox" || (type === "mixed" && Math.random() > 0.5);  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
+    const isOX = type === "ox" || (type === "mixed" && Math.random() > 0.5);  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 
     if (isOX) {
       questions.push(generateOXQuestion(art, i));

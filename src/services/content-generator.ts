@@ -138,7 +138,7 @@ export function generateScenario(topic: string): Scenario {
 
   const primary = results[0];
   const situations: string[] = [
-    `당신은 ${Math.floor(Math.random() * 5 + 1)}년차 기록물관리 담당자입니다.`,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
+    `당신은 ${Math.floor(Math.random() * 5 + 1)}년차 기록물관리 담당자입니다.`,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
     `새로 부임한 기록관리 전문요원으로서 첫 업무를 시작합니다.`,
     `기관의 기록관리기준표를 갱신하는 업무를 맡았습니다.`,
     `감사 대비 기록물 관리 현황을 점검하고 있습니다.`,

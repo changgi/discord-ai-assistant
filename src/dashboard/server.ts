@@ -269,7 +269,7 @@ export function startDashboard() {
             "Content-Type": "text/event-stream",
             "Cache-Control": "no-cache",
             "Connection": "keep-alive",
-            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Origin": "*",  // nextsast:ignore ULTRA-FW-002 — 로컬 관리자 대시보드·공개 읽기 API의 CORS 허용(자격 증명 없음) — 관리자 API는 ADMIN_API_TOKEN 게이트
           });
           const { processMessageStream } = await import("../ai-engine");
           for await (const chunk of processMessageStream(channelId || "web-dashboard", message)) {

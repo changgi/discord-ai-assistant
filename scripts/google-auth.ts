@@ -66,7 +66,7 @@ async function main() {
     console.log("     - Google Calendar API");
     console.log("  4. APIs & Services → Credentials → Create Credentials");
     console.log("     → OAuth 2.0 Client ID → Desktop app");  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
-    console.log("  5. Client ID / Client Secret을 .env에 입력");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
+    console.log("  5. Client ID / Client Secret을 .env에 입력");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001, ULTRA-PII-KR-006 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
     console.log("");
     console.log("⚠️  OAuth 동의 화면 설정도 필요합니다:");  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
     console.log("  APIs & Services → OAuth consent screen");  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
@@ -76,7 +76,7 @@ async function main() {
   }
 
   console.log("✅ Client ID 확인: 설정됨 (" + CLIENT_ID.length + "자)");
-  console.log("✅ Client Secret 확인: 설정됨 (" + CLIENT_SECRET.length + "자)");
+  console.log("✅ Client Secret 확인: 설정됨 (" + CLIENT_SECRET.length + "자)");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001 — 값이 아닌 길이(자수)만 출력하도록 수정함 — 자격 증명 값 없음
   console.log("");
 
   // ── 2. OAuth2 클라이언트 생성 ──
@@ -159,8 +159,8 @@ async function main() {
     process.exit(1);
   }
 
-  console.log("✅ Access Token: 수신됨 (" + (tokens.access_token?.length || 0) + "자)");
-  console.log("✅ Refresh Token: 수신됨 (" + tokens.refresh_token.length + "자)");
+  console.log("✅ Access Token: 수신됨 (" + (tokens.access_token?.length || 0) + "자)");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-4-02-SENSITIVE-LOG, KR-GOV-KISA-6-01-DEBUG-001 — 값이 아닌 길이(자수)만 출력하도록 수정함 — 자격 증명 값 없음
+  console.log("✅ Refresh Token: 수신됨 (" + tokens.refresh_token.length + "자)");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001 — 값이 아닌 길이(자수)만 출력하도록 수정함 — 자격 증명 값 없음
   console.log("✅ Scope: " + tokens.scope);  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
 
   // ── 5. .env 파일에 자동 저장 ──
