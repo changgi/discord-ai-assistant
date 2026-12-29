@@ -34,7 +34,7 @@ export function initSmartCache() {
   try {
     if (fs.existsSync(CACHE_PATH)) {
       db = JSON.parse(fs.readFileSync(CACHE_PATH, "utf-8"));
-      logger.info(MOD, `스마트 캐시 로드: ${db.entries.length}개 항목, 절약 토큰: ${db.stats.tokensSaved}`);
+      logger.info(MOD, `스마트 캐시 로드: ${db.entries.length}개 항목, 절약 토큰: ${db.stats.tokensSaved}`);  // nextsast:ignore KR-GOV-KISA-LOG-PII-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
     }
   } catch { /* 초기화 */ }
 }

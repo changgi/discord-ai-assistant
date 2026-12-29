@@ -43,7 +43,7 @@ export function getFlashcards(options?: { category?: string; difficulty?: string
   if (options?.category) pool = pool.filter(f => f.category === options.category);
   if (options?.difficulty) pool = pool.filter(f => f.difficulty === options.difficulty);
   // 셔플
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001,ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
   return pool.slice(0, options?.count || 10);
 }
 

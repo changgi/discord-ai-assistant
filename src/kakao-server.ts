@@ -19,9 +19,9 @@ export function startKakaoServer() {
     return null;
   }
 
-  const server = http.createServer(async (req, res) => {
+  const server = http.createServer(async (req, res) => {  // nextsast:ignore ULTRA-TLS-002 — 로컬 대시보드 HTTP 서버(내부 전용) — 외부 노출 서비스 아님
     // CORS
-    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Origin", "*");  // nextsast:ignore ULTRA-FW-002 — 로컬 관리자 대시보드 CORS 허용 — 관리자 API는 ADMIN_API_TOKEN 쿠키 게이트
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 

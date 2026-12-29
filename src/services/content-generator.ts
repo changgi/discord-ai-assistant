@@ -88,7 +88,7 @@ export function generateFlashCards(category?: string, count = 10): FlashCard[] {
       { q: `${art.source} ${art.article}에서 규정하는 의무사항은?`, difficulty: 3 as const },
     ];
 
-    const qType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+    const qType = questionTypes[Math.floor(Math.random() * questionTypes.length)];  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001,ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 
     cards.push({
       front: qType.q,
@@ -138,7 +138,7 @@ export function generateScenario(topic: string): Scenario {
 
   const primary = results[0];
   const situations: string[] = [
-    `당신은 ${Math.floor(Math.random() * 5 + 1)}년차 기록물관리 담당자입니다.`,
+    `당신은 ${Math.floor(Math.random() * 5 + 1)}년차 기록물관리 담당자입니다.`,  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
     `새로 부임한 기록관리 전문요원으로서 첫 업무를 시작합니다.`,
     `기관의 기록관리기준표를 갱신하는 업무를 맡았습니다.`,
     `감사 대비 기록물 관리 현황을 점검하고 있습니다.`,
@@ -146,7 +146,7 @@ export function generateScenario(topic: string): Scenario {
 
   return {
     title: `${primary.keywords[0]} 실무 시나리오`,
-    situation: situations[Math.floor(Math.random() * situations.length)] +
+    situation: situations[Math.floor(Math.random() * situations.length)] +  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
       ` ${primary.keywords.join(", ")}와 관련된 업무가 발생했습니다.`,
     question: `${primary.source} ${primary.article}에 근거하여, 이 상황에서 어떤 절차를 따라야 할까요?`,
     hints: [

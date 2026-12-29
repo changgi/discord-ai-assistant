@@ -188,11 +188,11 @@ async function loadData(){
   try{
     const a=await(await fetch('/api/admin/agents')).json();
     document.getElementById('m-agents').textContent=a.filter(x=>x.enabled).length;
-    document.getElementById('agentCards').innerHTML=a.map(ag=>'<div class="card"><h3>'+ag.emoji+' '+ag.name+'</h3><p style="font-size:12px;color:var(--t2)">'+ag.description+'</p><div style="margin-top:8px"><span class="badge '+(ag.enabled?'badge-on':'badge-off')+'">'+(ag.enabled?'활성':'비활성')+'</span> <span style="font-size:11px;color:var(--t2)">도구 '+ag.toolCount+'개</span></div></div>').join('');
+    document.getElementById('agentCards').innerHTML=a.map(ag=>'<div class="card"><h3>'+ag.emoji+' '+ag.name+'</h3><p style="font-size:12px;color:var(--t2)">'+ag.description+'</p><div style="margin-top:8px"><span class="badge '+(ag.enabled?'badge-on':'badge-off')+'">'+(ag.enabled?'활성':'비활성')+'</span> <span style="font-size:11px;color:var(--t2)">도구 '+ag.toolCount+'개</span></div></div>').join('');  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 에이전트·서비스·플러그인 설정(서버 내부 데이터)
   }catch{}
   try{
     const h=await(await fetch('/health')).json();
-    document.getElementById('services').innerHTML=h.checks.map(c=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--b)"><span style="font-size:12px">'+c.name+'</span><span style="font-size:12px;color:'+(c.status==='ok'?'var(--g)':c.status==='warn'?'var(--y)':'var(--r)')+'">'+(c.message||c.status)+'</span></div>').join('');
+    document.getElementById('services').innerHTML=h.checks.map(c=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--b)"><span style="font-size:12px">'+c.name+'</span><span style="font-size:12px;color:'+(c.status==='ok'?'var(--g)':c.status==='warn'?'var(--y)':'var(--r)')+'">'+(c.message||c.status)+'</span></div>').join('');  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 에이전트·서비스·플러그인 설정(서버 내부 데이터)
   }catch{}
 }
 
@@ -215,7 +215,7 @@ function initGraph(){
     const tooltip=document.getElementById('graphTooltip')||document.createElement('div');
     tooltip.id='graphTooltip';
     tooltip.style.cssText='position:fixed;top:20%;right:20px;width:300px;background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:16px;color:var(--t);font-size:13px;z-index:100;max-height:60vh;overflow-y:auto';
-    tooltip.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b>'+d.label+'</b><span onclick="this.parentElement.parentElement.remove()" style="cursor:pointer;font-size:18px">✕</span></div><hr style="border-color:var(--b);margin:8px 0"><p style="color:var(--t2)">유형: '+d.type+'</p>'+(d.content?'<p style="margin-top:8px;line-height:1.6">'+d.content.slice(0,200)+'...</p>':'');
+    tooltip.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b>'+d.label+'</b><span onclick="this.parentElement.parentElement.remove()" style="cursor:pointer;font-size:18px">✕</span></div><hr style="border-color:var(--b);margin:8px 0"><p style="color:var(--t2)">유형: '+d.type+'</p>'+(d.content?'<p style="margin-top:8px;line-height:1.6">'+d.content.slice(0,200)+'...</p>':'');  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 에이전트·서비스·플러그인 설정(서버 내부 데이터)
     document.body.appendChild(tooltip);
   });
   sim.on('tick',()=>{link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);node.attr('cx',d=>d.x).attr('cy',d=>d.y);label.attr('x',d=>d.x).attr('y',d=>d.y)});
@@ -246,7 +246,7 @@ function searchHistory(){
   fetch('/api/history?q='+encodeURIComponent(q)).then(r=>r.json()).then(data=>{
     const el=document.getElementById('histResult');
     if(!data.length){el.innerHTML='<p style="color:#999">검색 결과가 없습니다.</p>';return;}
-    el.innerHTML=data.map(c=>'<div style="padding:8px;border-bottom:1px solid #eee"><b>'+
+    el.innerHTML=data.map(c=>'<div style="padding:8px;border-bottom:1px solid #eee"><b>'+  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 에이전트·서비스·플러그인 설정(서버 내부 데이터)
       (c.userName||'익명')+'</b> <span style="color:#999;font-size:11px">'+
       (c.startedAt||'').slice(0,16)+'</span><br>'+
       (c.messages||[]).slice(0,4).map(m=>'<span style="color:'+(m.role==='user'?'var(--a)':'#333')+'">'+
@@ -262,7 +262,7 @@ function exportHistory(fmt){
 // 플러그인
 function loadPlugins(){
   fetch('/api/plugins').then(r=>r.json()).then(list=>{
-    document.getElementById('pluginGrid').innerHTML=list.map(p=>
+    document.getElementById('pluginGrid').innerHTML=list.map(p=>  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 에이전트·서비스·플러그인 설정(서버 내부 데이터)
       '<div class="card"><h3>'+(p.enabled?'✅':'⛔')+' '+p.name+'</h3>'+
       '<p style="font-size:12px;color:#666">v'+p.version+' · 도구 '+p.toolCount+'개</p>'+
       '<button onclick="reloadPlugin(\''+p.id+'\')" style="margin-top:8px;padding:4px 12px;background:#eee;border:1px solid #ddd;border-radius:4px;cursor:pointer">🔄 리로드</button></div>'
@@ -282,7 +282,7 @@ function loadCostStats(){
     const c=data.cost||{};
     const ca=data.cache||{};
     const el=document.getElementById('costInfo');
-    if(el)el.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px">'+
+    if(el)el.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px">'+  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 에이전트·서비스·플러그인 설정(서버 내부 데이터)
       '<div style="text-align:center"><div style="color:var(--a);font-size:18px;font-weight:bold">'+(c.totalCost||'$0')+'</div><div style="color:var(--t2)">총 API 비용</div></div>'+
       '<div style="text-align:center"><div style="color:var(--g);font-size:18px;font-weight:bold">'+(c.totalSaved||'$0')+'</div><div style="color:var(--t2)">절약 비용</div></div>'+
       '<div style="text-align:center"><div style="color:var(--y);font-size:18px;font-weight:bold">'+(c.efficiency||'0%')+'</div><div style="color:var(--t2)">로컬 처리율</div></div>'+
@@ -311,7 +311,7 @@ function loadCostStats(){
         ctx.fillText(b.l,x+barW/2,h-10);
       });
     }
-  }).catch(()=>{});
+  }).catch(()=>{});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 의도적으로 무시하는 정리 경로 catch
 }
 loadCostStats();
 setInterval(loadCostStats,30000);

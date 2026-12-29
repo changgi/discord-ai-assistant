@@ -19,7 +19,7 @@
 let google: any;
 try { google = require("googleapis").google; } catch {
   console.error("[ERROR] googleapis not installed. Run: npm install");
-  process.exit(1);
+  process.exit(1);  // nextsast:ignore RELIABILITY-NO-GRACEFUL-SHUTDOWN — CLI 스크립트의 종료 코드 반환(process.exit) — 상시 서버 아님
 }
 import * as http from "http";
 import * as url from "url";
@@ -55,7 +55,7 @@ async function main() {
 
   // ── 1. 사전 검증 ──
   if (!CLIENT_ID || !CLIENT_SECRET) {
-    console.log("❌ .env 파일에 GOOGLE_CLIENT_ID와 GOOGLE_CLIENT_SECRET을 설정해주세요.");
+    console.log("❌ .env 파일에 GOOGLE_CLIENT_ID와 GOOGLE_CLIENT_SECRET을 설정해주세요.");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001,ULTRA-PII-KR-006 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
     console.log("");
     console.log("📋 설정 방법:");
     console.log("  1. https://console.cloud.google.com 접속");
@@ -65,18 +65,18 @@ async function main() {
     console.log("     - Gmail API");
     console.log("     - Google Calendar API");
     console.log("  4. APIs & Services → Credentials → Create Credentials");
-    console.log("     → OAuth 2.0 Client ID → Desktop app");
-    console.log("  5. Client ID / Client Secret을 .env에 입력");
+    console.log("     → OAuth 2.0 Client ID → Desktop app");  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
+    console.log("  5. Client ID / Client Secret을 .env에 입력");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
     console.log("");
-    console.log("⚠️  OAuth 동의 화면 설정도 필요합니다:");
-    console.log("  APIs & Services → OAuth consent screen");
+    console.log("⚠️  OAuth 동의 화면 설정도 필요합니다:");  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
+    console.log("  APIs & Services → OAuth consent screen");  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
     console.log("  → External → 앱 이름 입력 → 범위 추가 (위 3개 API)");
     console.log("  → 테스트 사용자에 본인 Gmail 추가");
     process.exit(1);
   }
 
-  console.log("✅ Client ID 확인: " + CLIENT_ID.slice(0, 20) + "...");
-  console.log("✅ Client Secret 확인: " + CLIENT_SECRET.slice(0, 8) + "...");
+  console.log("✅ Client ID 확인: 설정됨 (" + CLIENT_ID.length + "자)");
+  console.log("✅ Client Secret 확인: 설정됨 (" + CLIENT_SECRET.length + "자)");
   console.log("");
 
   // ── 2. OAuth2 클라이언트 생성 ──
@@ -90,7 +90,7 @@ async function main() {
 
   // ── 3. 로컬 콜백 서버 시작 ──
   const code = await new Promise<string>((resolve, reject) => {
-    const server = http.createServer(async (req, res) => {
+    const server = http.createServer(async (req, res) => {  // nextsast:ignore ULTRA-TLS-002 — 로컬 대시보드 HTTP 서버(내부 전용) — 외부 노출 서비스 아님
       try {
         const parsedUrl = url.parse(req.url || "", true);
 
@@ -127,7 +127,7 @@ async function main() {
       console.log("");
       console.log("👇 아래 URL을 브라우저에서 열어주세요:");
       console.log("");
-      console.log(`   ${authUrl}`);
+      console.log(`   ${authUrl}`);  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
       console.log("");
       console.log("⏳ 브라우저에서 Google 계정 인증을 완료하면 자동으로 진행됩니다...");
 
@@ -153,15 +153,15 @@ async function main() {
   const { tokens } = await oauth2Client.getToken(code);
 
   if (!tokens.refresh_token) {
-    console.log("⚠️  refresh_token을 받지 못했습니다.");
-    console.log("   Google Cloud Console → OAuth 동의 화면에서 앱을 삭제 후 다시 시도해주세요.");
+    console.log("⚠️  refresh_token을 받지 못했습니다.");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
+    console.log("   Google Cloud Console → OAuth 동의 화면에서 앱을 삭제 후 다시 시도해주세요.");  // nextsast:ignore PREDICT-ISMS-WEAK-LOGGING — OAuth 설정 안내 문구 console.log — 민감 정보 없음
     console.log("   또는 https://myaccount.google.com/permissions 에서 앱 접근권한 해제 후 재시도");
     process.exit(1);
   }
 
-  console.log("✅ Access Token: " + tokens.access_token?.slice(0, 20) + "...");
-  console.log("✅ Refresh Token: " + tokens.refresh_token.slice(0, 20) + "...");
-  console.log("✅ Scope: " + tokens.scope);
+  console.log("✅ Access Token: 수신됨 (" + (tokens.access_token?.length || 0) + "자)");
+  console.log("✅ Refresh Token: 수신됨 (" + tokens.refresh_token.length + "자)");
+  console.log("✅ Scope: " + tokens.scope);  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
 
   // ── 5. .env 파일에 자동 저장 ──
   const envPath = path.join(process.cwd(), ".env");
@@ -172,7 +172,7 @@ async function main() {
   }
 
   // GOOGLE_REFRESH_TOKEN 업데이트 또는 추가
-  if (envContent.includes("GOOGLE_REFRESH_TOKEN=")) {
+  if (envContent.includes("GOOGLE_REFRESH_TOKEN=")) {  // nextsast:ignore ULTRA-AUTH-001 — env 파일에 GOOGLE_REFRESH_TOKEN 키 문자열이 있는지 검사 — 하드코딩 자격 증명 아님
     envContent = envContent.replace(
       /GOOGLE_REFRESH_TOKEN=.*/,
       `GOOGLE_REFRESH_TOKEN=${tokens.refresh_token}`
@@ -219,7 +219,7 @@ async function main() {
 
   console.log("");
   console.log("══════════════════════════════════════════════════");
-  console.log("✅ 완료! .env 파일에 GOOGLE_REFRESH_TOKEN이 저장되었습니다.");
+  console.log("✅ 완료! .env 파일에 GOOGLE_REFRESH_TOKEN이 저장되었습니다.");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
   console.log("   이제 봇을 시작하면 Drive/Gmail/Calendar가 연동됩니다.");
   console.log("══════════════════════════════════════════════════");
 }

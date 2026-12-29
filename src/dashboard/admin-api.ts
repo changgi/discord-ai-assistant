@@ -295,7 +295,7 @@ function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t
 async function loadAgents(){
   const res=await fetch('/api/admin/agents');
   const agents=await res.json();
-  document.getElementById('agentList').innerHTML=agents.map(a=>
+  document.getElementById('agentList').innerHTML=agents.map(a=>  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 서버 설정 값
     '<div class="agent-row"><div class="info"><span class="emoji">'+a.emoji+'</span><div><div class="name">'+a.name+'</div><div class="desc">'+a.description+'</div></div></div>'+
     '<label class="toggle"><input type="checkbox" '+(a.enabled?'checked':'')+' onchange="toggleAgent(\\''+a.type+'\\')"><span></span></label></div>'
   ).join('');
@@ -311,7 +311,7 @@ const configLabels={maxTokens:'최대 토큰',temperature:'Temperature',briefing
 async function loadConfig(){
   const res=await fetch('/api/admin/config');
   const cfg=await res.json();
-  document.getElementById('configList').innerHTML=Object.entries(cfg).map(([k,v])=>{
+  document.getElementById('configList').innerHTML=Object.entries(cfg).map(([k,v])=>{  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 서버 설정 값
     let input='';
     if(typeof v==='boolean') input='<select data-key="'+k+'"><option value="true" '+(v?'selected':'')+'>켜기</option><option value="false" '+(!v?'selected':'')+'>끄기</option></select>';
     else if(k==='logLevel') input='<select data-key="'+k+'"><option '+(v==='debug'?'selected':'')+'>debug</option><option '+(v==='info'?'selected':'')+'>info</option><option '+(v==='warn'?'selected':'')+'>warn</option></select>';

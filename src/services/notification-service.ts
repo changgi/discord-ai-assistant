@@ -185,7 +185,7 @@ export function checkAlertRules(context: any) {
         sendNotification({
           ...rule.notification,
           data: context,
-        }).catch(() => {});
+        }).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 의도적으로 무시하는 정리 경로 catch
       }
     } catch {}
   }

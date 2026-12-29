@@ -78,7 +78,7 @@ export function startSimulation(scenarioId?: string, level?: string): Scenario |
   if (scenarioId) return pool.find(s => s.id === scenarioId);
 
   // 랜덤 선택
-  return pool[Math.floor(Math.random() * pool.length)];
+  return pool[Math.floor(Math.random() * pool.length)];  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001,ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 }
 
 // ── 시나리오 목록 ──

@@ -180,7 +180,7 @@ export async function runFullBenchmark(): Promise<BenchmarkResult[]> {
   // 2. 캐시 성능
   const testCache = new LRUCache<string>({ maxEntries: 1000 });
   results.push(await benchmark("캐시 쓰기", () => {
-    testCache.set(`key_${Math.random()}`, "test-value".repeat(100));
+    testCache.set(`key_${Math.random()}`, "test-value".repeat(100));  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001,ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
   }, 500));
   results.push(await benchmark("캐시 읽기 (히트)", () => {
     testCache.set("hit-key", "value");

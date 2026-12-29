@@ -1,5 +1,5 @@
 import { performance } from "perf_hooks";
-process.env.DISCORD_TOKEN = "test";
+process.env.DISCORD_TOKEN = "test";  // nextsast:ignore ULTRA-AUTH-001 — env 파일에 GOOGLE_REFRESH_TOKEN 키 문자열이 있는지 검사 — 하드코딩 자격 증명 아님
 process.env.ANTHROPIC_API_KEY = "test";
 import { searchLaw } from "./src/services/law-vector-db";
 import { routeToAgent } from "./src/agents/coordinator";

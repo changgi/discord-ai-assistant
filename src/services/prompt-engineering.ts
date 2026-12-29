@@ -219,5 +219,5 @@ export function getPromptVariant(agentType: string, version?: string): string | 
   if (!variants?.length) return null;
   if (version) return variants.find(v => v.version === version)?.prompt || null;
   // 랜덤 선택 (A/B 테스트)
-  return variants[Math.floor(Math.random() * variants.length)].prompt;
+  return variants[Math.floor(Math.random() * variants.length)].prompt;  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001,ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 }

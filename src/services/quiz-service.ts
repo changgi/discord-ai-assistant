@@ -45,11 +45,11 @@ export function generateQuiz(options: {
   });
 
   // 랜덤 셔플
-  articles.sort(() => Math.random() - 0.5);
+  articles.sort(() => Math.random() - 0.5);  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001,ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 
   for (let i = 0; i < Math.min(count, articles.length); i++) {
     const art = articles[i];
-    const isOX = type === "ox" || (type === "mixed" && Math.random() > 0.5);
+    const isOX = type === "ox" || (type === "mixed" && Math.random() > 0.5);  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 
     if (isOX) {
       questions.push(generateOXQuestion(art, i));
@@ -69,7 +69,7 @@ function generateOXQuestion(art: any, idx: number): QuizQuestion {
   const sentence = sentences[0] || content.slice(0, 100);
 
   // 50% 확률로 정답/오답 생성
-  const isCorrect = Math.random() > 0.5;
+  const isCorrect = Math.random() > 0.5;  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
   let question: string;
 
   if (isCorrect) {
@@ -107,7 +107,7 @@ function generateMultipleChoiceQuestion(art: any, idx: number, allArticles: any[
       ? `'${keywords[0]}'과 관련된 ${art.source}의 규정으로 올바른 것은?`
       : `${art.article}에서 다루는 주제로 올바른 것은?`,
   ];
-  const question = templates[Math.floor(Math.random() * templates.length)];
+  const question = templates[Math.floor(Math.random() * templates.length)];  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 
   // 정답 선지: 실제 내용에서 추출
   const sentences = content.split(/[.。]\s*/).filter((s: string) => s.length > 10);
@@ -116,7 +116,7 @@ function generateMultipleChoiceQuestion(art: any, idx: number, allArticles: any[
   // 오답 선지: 다른 조항에서 추출
   const wrongChoices: string[] = [];
   const others = allArticles.filter(a => a.article !== art.article);
-  others.sort(() => Math.random() - 0.5);
+  others.sort(() => Math.random() - 0.5);  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
 
   for (const other of others) {
     if (wrongChoices.length >= 3) break;
@@ -137,7 +137,7 @@ function generateMultipleChoiceQuestion(art: any, idx: number, allArticles: any[
   // Fisher-Yates 셔플
   const shuffled = choices.map((c, i) => ({ c, i }));
   for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(Math.random() * (i + 1));  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   const finalAnswer = shuffled.findIndex(s => s.i === answerIdx);

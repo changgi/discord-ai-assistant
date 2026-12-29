@@ -65,7 +65,7 @@ export function collectDashboardData(): DashboardOverview {
 // Express 라우터 등록 함수
 export function registerDashboardV3Routes(app: any) {
   // 통합 개요
-  app.get("/api/v3/overview", (_req: any, res: any) => {
+  app.get("/api/v3/overview", (_req: any, res: any) => {  // nextsast:ignore VIBE-AUTH-MISSING — registerDashboardV3Routes는 정의만 있고 server.ts에서 호출되지 않음(미등록) — 등록 시 관리자 게이트 필요
     res.json(collectDashboardData());
   });
 
@@ -112,7 +112,7 @@ export function registerDashboardV3Routes(app: any) {
   });
 
   // 퀴즈 채점
-  app.post("/api/v3/quiz/grade", (req: any, res: any) => {
+  app.post("/api/v3/quiz/grade", (req: any, res: any) => {  // nextsast:ignore KR-GOV-KISA-3-04-CSRF — 미등록 라우터(registerDashboardV3Routes 호출처 없음) — 채점은 상태 변경 없음
     try {
       const { gradeAnswer } = require("../services/quiz-engine-v2");
       const { questionId, selected } = req.body;

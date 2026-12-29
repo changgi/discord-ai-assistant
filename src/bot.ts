@@ -148,7 +148,7 @@ export function createBot(): any {
 
       // 타이핑 유지 (긴 처리 대비)
       const typingInterval = setInterval(() => {
-        channel.sendTyping().catch(() => {});
+        channel.sendTyping().catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 의도적으로 무시하는 정리 경로 catch
       }, 5000);
 
       const response = await processMessage(message.channelId, userMessage);

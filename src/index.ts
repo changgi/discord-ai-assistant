@@ -67,7 +67,7 @@ async function main() {
     } catch (err: any) {
       logger.warn("Main", `⚠️ Discord 봇 연결 실패: ${err.message}`);
       logger.info("Main", "→ Discord 없이 대시보드/카카오톡/Slack 모드로 운영합니다");
-      logger.info("Main", "→ Discord 사용을 원하면 .env의 DISCORD_TOKEN을 올바른 값으로 설정해주세요");
+      logger.info("Main", "→ Discord 사용을 원하면 .env의 DISCORD_TOKEN을 올바른 값으로 설정해주세요");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
     }
   } else {
     logger.info("Main", "ℹ️ Discord 토큰 미설정 → 대시보드/카카오톡/Slack 모드로 운영");

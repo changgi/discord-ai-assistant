@@ -108,7 +108,7 @@ async function main() {
       console.log(`  히트:      ${stats.totalHits}회`);
       console.log(`  미스:      ${stats.totalMisses}회`);
       console.log(`  히트율:    ${stats.hitRate}`);
-      console.log(`  절약토큰:  ${stats.tokensSaved}`);
+      console.log(`  절약토큰:  ${stats.tokensSaved}`);  // nextsast:ignore KR-GOV-KISA-LOG-PII-001,KR-GOV-KISA-6-01-DEBUG-001,ULTRA-PII-KR-006 — 안내·확인 로그 문구/설정 여부만 출력 — 자격 증명 값 없음
       if (stats.topQueries.length > 0) {
         console.log(`\n  🔥 인기 질문:`);
         stats.topQueries.forEach((q, i) =>

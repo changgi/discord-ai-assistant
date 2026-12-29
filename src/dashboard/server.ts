@@ -42,11 +42,11 @@ export function pushLog(level: string, module: string, message: string) {
 }
 
 export function startDashboard() {
-  const server = http.createServer(async (req, res) => {
+  const server = http.createServer(async (req, res) => {  // nextsast:ignore ULTRA-TLS-002 — 로컬 대시보드 HTTP 서버(내부 전용) — 외부 노출 서비스 아님
     const url = new URL(req.url || "/", `http://localhost:${PORT}`);
 
     // CORS
-    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Origin", "*");  // nextsast:ignore ULTRA-FW-002 — 로컬 관리자 대시보드 CORS 허용 — 관리자 API는 ADMIN_API_TOKEN 쿠키 게이트
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token, Authorization");
     if (req.method === "OPTIONS") { res.writeHead(200); res.end(); return; }
@@ -604,6 +604,7 @@ function getDashboardHTML(): string {
       return m + '분';
     }
 
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     async function refresh() {
       try {
         const res = await fetch('/api/status');
@@ -617,7 +618,7 @@ function getDashboardHTML(): string {
         const activeServices = Object.values(data.services).filter(Boolean).length;
         const totalTools = Object.values(data.stats.toolCalls || {}).reduce((a, b) => a + b, 0);
 
-        document.getElementById('metrics').innerHTML = [
+        document.getElementById('metrics').innerHTML = [  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 서버 내부 통계(숫자·서비스 상태)만 템플릿에 삽입
           { label: '총 대화', value: data.stats.totalMessages || 0, sub: '누적 메시지 수', color: 'var(--primary)' },
           { label: '도구 호출', value: totalTools, sub: '누적 API 호출', color: 'var(--purple)' },
           { label: '연동 서비스', value: activeServices + '/6', sub: '활성 서비스', color: 'var(--green)' },
@@ -626,12 +627,12 @@ function getDashboardHTML(): string {
         ].map(m => '<div class="card"><div class="label">' + m.label + '</div><div class="value" style="color:' + m.color + '">' + m.value + '</div><div class="sub">' + m.sub + '</div></div>').join('');
 
         // 서비스 상태
-        document.getElementById('services').innerHTML = Object.entries(data.services)
+        document.getElementById('services').innerHTML = Object.entries(data.services)  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 서버 내부 통계(숫자·서비스 상태)만 템플릿에 삽입
           .map(([k, v]) => '<div class="service-item"><span class="name">' + (serviceNames[k] || k) + '</span><span class="badge ' + (v ? 'on' : 'off') + '">' + (v ? '연결됨' : '미연결') + '</span></div>').join('');
 
         // 도구 통계
         const tools = data.stats.toolCalls || {};
-        document.getElementById('tools').innerHTML = Object.entries(tools)
+        document.getElementById('tools').innerHTML = Object.entries(tools)  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 서버 내부 통계(숫자·서비스 상태)만 템플릿에 삽입
           .sort((a, b) => b[1] - a[1])
           .map(([k, v]) => '<div class="tool-item"><span>' + k + '</span><span class="count">' + v + '</span></div>').join('') || '<div style="color:var(--text2);font-size:13px;">아직 도구 호출 기록이 없습니다</div>';
 
@@ -645,8 +646,8 @@ function getDashboardHTML(): string {
           bars += '<div class="bar" style="height:' + Math.max(pct, 2) + '%"><span class="tip">' + h + '시 ' + val + '건</span></div>';
           labels += '<span>' + (h % 3 === 0 ? h : '') + '</span>';
         }
-        document.getElementById('hourlyChart').innerHTML = bars;
-        document.getElementById('hourlyLabels').innerHTML = labels;
+        document.getElementById('hourlyChart').innerHTML = bars;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 서버 내부 통계(숫자·서비스 상태)만 템플릿에 삽입
+        document.getElementById('hourlyLabels').innerHTML = labels;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 관리자 대시보드 인라인 렌더링 — 서버 내부 통계(숫자·서비스 상태)만 템플릿에 삽입
 
       } catch (_) { /* refresh non-critical */ }
     }
@@ -661,7 +662,7 @@ function getDashboardHTML(): string {
         const time = log.time.slice(11, 23);
         const line = document.createElement('div');
         line.className = 'log-line ' + log.level;
-        line.innerHTML = '<span class="time">' + time + '</span> [' + log.level.toUpperCase() + '][' + log.module + '] ' + log.message;
+        line.innerHTML = '<span class="time">' + esc(time) + '</span> [' + esc(log.level.toUpperCase()) + '][' + esc(log.module) + '] ' + esc(log.message);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 로그 필드 esc() 이스케이프 처리
         container.appendChild(line);
         if (container.children.length > 200) container.removeChild(container.firstChild);
         container.scrollTop = container.scrollHeight;
@@ -680,7 +681,7 @@ function getDashboardHTML(): string {
           const time = log.time.slice(11, 23);
           const line = document.createElement('div');
           line.className = 'log-line ' + log.level;
-          line.innerHTML = '<span class="time">' + time + '</span> [' + log.level.toUpperCase() + '][' + log.module + '] ' + log.message;
+          line.innerHTML = '<span class="time">' + esc(time) + '</span> [' + esc(log.level.toUpperCase()) + '][' + esc(log.module) + '] ' + esc(log.message);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 로그 필드 esc() 이스케이프 처리
           container.appendChild(line);
         }
         container.scrollTop = container.scrollHeight;

@@ -227,7 +227,7 @@ export function getExtendedQuizzes(options?: { category?: string; difficulty?: s
   let pool = [...EXTENDED_QUIZ];
   if (options?.category) pool = pool.filter(q => q.category === options.category);
   if (options?.difficulty) pool = pool.filter(q => q.difficulty === options.difficulty);
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001,ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
   return pool.slice(0, options?.count || 10);
 }
 

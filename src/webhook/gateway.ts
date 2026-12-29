@@ -51,7 +51,7 @@ function registerBuiltinHandlers() {
             if (err) logger.error(MOD, `DB 갱신 실패: ${err.message}`);
             else logger.info(MOD, "법령 DB 갱신 완료");
           });
-        }).catch(() => {});
+        }).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 의도적으로 무시하는 정리 경로 catch
       }
 
       auditLog("webhook_law_revision", { lawName, revisionDate: revDate });

@@ -93,7 +93,7 @@ export async function searchRiss(query: string, limit = 5): Promise<RissResult[]
   }
 
   try {
-    const url = `http://www.riss.kr/api/search/Search.do?apiKey=${apiKey}&query=${encodeURIComponent(query)}&searchType=article&startCount=0&displayCount=${limit}&output=json`;
+    const url = `http://www.riss.kr/api/search/Search.do?apiKey=${apiKey}&query=${encodeURIComponent(query)}&searchType=article&startCount=0&displayCount=${limit}&output=json`;  // nextsast:ignore ULTRA-TLS-002 — RISS 공공 API 고정 엔드포인트(http) — 제공 기관 주소
     const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data: any = await res.json();
