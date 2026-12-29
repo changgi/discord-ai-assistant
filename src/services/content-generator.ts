@@ -146,7 +146,7 @@ export function generateScenario(topic: string): Scenario {
 
   return {
     title: `${primary.keywords[0]} 실무 시나리오`,
-    situation: situations[Math.floor(Math.random() * situations.length)] +  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
+    situation: situations[Math.floor(Math.random() * situations.length)] +  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
       ` ${primary.keywords.join(", ")}와 관련된 업무가 발생했습니다.`,
     question: `${primary.source} ${primary.article}에 근거하여, 이 상황에서 어떤 절차를 따라야 할까요?`,
     hints: [

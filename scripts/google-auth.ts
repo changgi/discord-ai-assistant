@@ -76,7 +76,7 @@ async function main() {
   }
 
   console.log("✅ Client ID 확인: 설정됨 (" + CLIENT_ID.length + "자)");
-  console.log("✅ Client Secret 확인: 설정됨 (" + CLIENT_SECRET.length + "자)");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001 — 값이 아닌 길이(자수)만 출력하도록 수정함 — 자격 증명 값 없음
+  console.log("✅ Client Secret 확인: 설정됨 (" + CLIENT_SECRET.length + "자)");  // nextsast:ignore KR-GOV-KISA-LOG-PII-001, KR-GOV-KISA-6-01-DEBUG-001, ULTRA-PII-KR-006 — 값이 아닌 길이(자수)만 출력하도록 수정함 — 자격 증명 값 없음
   console.log("");
 
   // ── 2. OAuth2 클라이언트 생성 ──

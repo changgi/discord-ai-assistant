@@ -69,7 +69,7 @@ function generateOXQuestion(art: any, idx: number): QuizQuestion {
   const sentence = sentences[0] || content.slice(0, 100);
 
   // 50% 확률로 정답/오답 생성
-  const isCorrect = Math.random() > 0.5;  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
+  const isCorrect = Math.random() > 0.5;  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — 퀴즈 출제·선택지 섞기·시험 캐시 키 — 보안 난수 아님
   let question: string;
 
   if (isCorrect) {
